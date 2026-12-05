@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Дигитални свет — игра</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  body{
+    margin:0;font-family:'Trebuchet MS','Segoe UI',Arial,sans-serif;
+    background:#E4E9F7;color:#1F2A44;padding:14px;
+  }
+  header, .maintabs, .mainpanel{max-width:480px;margin-left:auto;margin-right:auto;}
+  header{text-align:center;margin-bottom:16px;}
+  header h1{margin:6px 0 8px;font-family:'Fredoka',sans-serif;font-weight:700;font-size:23px;color:#3457A6;}
+  header p{margin:0;font-size:13px;color:#5c6a8a;}
+
+  .maintabs{display:flex;gap:8px;margin-bottom:16px;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:2px;}
+  .maintab{
+    flex:0 0 auto;min-width:90px;padding:12px 10px;border-radius:14px;border:none;background:#EEF1FB;
+    font-weight:800;font-size:13px;color:#5c6a8a;cursor:pointer;white-space:nowrap;
+  }
+  .maintab.active{background:#3457A6;color:#fff;box-shadow:0 3px 0 rgba(0,0,0,.15);}
+  .maintab.games-link{
+    text-decoration:none;
+    text-align:center;
+    background:#F8E7F0;
+    color:#7A4260;
+    border:2px solid #F1C6D8;
+  }
+  .maintab.games-link:hover{background:#FBEFF5;}
+  .mainpanel{display:none;}
+  .mainpanel.active{display:block;}
+
+  .gsub-tabs{display:flex;gap:8px;margin-bottom:14px;overflow-x:auto;-webkit-overflow-scrolling:touch;}
+  .subtab{
+    flex:0 0 auto;padding:9px 14px;border-radius:12px;border:2px solid #DCE3F7;background:#fff;
+    font-weight:700;font-size:12.5px;color:#5c6a8a;cursor:pointer;white-space:nowrap;
+  }
+  .subtab.active{background:#3457A6;color:#fff;border-color:#3457A6;}
+
+  .algo-tabs{
+    display:flex;flex-wrap:wrap;gap:8px;overflow-x:visible;
+  }
+  .algo-tabs .subtab{
+    flex:1 1 47%;text-align:center;padding:11px 6px;font-size:12px;
+  }
+  .subpanel{display:none;}
+  .subpanel.active{display:block;}
+
+  .gamecard{background:#FFFFFF;border-radius:18px;padding:20px;box-shadow:0 4px 14px rgba(0,0,0,.08);}
+  .gh h2{margin:0 0 4px;font-size:17px;color:#3457A6;}
+  .gamesub{font-size:13px;color:#5c6a8a;margin:0 0 14px;}
+  .score{display:inline-block;background:#EEF1FB;color:#3457A6;font-weight:800;padding:6px 12px;border-radius:999px;font-size:13px;margin-bottom:12px;}
+
+  .overview{text-align:center;padding:10px 0;}
+  .ansbtn{
+    background:#3457A6;color:#fff;border:none;border-radius:12px;
+    padding:16px 24px;font-size:16px;font-weight:800;cursor:pointer;
+    box-shadow:0 3px 0 rgba(0,0,0,.15);
+  }
+  .startbtn{margin-top:14px;}
+
+  .cheer{text-align:center;font-size:15px;font-weight:800;color:#4a9b5e;height:24px;margin-top:8px;}
+
+  .bigicon{text-align:center;font-size:66px;margin:10px 0 16px;}
+  .bigquestion{text-align:center;font-size:17px;font-weight:700;color:#3457A6;margin:10px 0 18px;line-height:1.4;}
+
+  .choicebtn{
+    display:block;width:100%;background:#fff;border:2px solid #3457A6;color:#264478;
+    border-radius:12px;padding:13px;font-size:15px;font-weight:700;cursor:pointer;
+    text-align:center;margin-bottom:9px;
+  }
+  .choicebtn.right{background:#4a9b5e;color:#fff;border-color:#4a9b5e;}
+  .choicebtn.wrong{background:#c0392b;color:#fff;border-color:#c0392b;animation:shake .3s;}
+  @keyframes shake{0%,100%{transform:translateX(0);}25%{transform:translateX(-6px);}75%{transform:translateX(6px);}}
+
+  .dnbtn{
+    display:inline-block;width:47%;background:#fff;border:3px solid #3457A6;color:#264478;
+    border-radius:14px;padding:20px 8px;font-size:20px;font-weight:800;cursor:pointer;margin:0 1.5% 10px;
+  }
+  .dnbtn.yes{border-color:#4a9b5e;color:#4a9b5e;}
+  .dnbtn.no{border-color:#c0392b;color:#c0392b;}
+  .dnbtn.right{background:#4a9b5e;color:#fff;border-color:#4a9b5e;}
+  .dnbtn.wrong{background:#c0392b;color:#fff;border-color:#c0392b;animation:shake .3s;}
+
+  .explainbox{background:#EEF1FB;border-radius:12px;padding:10px 12px;font-size:13px;color:#3457A6;margin-top:10px;text-align:center;display:none;}
+
+  .stepslots{display:flex;flex-direction:column;gap:8px;margin-bottom:16px;}
+  .stepslot{
+    min-height:52px;border:3px dashed #B7C3E8;border-radius:12px;
+    display:flex;align-items:center;padding:8px 12px;font-size:14px;font-weight:700;color:#264478;background:#F5F7FD;
+  }
+  .stepslot.filled{border-style:solid;border-color:#3457A6;background:#fff;}
+  .stepslot .slotnum{background:#3457A6;color:#fff;border-radius:50%;width:24px;height:24px;display:flex;align-items:center;justify-content:center;font-size:12px;margin-right:10px;flex-shrink:0;}
+
+  .steptile{
+    background:#fff;border:2px solid #E67E22;border-radius:12px;padding:10px 14px;
+    font-size:14px;font-weight:700;color:#8a4a12;cursor:pointer;margin-bottom:8px;
+  }
+  .steptile.used{opacity:.25;pointer-events:none;}
+  .steptile.wrong{animation:shake .3s;}
+
+  .robotgrid{
+    display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;max-width:240px;margin:0 auto 6px;
+  }
+  .robocell{
+    aspect-ratio:1;background:#F5F7FD;border:2px solid #DCE3F7;border-radius:10px;
+    display:flex;align-items:center;justify-content:center;font-size:28px;
+  }
+  .robocell.startcell{background:#EEF1FB;border-color:#3457A6;}
+  .robocell.goalcell{background:#FFF7E0;border-color:#E67E22;}
+  .robseqbtn{
+    display:block;width:100%;background:#fff;border:2px solid #3457A6;color:#264478;
+    border-radius:12px;padding:14px;font-size:22px;font-weight:800;cursor:pointer;
+    text-align:center;margin-bottom:9px;letter-spacing:4px;
+  }
+  .robseqbtn.right{background:#4a9b5e;color:#fff;border-color:#4a9b5e;}
+  .robseqbtn.wrong{background:#c0392b;color:#fff;border-color:#c0392b;animation:shake .3s;}
+
+  .dpad{
+    display:grid;grid-template-columns:1fr 1fr 1fr;grid-template-rows:1fr 1fr 1fr;
+    gap:6px;max-width:190px;margin:16px auto;
+  }
+  .dpadbtn{
+    background:#fff;border:2px solid #3457A6;border-radius:12px;font-size:24px;
+    padding:14px 0;cursor:pointer;color:#264478;
+  }
+  .dpadbtn:active{background:#EEF1FB;}
+  .dpadbtn.reset{border-color:#8a8a8a;color:#8a8a8a;font-size:18px;font-weight:800;}
+  .dpadbtn.bump{animation:shake .3s;}
+
+  .trailbox{
+    background:#F5F7FD;border-radius:10px;padding:10px 12px;text-align:center;
+    font-size:20px;letter-spacing:4px;min-height:44px;color:#3457A6;font-weight:800;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>💻 Дигитални свет</h1>
+  <p>Учимо о уређајима, безбедности и алгоритмима</p>
+</header>
+
+<div class="maintabs">
+  <button class="maintab active" onclick="showMain('uredjaji')">💻 Уређаји</button>
+  <button class="maintab" onclick="showMain('bezbednost')">🛡️ Безбедност</button>
+  <button class="maintab" onclick="showMain('algoritmi')">🧩 Алгоритми</button>
+  <a class="maintab games-link" href="../../index.html">🎲 Игре</a>
+</div>
+
+<!-- ============ UREĐAJI ============ -->
+<div id="main-uredjaji" class="mainpanel active">
+  <div class="gsub-tabs">
+    <button class="subtab active" onclick="showSub('uredjaji','prepoznaj')">👁️ Препознај</button>
+    <button class="subtab" onclick="showSub('uredjaji','nekadsad')">🔄 Некад и сад</button>
+  </div>
+
+  <div id="uredjaji-prepoznaj" class="subpanel active">
+    <div class="gamecard">
+      <div class="gh"><h2>Препознај дигитални уређај</h2></div>
+      <p class="gamesub">Погледај слику, изабери тачан назив (3 понуђена)</p>
+      <div id="devOverview" class="overview">
+        <div style="font-size:56px;">💻📱📺</div>
+        <button class="ansbtn startbtn" onclick="startDev()">▶️ Почни игру</button>
+      </div>
+      <div id="devGameArea" style="display:none;">
+        <div class="score"><span id="devRound">1</span>/9 · ✅ <span id="devScore">0</span></div>
+        <div class="bigicon" id="devIcon">💻</div>
+        <div id="devAnswers"></div>
+        <div class="cheer" id="cheerDev"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="uredjaji-nekadsad" class="subpanel">
+    <div class="gamecard">
+      <div class="gh"><h2>Некад и сад</h2></div>
+      <p class="gamesub">Погледај како се нешто радило некад, изабери дигитални начин данас (3 понуђена)</p>
+      <div id="nsOverview" class="overview">
+        <div style="font-size:56px;">✉️➡️📧</div>
+        <button class="ansbtn startbtn" onclick="startNS()">▶️ Почни игру</button>
+      </div>
+      <div id="nsGameArea" style="display:none;">
+        <div class="score"><span id="nsRound">1</span>/6 · ✅ <span id="nsScore">0</span></div>
+        <div class="bigquestion" id="nsQuestion">Некад: писмо ✉️<br><span style="font-size:13px;color:#5c6a8a;font-weight:400;">Данас дигитално то радимо преко...</span></div>
+        <div id="nsAnswers"></div>
+        <div class="cheer" id="cheerNS"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ BEZBEDNOST ============ -->
+<div id="main-bezbednost" class="mainpanel">
+  <div class="gsub-tabs">
+    <button class="subtab active" onclick="showSub('bezbednost','daNe')">✅ Да или не?</button>
+    <button class="subtab" onclick="showSub('bezbednost','pomoc')">🆘 Коме да се обратим?</button>
+  </div>
+
+  <div id="bezbednost-daNe" class="subpanel active">
+    <div class="gamecard">
+      <div class="gh"><h2>Да или не?</h2></div>
+      <p class="gamesub">Прочитај реченицу — да ли је то безбедно понашање?</p>
+      <div id="dnOverview" class="overview">
+        <div style="font-size:56px;">✅❌</div>
+        <button class="ansbtn startbtn" onclick="startDN()">▶️ Почни игру</button>
+      </div>
+      <div id="dnGameArea" style="display:none;">
+        <div class="score"><span id="dnRound">1</span>/8 · ✅ <span id="dnScore">0</span></div>
+        <div class="bigquestion" id="dnQuestion">...</div>
+        <div style="text-align:center;">
+          <button class="dnbtn yes" onclick="checkDN(true, this)">✅ ДА</button>
+          <button class="dnbtn no" onclick="checkDN(false, this)">❌ НЕ</button>
+        </div>
+        <div class="explainbox" id="dnExplain"></div>
+        <div class="cheer" id="cheerDN"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="bezbednost-pomoc" class="subpanel">
+    <div class="gamecard">
+      <div class="gh"><h2>Коме да се обратим?</h2></div>
+      <p class="gamesub">Прочитај ситуацију, изабери коме треба да се обратиш за помоћ</p>
+      <div id="pomOverview" class="overview">
+        <div style="font-size:56px;">🆘👨‍👩‍👧</div>
+        <button class="ansbtn startbtn" onclick="startPom()">▶️ Почни игру</button>
+      </div>
+      <div id="pomGameArea" style="display:none;">
+        <div class="score"><span id="pomRound">1</span>/5 · ✅ <span id="pomScore">0</span></div>
+        <div class="bigquestion" id="pomQuestion">...</div>
+        <div id="pomAnswers"></div>
+        <div class="cheer" id="cheerPom"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ ALGORITMI ============ -->
+<div id="main-algoritmi" class="mainpanel">
+  <div class="gsub-tabs algo-tabs">
+    <button class="subtab active" onclick="showSub('algoritmi','poredjaj')">🔢 Поређај кораке</button>
+    <button class="subtab" onclick="showSub('algoritmi','greska')">🔍 Пронађи грешку</button>
+    <button class="subtab" onclick="showSub('algoritmi','robot')">🤖 Упути робота</button>
+    <button class="subtab" onclick="showSub('algoritmi','vozi')">🕹️ Вози робота</button>
+  </div>
+
+  <div id="algoritmi-poredjaj" class="subpanel active">
+    <div class="gamecard">
+      <div class="gh"><h2>Поређај кораке алгоритма</h2></div>
+      <p class="gamesub">Кликни на кораке правим редоследом да саставиш алгоритам</p>
+      <div id="algOverview" class="overview">
+        <div style="font-size:56px;">1️⃣2️⃣3️⃣</div>
+        <button class="ansbtn startbtn" onclick="startAlg()">▶️ Почни игру</button>
+      </div>
+      <div id="algGameArea" style="display:none;">
+        <div class="score"><span id="algRound">1</span>/6 · ✅ <span id="algScore">0</span></div>
+        <div class="bigquestion" id="algTitle" style="margin-bottom:6px;">...</div>
+        <div class="stepslots" id="algSlots"></div>
+        <div id="algTiles"></div>
+        <div class="cheer" id="cheerAlg"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="algoritmi-greska" class="subpanel">
+    <div class="gamecard">
+      <div class="gh"><h2>Пронађи грешку</h2></div>
+      <p class="gamesub">Кораци су написани погрешним редом — један корак не може да буде ту где јесте. Пронађи га и кликни на њега!</p>
+      <div id="errOverview" class="overview">
+        <div style="font-size:56px;">🔍❗</div>
+        <button class="ansbtn startbtn" onclick="startErr()">▶️ Почни игру</button>
+      </div>
+      <div id="errGameArea" style="display:none;">
+        <div class="score"><span id="errRound">1</span>/6 · ✅ <span id="errScore">0</span></div>
+        <div class="bigquestion" id="errTitle" style="margin-bottom:10px;">...</div>
+        <div id="errSteps"></div>
+        <div class="explainbox" id="errExplain"></div>
+        <div class="cheer" id="cheerErr"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="algoritmi-robot" class="subpanel">
+    <div class="gamecard">
+      <div class="gh"><h2>Упути робота до звезде</h2></div>
+      <p class="gamesub">Погледај где је робот 🤖 и где је звезда ⭐, изабери тачан низ стрелица који га води до циља</p>
+      <div id="robOverview" class="overview">
+        <div style="font-size:56px;">🤖➡️⭐</div>
+        <button class="ansbtn startbtn" onclick="startRob()">▶️ Почни игру</button>
+      </div>
+      <div id="robGameArea" style="display:none;">
+        <div class="score"><span id="robRound">1</span>/5 · ✅ <span id="robScore">0</span></div>
+        <div class="robotgrid" id="robGrid"></div>
+        <p style="text-align:center;font-size:12.5px;color:#5c6a8a;margin:10px 0 4px;">Који низ стрелица води робота до звезде?</p>
+        <div id="robAnswers"></div>
+        <div class="cheer" id="cheerRob"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="algoritmi-vozi" class="subpanel">
+    <div class="gamecard">
+      <div class="gh"><h2>Вози робота до звезде</h2></div>
+      <p class="gamesub">Притискај дугмиће са стрелицама да сам возиш робота 🤖 до звезде ⭐ — сваки притисак је један корак алгоритма</p>
+      <div id="voziOverview" class="overview">
+        <div style="font-size:56px;">🕹️🤖⭐</div>
+        <button class="ansbtn startbtn" onclick="startVozi()">▶️ Почни игру</button>
+      </div>
+      <div id="voziGameArea" style="display:none;">
+        <div class="score"><span id="voziRound">1</span>/5 · ✅ <span id="voziMoves">0</span> потеза</div>
+        <div class="robotgrid" id="voziGrid"></div>
+
+        <div class="dpad">
+          <div></div>
+          <button class="dpadbtn" onclick="voziMove('up')">⬆️</button>
+          <div></div>
+          <button class="dpadbtn" onclick="voziMove('left')">⬅️</button>
+          <button class="dpadbtn reset" onclick="voziReset()">↺</button>
+          <button class="dpadbtn" onclick="voziMove('right')">➡️</button>
+          <div></div>
+          <button class="dpadbtn" onclick="voziMove('down')">⬇️</button>
+          <div></div>
+        </div>
+
+        <p style="text-align:center;font-size:12px;color:#5c6a8a;margin:12px 0 4px;">Твој пут до сада:</p>
+        <div class="trailbox" id="voziTrail">—</div>
+        <div class="cheer" id="cheerVozi"></div>
+        <div id="voziFinishBox" style="display:none;text-align:center;margin-top:10px;">
+          <div style="font-size:20px;font-weight:800;color:#3457A6;margin-bottom:10px;">🏁 Готово!</div>
+          <div style="margin-bottom:14px;" id="voziFinishText"></div>
+          <button class="ansbtn" style="width:100%;" onclick="restartVozi()">▶️ Играј поново</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+function showMain(id){
+  document.querySelectorAll('.maintab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.mainpanel').forEach(p=>p.classList.remove('active'));
+  event.currentTarget.classList.add('active');
+  document.getElementById('main-'+id).classList.add('active');
+}
+function showSub(main, id){
+  document.querySelectorAll('#main-'+main+' .subtab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('#main-'+main+' .subpanel').forEach(p=>p.classList.remove('active'));
+  event.currentTarget.classList.add('active');
+  document.getElementById(main+'-'+id).classList.add('active');
+}
+
+/* ===================== PODACI: UREĐAJI ===================== */
+const DEVICES = [
+  {emoji:'💻', word:'рачунар'},
+  {emoji:'📱', word:'телефон'},
+  {emoji:'📺', word:'телевизор'},
+  {emoji:'📷', word:'камера'},
+  {emoji:'⌚', word:'паметни сат'},
+  {emoji:'🖨️', word:'штампач'},
+  {emoji:'🔊', word:'звучник'},
+  {emoji:'🤖', word:'робот'},
+  {emoji:'🎮', word:'конзола'}
+];
+function shuffledDevices(){ return [...DEVICES].sort(()=>Math.random()-0.5); }
+
+let devDeck = [], devIdx = 0, devScore = 0, devAnswerKey = null, devLocked = false;
+
+function startDev(){
+  document.getElementById('devOverview').style.display = 'none';
+  document.getElementById('devGameArea').style.display = 'block';
+  if(!window._devStarted){
+    window._devStarted = true;
+    devDeck = shuffledDevices();
+    devIdx = 0; devScore = 0;
+    newDevRound();
+  }
+}
+function newDevRound(){
+  devLocked = false;
+  document.getElementById('cheerDev').textContent = '';
+  if(devIdx >= devDeck.length){
+    document.getElementById('devIcon').style.display = 'none';
+    document.getElementById('devAnswers').innerHTML =
+      '<div style="text-align:center;"><div style="font-size:20px;font-weight:800;color:#3457A6;margin-bottom:10px;">🏁 Готово!</div>' +
+      '<div style="margin-bottom:14px;">' + devScore + '/' + devDeck.length + ' тачно</div>' +
+      '<button class="ansbtn" style="width:100%;" onclick="restartDev()">▶️ Играј поново</button></div>';
+    return;
+  }
+  document.getElementById('devIcon').style.display = 'block';
+  document.getElementById('devRound').textContent = devIdx+1;
+  const item = devDeck[devIdx];
+  devAnswerKey = item.word;
+  document.getElementById('devIcon').textContent = item.emoji;
+
+  let opts = new Set([item.word]);
+  const allWords = DEVICES.map(d=>d.word);
+  while(opts.size < 3){ opts.add(allWords[Math.floor(Math.random()*allWords.length)]); }
+  const arr = [...opts].sort(()=>Math.random()-0.5);
+
+  const box = document.getElementById('devAnswers');
+  box.innerHTML = '';
+  arr.forEach(w=>{
+    const btn = document.createElement('button');
+    btn.className = 'choicebtn';
+    btn.textContent = w;
+    btn.onclick = function(){ checkDev(w, btn); };
+    box.appendChild(btn);
+  });
+}
+function checkDev(val, btn){
+  if(devLocked) return;
+  if(val === devAnswerKey){
+    devLocked = true;
+    btn.classList.add('right');
+    devScore++; devIdx++;
+    document.getElementById('devScore').textContent = devScore;
+    document.getElementById('cheerDev').textContent = '✅ Тачно!';
+    setTimeout(newDevRound, 900);
+  } else {
+    btn.classList.add('wrong');
+    setTimeout(function(){ btn.classList.remove('wrong'); }, 350);
+  }
+}
+function restartDev(){
+  devDeck = shuffledDevices();
+  devIdx = 0; devScore = 0;
+  document.getElementById('devScore').textContent = 0;
+  newDevRound();
+}
+
+/* ===================== NEKAD I SAD ===================== */
+const NEKAD_SAD = [
+  {old:'писмо ✉️', correct:'имејл 📧', wrong1:'телевизор 📺', wrong2:'штампач 🖨️'},
+  {old:'енциклопедија 📚', correct:'интернет 🌐', wrong1:'телефон ☎️', wrong2:'камера 📷'},
+  {old:'фото-апарат на филм 📷', correct:'дигитални фото-апарат 📸', wrong1:'радио 📻', wrong2:'сат ⏰'},
+  {old:'плоча за цртање 🖍️', correct:'таблет ✏️📱', wrong1:'звучник 🔊', wrong2:'штампач 🖨️'},
+  {old:'разгледница 🏞️', correct:'порука на телефону 💬', wrong1:'телевизор 📺', wrong2:'робот 🤖'},
+  {old:'касетофон 📼', correct:'паметни звучник 🔊', wrong1:'штампач 🖨️', wrong2:'камера 📷'}
+];
+let nsDeck = [], nsIdx = 0, nsScore = 0, nsAnswerKey = null, nsLocked = false;
+
+function startNS(){
+  document.getElementById('nsOverview').style.display = 'none';
+  document.getElementById('nsGameArea').style.display = 'block';
+  if(!window._nsStarted){
+    window._nsStarted = true;
+    nsDeck = [...NEKAD_SAD].sort(()=>Math.random()-0.5);
+    nsIdx = 0; nsScore = 0;
+    newNSRound();
+  }
+}
+function newNSRound(){
+  nsLocked = false;
+  document.getElementById('cheerNS').textContent = '';
+  if(nsIdx >= nsDeck.length){
+    document.getElementById('nsQuestion').style.display = 'none';
+    document.getElementById('nsAnswers').innerHTML =
+      '<div style="text-align:center;"><div style="font-size:20px;font-weight:800;color:#3457A6;margin-bottom:10px;">🏁 Готово!</div>' +
+      '<div style="margin-bottom:14px;">' + nsScore + '/' + nsDeck.length + ' тачно</div>' +
+      '<button class="ansbtn" style="width:100%;" onclick="restartNS()">▶️ Играј поново</button></div>';
+    return;
+  }
+  document.getElementById('nsQuestion').style.display = 'block';
+  document.getElementById('nsRound').textContent = nsIdx+1;
+  const item = nsDeck[nsIdx];
+  nsAnswerKey = item.correct;
+  document.getElementById('nsQuestion').innerHTML = 'Некад: ' + item.old + '<br><span style="font-size:13px;color:#5c6a8a;font-weight:400;">Данас дигитално то радимо преко...</span>';
+
+  const arr = [item.correct, item.wrong1, item.wrong2].sort(()=>Math.random()-0.5);
+  const box = document.getElementById('nsAnswers');
+  box.innerHTML = '';
+  arr.forEach(w=>{
+    const btn = document.createElement('button');
+    btn.className = 'choicebtn';
+    btn.textContent = w;
+    btn.onclick = function(){ checkNS(w, btn); };
+    box.appendChild(btn);
+  });
+}
+function checkNS(val, btn){
+  if(nsLocked) return;
+  if(val === nsAnswerKey){
+    nsLocked = true;
+    btn.classList.add('right');
+    nsScore++; nsIdx++;
+    document.getElementById('nsScore').textContent = nsScore;
+    document.getElementById('cheerNS').textContent = '✅ Тачно!';
+    setTimeout(newNSRound, 1000);
+  } else {
+    btn.classList.add('wrong');
+    setTimeout(function(){ btn.classList.remove('wrong'); }, 350);
+  }
+}
+function restartNS(){
+  nsDeck = [...NEKAD_SAD].sort(()=>Math.random()-0.5);
+  nsIdx = 0; nsScore = 0;
+  document.getElementById('nsScore').textContent = 0;
+  newNSRound();
+}
+
+/* ===================== DA ILI NE ===================== */
+const DA_NE = [
+  {q:'Смем да кажем своје право име и адресу непознатој особи на интернету.', ans:false, ex:'Никад не дели личне податке (име, адресу, школу) са непознатим особама на интернету.'},
+  {q:'Ако видим нешто чудно или страшно на екрану, кажем родитељу или учитељици.', ans:true, ex:'Тачно! Увек тражи помоћ одраслих кад видиш нешто непримерено.'},
+  {q:'Могу да користим таблет колико год желим, без паузе.', ans:false, ex:'Важно је правити паузе — превише времена пред екраном штети очима и здрављу.'},
+  {q:'Пре него што нешто преузмем на уређај, питам родитеља.', ans:true, ex:'Тачно! Одрасли треба да провере да ли је нешто безбедно за преузимање.'},
+  {q:'Смем да се договорим за састанак уживо са особом коју сам упознао/упознала само на интернету, без знања родитеља.', ans:false, ex:'Никад! Увек кажи родитељима ако те неко на интернету зове да се нађете.'},
+  {q:'Стару батерију или покварени уређај бацам у обичну канту за смеће.', ans:false, ex:'Електронски отпад се одлаже посебно, јер загађује животну средину.'},
+  {q:'Кад завршим коришћење уређаја, лепо га одложим на своје место.', ans:true, ex:'Тачно! Правилно руковање продужава век трајања уређаја.'},
+  {q:'Ако ме нека игрица или порука на интернету наљути или уплаши, ћутим и не кажем никоме.', ans:false, ex:'Увек треба да кажеш одраслој особи ако те нешто узнемирило на интернету.'}
+];
+let dnDeck = [], dnIdx = 0, dnScore = 0, dnLocked = false;
+
+function startDN(){
+  document.getElementById('dnOverview').style.display = 'none';
+  document.getElementById('dnGameArea').style.display = 'block';
+  if(!window._dnStarted){
+    window._dnStarted = true;
+    dnDeck = [...DA_NE].sort(()=>Math.random()-0.5);
+    dnIdx = 0; dnScore = 0;
+    newDNRound();
+  }
+}
+function newDNRound(){
+  dnLocked = false;
+  document.getElementById('cheerDN').textContent = '';
+  document.getElementById('dnExplain').style.display = 'none';
+  if(dnIdx >= dnDeck.length){
+    document.getElementById('dnQuestion').textContent = '🏁 Готово! ' + dnScore + '/' + dnDeck.length + ' тачно';
+    document.querySelector('#dnGameArea > div[style*="text-align:center"]').style.display = 'none';
+    const restartBtn = document.createElement('button');
+    restartBtn.className = 'ansbtn';
+    restartBtn.style.width = '100%';
+    restartBtn.textContent = '▶️ Играј поново';
+    restartBtn.onclick = restartDN;
+    document.getElementById('dnGameArea').appendChild(restartBtn);
+    return;
+  }
+  document.getElementById('dnRound').textContent = dnIdx+1;
+  document.getElementById('dnQuestion').textContent = dnDeck[dnIdx].q;
+}
+function checkDN(val, btn){
+  if(dnLocked) return;
+  dnLocked = true;
+  const correct = dnDeck[dnIdx].ans;
+  const yesBtn = document.querySelector('#dnGameArea .dnbtn.yes');
+  const noBtn = document.querySelector('#dnGameArea .dnbtn.no');
+  if(val === correct){
+    btn.classList.add('right');
+    dnScore++;
+    document.getElementById('dnScore').textContent = dnScore;
+    document.getElementById('cheerDN').textContent = '✅ Тачно!';
+  } else {
+    btn.classList.add('wrong');
+    (val ? noBtn : yesBtn).classList.add('right');
+    document.getElementById('cheerDN').textContent = '';
+  }
+  document.getElementById('dnExplain').textContent = dnDeck[dnIdx].ex;
+  document.getElementById('dnExplain').style.display = 'block';
+  dnIdx++;
+  setTimeout(function(){
+    yesBtn.classList.remove('right','wrong');
+    noBtn.classList.remove('right','wrong');
+    newDNRound();
+  }, 2200);
+}
+function restartDN(){
+  const extraBtn = document.querySelector('#dnGameArea > .ansbtn');
+  if(extraBtn) extraBtn.remove();
+  document.querySelector('#dnGameArea > div[style*="text-align:center"]').style.display = 'block';
+  dnDeck = [...DA_NE].sort(()=>Math.random()-0.5);
+  dnIdx = 0; dnScore = 0;
+  document.getElementById('dnScore').textContent = 0;
+  newDNRound();
+}
+
+/* ===================== KOME DA SE OBRATIM ===================== */
+const POMOC = [
+  {q:'Видиш нешто застрашујуће на екрану и не знаш шта да радиш.', correct:'Родитељу', wrong1:'Друговима из разреда', wrong2:'Непознатој особи на интернету'},
+  {q:'Ниси сигуран/сигурна како да укључиш нови уређај у школи.', correct:'Учитељици', wrong1:'Никоме, покушаћу сам/сама заувек', wrong2:'Непознатој особи на интернету'},
+  {q:'Непозната особа на интернету тражи твоју адресу.', correct:'Родитељу', wrong1:'Даћу јој одмах адресу', wrong2:'Друговима из разреда'},
+  {q:'Случајно си обрисао/обрисала важан фајл на рачунару.', correct:'Родитељу или учитељици', wrong1:'Никоме нећу рећи', wrong2:'Непознатој особи на интернету'},
+  {q:'Видиш да другар/другарица добија ружне поруке на интернету.', correct:'Родитељу или учитељици', wrong1:'Ништа не радим', wrong2:'Одговорићу ружно уместо њега/ње'}
+];
+let pomDeck = [], pomIdx = 0, pomScore = 0, pomAnswerKey = null, pomLocked = false;
+
+function startPom(){
+  document.getElementById('pomOverview').style.display = 'none';
+  document.getElementById('pomGameArea').style.display = 'block';
+  if(!window._pomStarted){
+    window._pomStarted = true;
+    pomDeck = [...POMOC].sort(()=>Math.random()-0.5);
+    pomIdx = 0; pomScore = 0;
+    newPomRound();
+  }
+}
+function newPomRound(){
+  pomLocked = false;
+  document.getElementById('cheerPom').textContent = '';
+  if(pomIdx >= pomDeck.length){
+    document.getElementById('pomQuestion').style.display = 'none';
+    document.getElementById('pomAnswers').innerHTML =
+      '<div style="text-align:center;"><div style="font-size:20px;font-weight:800;color:#3457A6;margin-bottom:10px;">🏁 Готово!</div>' +
+      '<div style="margin-bottom:14px;">' + pomScore + '/' + pomDeck.length + ' тачно</div>' +
+      '<button class="ansbtn" style="width:100%;" onclick="restartPom()">▶️ Играј поново</button></div>';
+    return;
+  }
+  document.getElementById('pomQuestion').style.display = 'block';
+  document.getElementById('pomRound').textContent = pomIdx+1;
+  const item = pomDeck[pomIdx];
+  pomAnswerKey = item.correct;
+  document.getElementById('pomQuestion').textContent = item.q;
+
+  const arr = [item.correct, item.wrong1, item.wrong2].sort(()=>Math.random()-0.5);
+  const box = document.getElementById('pomAnswers');
+  box.innerHTML = '';
+  arr.forEach(w=>{
+    const btn = document.createElement('button');
+    btn.className = 'choicebtn';
+    btn.textContent = w;
+    btn.onclick = function(){ checkPom(w, btn); };
+    box.appendChild(btn);
+  });
+}
+function checkPom(val, btn){
+  if(pomLocked) return;
+  if(val === pomAnswerKey){
+    pomLocked = true;
+    btn.classList.add('right');
+    pomScore++; pomIdx++;
+    document.getElementById('pomScore').textContent = pomScore;
+    document.getElementById('cheerPom').textContent = '✅ Тачно!';
+    setTimeout(newPomRound, 1100);
+  } else {
+    btn.classList.add('wrong');
+    setTimeout(function(){ btn.classList.remove('wrong'); }, 350);
+  }
+}
+function restartPom(){
+  pomDeck = [...POMOC].sort(()=>Math.random()-0.5);
+  pomIdx = 0; pomScore = 0;
+  document.getElementById('pomScore').textContent = 0;
+  newPomRound();
+}
+
+/* ===================== POREĐAJ KORAKE (algoritam) ===================== */
+const ALGORITMI = [
+  {title:'Прање зуба 🦷', steps:['Узми четкицу за зубе','Стави пасту на четкицу','Опери зубе кружним покретима','Испери уста водом']},
+  {title:'Слање имејла 📧', steps:['Укључи рачунар или таблет','Отвори апликацију за имејл','Напиши поруку','Кликни дугме „Пошаљи"']},
+  {title:'Прављење сендвича 🥪', steps:['Узми две кришке хлеба','Намажи путер или намаз','Стави прилог по жељи','Споји кришке и исеци']},
+  {title:'Паљење рачунара 💻', steps:['Притисни дугме за укључивање','Сачекај да се систем учита','Укуцај лозинку ако је потребно','Отвори програм који ти треба']},
+  {title:'Прање руку 🧼', steps:['Отвори славину','Стави сапун на руке','Трљај руке 20 секунди','Испери и обриши руке']},
+  {title:'Штампање цртежа 🖨️', steps:['Отвори слику на рачунару','Изабери дугме „Штампај"','Сачекај да штампач заврши','Узми лист из штампача']}
+];
+let algDeck = [], algIdx = 0, algScore = 0, algTargetSteps = [], algPos = 0;
+
+function startAlg(){
+  document.getElementById('algOverview').style.display = 'none';
+  document.getElementById('algGameArea').style.display = 'block';
+  if(!window._algStarted){
+    window._algStarted = true;
+    algDeck = [...ALGORITMI].sort(()=>Math.random()-0.5);
+    algIdx = 0; algScore = 0;
+    newAlgRound();
+  }
+}
+function newAlgRound(){
+  document.getElementById('cheerAlg').textContent = '';
+  if(algIdx >= algDeck.length){
+    document.getElementById('algTitle').textContent = '🏁 Готово! ' + algScore + '/' + algDeck.length;
+    document.getElementById('algSlots').innerHTML = '';
+    document.getElementById('algTiles').innerHTML =
+      '<button class="ansbtn" style="width:100%;" onclick="restartAlg()">▶️ Играј поново</button>';
+    return;
+  }
+  const item = algDeck[algIdx];
+  document.getElementById('algRound').textContent = algIdx+1;
+  document.getElementById('algTitle').textContent = item.title;
+  algTargetSteps = item.steps;
+  algPos = 0;
+
+  const slotsDiv = document.getElementById('algSlots');
+  slotsDiv.innerHTML = '';
+  algTargetSteps.forEach(function(s, i){
+    const slot = document.createElement('div');
+    slot.className = 'stepslot';
+    slot.id = 'algslot-'+i;
+    slot.innerHTML = '<span class="slotnum">' + (i+1) + '</span><span></span>';
+    slotsDiv.appendChild(slot);
+  });
+
+  const shuffled = [...algTargetSteps].sort(()=>Math.random()-0.5);
+  const tilesDiv = document.getElementById('algTiles');
+  tilesDiv.innerHTML = '';
+  shuffled.forEach(function(step){
+    const tile = document.createElement('div');
+    tile.className = 'steptile';
+    tile.textContent = step;
+    tile.onclick = function(){ tapAlgStep(step, tile); };
+    tilesDiv.appendChild(tile);
+  });
+}
+function tapAlgStep(step, tile){
+  if(tile.classList.contains('used')) return;
+  const needed = algTargetSteps[algPos];
+  if(step === needed){
+    tile.classList.add('used');
+    const slot = document.getElementById('algslot-'+algPos);
+    slot.classList.add('filled');
+    slot.querySelector('span:last-child').textContent = step;
+    algPos++;
+    if(algPos === algTargetSteps.length){
+      algScore++; algIdx++;
+      document.getElementById('algScore').textContent = algScore;
+      document.getElementById('cheerAlg').textContent = '✅ Одличан алгоритам!';
+      setTimeout(newAlgRound, 1300);
+    }
+  } else {
+    tile.classList.add('wrong');
+    setTimeout(function(){ tile.classList.remove('wrong'); }, 300);
+  }
+}
+function restartAlg(){
+  algDeck = [...ALGORITMI].sort(()=>Math.random()-0.5);
+  algIdx = 0; algScore = 0;
+  document.getElementById('algScore').textContent = 0;
+  newAlgRound();
+}
+
+/* ===================== PRONAĐI GREŠKU ===================== */
+const GRESKE = [
+  {title:'Прање руку 🧼', steps:['Обриши руке пешкиром','Отвори славину','Стави сапун на руке','Трљај руке'], wrongPos:0, wrongText:'Не можеш обрисати руке пре него што их опереш!'},
+  {title:'Прављење чаја ☕', steps:['Попиј чај','Прокувај воду','Стави кесицу чаја у шољу','Сипај врелу воду'], wrongPos:0, wrongText:'Не можеш попити чај пре него што га направиш!'},
+  {title:'Слање поруке 💬', steps:['Пошаљи поруку','Отвори апликацију','Изабери особу','Укуцај поруку'], wrongPos:0, wrongText:'Не можеш послати поруку пре него што је напишеш!'},
+  {title:'Гледање цртаног филма 📺', steps:['Пусти цртани филм','Укључи телевизор','Отвори апликацију','Изабери цртани филм'], wrongPos:0, wrongText:'Не можеш пустити цртани пре него што укључиш телевизор!'},
+  {title:'Цртање на таблету 🎨', steps:['Отвори апликацију за цртање','Изабери боју','Нацртај слику','Укључи таблет'], wrongPos:3, wrongText:'Таблет мора прво да буде укључен, тек онда све остало!'},
+  {title:'Слање фотографије 📸', steps:['Сликај фотографију','Отвори апликацију за поруке','Пошаљи фотографију','Отвори камеру'], wrongPos:3, wrongText:'Камера мора прво да буде отворена да би се уопште сликало!'}
+];
+let errDeck = [], errIdx = 0, errScore = 0, errLocked = false, errCurrentWrongPos = 0;
+
+function startErr(){
+  document.getElementById('errOverview').style.display = 'none';
+  document.getElementById('errGameArea').style.display = 'block';
+  if(!window._errStarted){
+    window._errStarted = true;
+    errDeck = [...GRESKE].sort(()=>Math.random()-0.5);
+    errIdx = 0; errScore = 0;
+    newErrRound();
+  }
+}
+function newErrRound(){
+  errLocked = false;
+  document.getElementById('cheerErr').textContent = '';
+  document.getElementById('errExplain').style.display = 'none';
+  if(errIdx >= errDeck.length){
+    document.getElementById('errTitle').textContent = '🏁 Готово! ' + errScore + '/' + errDeck.length;
+    document.getElementById('errSteps').innerHTML =
+      '<button class="ansbtn" style="width:100%;" onclick="restartErr()">▶️ Играј поново</button>';
+    return;
+  }
+  const item = errDeck[errIdx];
+  document.getElementById('errRound').textContent = errIdx+1;
+  document.getElementById('errTitle').textContent = item.title;
+
+  errCurrentWrongPos = item.wrongPos;
+
+  const box = document.getElementById('errSteps');
+  box.innerHTML = '';
+  item.steps.forEach(function(step, i){
+    const btn = document.createElement('button');
+    btn.className = 'choicebtn';
+    btn.textContent = (i+1) + '. ' + step;
+    btn.onclick = function(){ checkErr(i, btn); };
+    box.appendChild(btn);
+  });
+}
+function checkErr(idx, btn){
+  if(errLocked) return;
+  if(idx === errCurrentWrongPos){
+    errLocked = true;
+    btn.classList.add('right');
+    errScore++; errIdx++;
+    document.getElementById('errScore').textContent = errScore;
+    document.getElementById('cheerErr').textContent = '✅ Тачно си пронашао/пронашла грешку!';
+    document.getElementById('errExplain').textContent = errDeck[errIdx-1].wrongText;
+    document.getElementById('errExplain').style.display = 'block';
+    setTimeout(newErrRound, 1800);
+  } else {
+    btn.classList.add('wrong');
+    setTimeout(function(){ btn.classList.remove('wrong'); }, 350);
+  }
+}
+function restartErr(){
+  errDeck = [...GRESKE].sort(()=>Math.random()-0.5);
+  errIdx = 0; errScore = 0;
+  document.getElementById('errScore').textContent = 0;
+  newErrRound();
+}
+
+/* ===================== UPUTI ROBOTA (simboli/strelice) ===================== */
+const ROBOT_LEVELS = [
+  {start:0, goal:2, correct:'➡️➡️', decoy1:'⬅️⬅️', decoy2:'⬇️⬇️'},
+  {start:0, goal:6, correct:'⬇️⬇️', decoy1:'⬆️⬆️', decoy2:'➡️➡️'},
+  {start:0, goal:8, correct:'➡️➡️⬇️⬇️', decoy1:'⬇️⬇️⬇️➡️', decoy2:'⬅️⬅️⬇️⬇️'},
+  {start:8, goal:0, correct:'⬆️⬆️⬅️⬅️', decoy1:'⬇️⬇️⬅️⬅️', decoy2:'⬆️⬆️➡️➡️'},
+  {start:6, goal:2, correct:'⬆️⬆️➡️➡️', decoy1:'⬇️⬇️➡️➡️', decoy2:'⬆️⬆️⬅️⬅️'}
+];
+let robDeck = [], robIdx = 0, robScore = 0, robAnswerKey = null, robLocked = false;
+
+function startRob(){
+  document.getElementById('robOverview').style.display = 'none';
+  document.getElementById('robGameArea').style.display = 'block';
+  if(!window._robStarted){
+    window._robStarted = true;
+    robDeck = [...ROBOT_LEVELS].sort(()=>Math.random()-0.5);
+    robIdx = 0; robScore = 0;
+    newRobRound();
+  }
+}
+function newRobRound(){
+  robLocked = false;
+  document.getElementById('cheerRob').textContent = '';
+  if(robIdx >= robDeck.length){
+    document.getElementById('robGrid').style.display = 'none';
+    document.querySelector('#robGameArea p').style.display = 'none';
+    document.getElementById('robAnswers').innerHTML =
+      '<div style="text-align:center;"><div style="font-size:20px;font-weight:800;color:#3457A6;margin-bottom:10px;">🏁 Готово!</div>' +
+      '<div style="margin-bottom:14px;">' + robScore + '/' + robDeck.length + ' тачно</div>' +
+      '<button class="ansbtn" style="width:100%;" onclick="restartRob()">▶️ Играј поново</button></div>';
+    return;
+  }
+  document.getElementById('robGrid').style.display = 'grid';
+  document.querySelector('#robGameArea p').style.display = 'block';
+  document.getElementById('robRound').textContent = robIdx+1;
+  const item = robDeck[robIdx];
+  robAnswerKey = item.correct;
+
+  const gridDiv = document.getElementById('robGrid');
+  gridDiv.innerHTML = '';
+  for(let i=0;i<9;i++){
+    const cell = document.createElement('div');
+    cell.className = 'robocell';
+    if(i === item.start){ cell.classList.add('startcell'); cell.textContent = '🤖'; }
+    else if(i === item.goal){ cell.classList.add('goalcell'); cell.textContent = '⭐'; }
+    gridDiv.appendChild(cell);
+  }
+
+  const arr = [item.correct, item.decoy1, item.decoy2].sort(()=>Math.random()-0.5);
+  const box = document.getElementById('robAnswers');
+  box.innerHTML = '';
+  arr.forEach(function(seq){
+    const btn = document.createElement('button');
+    btn.className = 'robseqbtn';
+    btn.textContent = seq;
+    btn.onclick = function(){ checkRob(seq, btn); };
+    box.appendChild(btn);
+  });
+}
+function checkRob(val, btn){
+  if(robLocked) return;
+  if(val === robAnswerKey){
+    robLocked = true;
+    btn.classList.add('right');
+    robScore++; robIdx++;
+    document.getElementById('robScore').textContent = robScore;
+    document.getElementById('cheerRob').textContent = '✅ Робот је стигао до звезде!';
+    setTimeout(newRobRound, 1200);
+  } else {
+    btn.classList.add('wrong');
+    setTimeout(function(){ btn.classList.remove('wrong'); }, 350);
+  }
+}
+function restartRob(){
+  robDeck = [...ROBOT_LEVELS].sort(()=>Math.random()-0.5);
+  robIdx = 0; robScore = 0;
+  document.getElementById('robScore').textContent = 0;
+  newRobRound();
+}
+
+/* ===================== VOZI ROBOTA (interaktivno, dugmad) ===================== */
+const VOZI_LEVELS = [
+  {start:0, goal:8},
+  {start:2, goal:6},
+  {start:4, goal:0},
+  {start:6, goal:2},
+  {start:8, goal:0}
+];
+const ARROW_ICON = {up:'⬆️', down:'⬇️', left:'⬅️', right:'➡️'};
+
+let voziDeck = [], voziIdx = 0, voziRoundsDone = 0;
+let voziCurrentPos = 0, voziGoalPos = 0, voziTrail = [], voziMoveCount = 0, voziLocked = false;
+
+function startVozi(){
+  document.getElementById('voziOverview').style.display = 'none';
+  document.getElementById('voziGameArea').style.display = 'block';
+  if(!window._voziStarted){
+    window._voziStarted = true;
+    voziDeck = [...VOZI_LEVELS].sort(()=>Math.random()-0.5);
+    voziIdx = 0; voziRoundsDone = 0;
+    newVoziRound();
+  }
+}
+function newVoziRound(){
+  voziLocked = false;
+  document.getElementById('cheerVozi').textContent = '';
+  document.getElementById('voziFinishBox').style.display = 'none';
+  if(voziIdx >= voziDeck.length){
+    document.getElementById('voziGrid').style.display = 'none';
+    document.querySelector('.dpad').style.display = 'none';
+    document.querySelector('#voziGameArea p').style.display = 'none';
+    document.getElementById('voziTrail').style.display = 'none';
+    document.getElementById('voziFinishText').textContent = 'Свих ' + voziDeck.length + ' нивоа завршено!';
+    document.getElementById('voziFinishBox').style.display = 'block';
+    return;
+  }
+  document.getElementById('voziGrid').style.display = 'grid';
+  document.querySelector('.dpad').style.display = 'grid';
+  document.querySelector('#voziGameArea p').style.display = 'block';
+  document.getElementById('voziTrail').style.display = 'block';
+  document.getElementById('voziRound').textContent = voziIdx+1;
+  const level = voziDeck[voziIdx];
+  voziCurrentPos = level.start;
+  voziGoalPos = level.goal;
+  voziTrail = [];
+  voziMoveCount = 0;
+  document.getElementById('voziMoves').textContent = 0;
+  renderVoziGrid();
+  renderVoziTrail();
+}
+function renderVoziGrid(){
+  const gridDiv = document.getElementById('voziGrid');
+  gridDiv.innerHTML = '';
+  for(let i=0;i<9;i++){
+    const cell = document.createElement('div');
+    cell.className = 'robocell';
+    if(i === voziCurrentPos){ cell.classList.add('startcell'); cell.textContent = '🤖'; }
+    else if(i === voziGoalPos){ cell.classList.add('goalcell'); cell.textContent = '⭐'; }
+    gridDiv.appendChild(cell);
+  }
+}
+function renderVoziTrail(){
+  const box = document.getElementById('voziTrail');
+  box.textContent = voziTrail.length ? voziTrail.join('') : '—';
+}
+function voziMove(dir){
+  if(voziLocked) return;
+  const row = Math.floor(voziCurrentPos/3);
+  const col = voziCurrentPos%3;
+  let newRow = row, newCol = col;
+  if(dir === 'up') newRow = row-1;
+  if(dir === 'down') newRow = row+1;
+  if(dir === 'left') newCol = col-1;
+  if(dir === 'right') newCol = col+1;
+
+  if(newRow < 0 || newRow > 2 || newCol < 0 || newCol > 2){
+    const btn = event.currentTarget;
+    btn.classList.add('bump');
+    setTimeout(function(){ btn.classList.remove('bump'); }, 300);
+    return;
+  }
+
+  voziCurrentPos = newRow*3 + newCol;
+  voziTrail.push(ARROW_ICON[dir]);
+  voziMoveCount++;
+  document.getElementById('voziMoves').textContent = voziMoveCount;
+  renderVoziGrid();
+  renderVoziTrail();
+
+  if(voziCurrentPos === voziGoalPos){
+    voziLocked = true;
+    voziRoundsDone++;
+    document.getElementById('cheerVozi').textContent = '✅ Стигао/стигла си до звезде за ' + voziMoveCount + ' потеза!';
+    voziIdx++;
+    setTimeout(newVoziRound, 1600);
+  }
+}
+function voziReset(){
+  if(voziLocked) return;
+  const level = voziDeck[voziIdx];
+  voziCurrentPos = level.start;
+  voziTrail = [];
+  voziMoveCount = 0;
+  document.getElementById('voziMoves').textContent = 0;
+  document.getElementById('cheerVozi').textContent = '';
+  renderVoziGrid();
+  renderVoziTrail();
+}
+function restartVozi(){
+  voziDeck = [...VOZI_LEVELS].sort(()=>Math.random()-0.5);
+  voziIdx = 0; voziRoundsDone = 0;
+  newVoziRound();
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Питања за децу</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  button{touch-action:manipulation;}
+  body{
+    margin:0;font-family:'Trebuchet MS','Segoe UI',Arial,sans-serif;
+    background:#C99A62;color:#3E2A1E;padding:14px;min-height:100vh;
+  }
+  header, .maintabs, .wrap{max-width:480px;margin-left:auto;margin-right:auto;}
+  header{text-align:center;margin-bottom:16px;}
+  header h1{margin:6px 0 8px;font-family:'Fredoka',sans-serif;font-weight:700;font-size:24px;color:#fff;}
+  header p{margin:0;font-size:13px;color:#fff;opacity:.85;}
+
+  .maintabs{display:flex;gap:8px;margin-bottom:18px;}
+  .maintab{
+    flex:1;padding:13px 8px;border-radius:14px;border:none;background:rgba(255,255,255,.25);
+    font-weight:800;font-size:14px;color:#fff;cursor:pointer;
+  }
+  .maintab.active{background:#FFFCF5;color:#C99A62;box-shadow:0 3px 0 rgba(0,0,0,.15);}
+  .maintab.games-link{
+    text-decoration:none;
+    text-align:center;
+    background:#F8E7F0;
+    color:#7A4260;
+    border:2px solid #F1C6D8;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+  .maintab.games-link:hover{background:#FBEFF5;}
+  .mainpanel{display:none;}
+  .mainpanel.active{display:block;}
+
+  /* ---- Rezim biranja (redom/slucajno) ---- */
+  .moderow{display:flex;gap:8px;margin-bottom:16px;}
+  .modebtn{
+    flex:1;padding:10px;border-radius:12px;border:2px solid rgba(255,255,255,.4);background:transparent;
+    font-weight:700;font-size:13px;color:#fff;cursor:pointer;
+  }
+  .modebtn.active{background:#fff;color:#C99A62;border-color:#fff;}
+
+  .progresswrap{margin-bottom:14px;}
+  .progressbar{background:rgba(255,255,255,.3);border-radius:999px;height:8px;overflow:hidden;}
+  .progressfill{background:#fff;height:100%;border-radius:999px;transition:width .3s;}
+  .progresstext{color:#fff;font-size:12px;text-align:center;margin-top:6px;font-weight:700;}
+
+  .cardstage{position:relative;min-height:260px;display:flex;align-items:center;justify-content:center;margin-bottom:16px;}
+  .qcard{
+    width:100%;border-radius:20px;padding:34px 24px;text-align:center;
+    box-shadow:0 8px 20px rgba(0,0,0,.15);
+  }
+  .qcard .qnum{font-size:12px;font-weight:800;opacity:.65;margin-bottom:10px;}
+  .qcard .qicon{font-size:40px;margin-bottom:14px;}
+  .qcard .qtext{font-size:19px;font-weight:700;line-height:1.4;color:#3E2A1E;}
+
+  .navrow{display:flex;align-items:center;justify-content:center;gap:16px;}
+  .navbtn{
+    background:#fff;border:none;border-radius:50%;width:60px;height:60px;
+    font-size:28px;cursor:pointer;box-shadow:0 3px 0 rgba(0,0,0,.15);color:#C99A62;
+    line-height:1;display:flex;align-items:center;justify-content:center;
+  }
+  .navbtn:disabled{opacity:.4;cursor:default;}
+  .shufflebtn{
+    background:rgba(255,255,255,.25);border:none;border-radius:999px;padding:10px 18px;
+    font-size:13px;font-weight:700;color:#fff;cursor:pointer;
+  }
+  @media (max-width:420px){
+    .navrow{gap:10px;}
+    .navbtn{width:64px;height:64px;font-size:30px;}
+    .shufflebtn{padding:10px 12px;font-size:12px;}
+  }
+
+  /* ---- Teme ---- */
+  .themegrid{display:flex;flex-direction:column;gap:10px;}
+  .themebtn{
+    display:flex;align-items:center;gap:12px;background:#FFFCF5;border:none;border-radius:14px;
+    padding:14px 16px;font-size:15px;font-weight:700;color:#3E2A1E;cursor:pointer;text-align:left;
+    box-shadow:0 3px 0 rgba(0,0,0,.1);
+  }
+  .themebtn .ticon{font-size:26px;}
+  .backbtn{
+    background:rgba(255,255,255,.25);border:none;border-radius:12px;padding:10px 16px;
+    font-size:13px;font-weight:700;color:#fff;cursor:pointer;margin-bottom:14px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>💬 Питања за децу</h1>
+  <p>Картице за разговор — упознај своје дете кроз игру</p>
+</header>
+
+<div class="maintabs">
+  <button class="maintab active" onclick="showMain('daily')">📅 50 питања</button>
+  <button class="maintab" onclick="showMain('themes')">🗂️ По темама</button>
+  <a class="maintab games-link" href="../../index.html">🎲 Игре</a>
+</div>
+
+<div class="wrap">
+
+  <!-- ============ TAB 1: 48 pitanja ============ -->
+  <div id="main-daily" class="mainpanel active">
+    <div class="moderow">
+      <button class="modebtn active" id="modeRedomBtn" onclick="setMode('redom')">➡️ Редом</button>
+      <button class="modebtn" id="modeSlucajnoBtn" onclick="setMode('slucajno')">🔀 Случајно</button>
+    </div>
+
+    <div class="progresswrap">
+      <div class="progressbar"><div class="progressfill" id="dailyProgressFill" style="width:2.1%;"></div></div>
+      <div class="progresstext"><span id="dailyPos">1</span>/50</div>
+    </div>
+
+    <div class="cardstage" id="dailyStage"></div>
+
+    <div class="navrow">
+      <button class="navbtn" id="dailyPrevBtn" onclick="dailyNav(-1)">◀</button>
+      <button class="shufflebtn" onclick="dailyShuffleNow()">🎲 Насумично питање</button>
+      <button class="navbtn" id="dailyNextBtn" onclick="dailyNav(1)">▶</button>
+    </div>
+  </div>
+
+  <!-- ============ TAB 2: Po temama ============ -->
+  <div id="main-themes" class="mainpanel">
+    <div id="themeListView">
+      <div class="themegrid" id="themeGrid"></div>
+    </div>
+
+    <div id="themeCardView" style="display:none;">
+      <button class="backbtn" onclick="closeTheme()">◀ Назад на теме</button>
+
+      <div class="progresswrap">
+        <div class="progressbar"><div class="progressfill" id="themeProgressFill" style="width:10%;"></div></div>
+        <div class="progresstext"><span id="themePos">1</span>/10</div>
+      </div>
+
+      <div class="cardstage" id="themeStage"></div>
+
+      <div class="navrow">
+        <button class="navbtn" id="themePrevBtn" onclick="themeNav(-1)">◀</button>
+        <button class="shufflebtn" onclick="themeShuffleNow()">🎲 Насумично</button>
+        <button class="navbtn" id="themeNextBtn" onclick="themeNav(1)">▶</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+function showMain(id){
+  document.querySelectorAll('.maintab').forEach(function(t){ t.classList.remove('active'); });
+  document.querySelectorAll('.mainpanel').forEach(function(p){ p.classList.remove('active'); });
+  event.currentTarget.classList.add('active');
+  document.getElementById('main-'+id).classList.add('active');
+}
+
+const PASTELS = ["#F6C6D0","#FCE1A8","#B8E0D2","#A8D8EA","#D7BDE2","#FFD3B0","#C9E4C5","#F7C8A0","#B5EAD7","#FFB7B2"];
+
+/* ===================== 48 PITANJA NA 48 DANA ===================== */
+const DAILY_QUESTIONS = [
+  {icon:"🎬", text:"Који јунак из цртаног филма личи на тебе? Зашто?"},
+  {icon:"🏠", text:"Које породично правило највише волиш?"},
+  {icon:"🎨", text:"Шта волиш да радиш?"},
+  {icon:"🍳", text:"Шта би могао/ла да једеш за доручак сваки дан?"},
+  {icon:"🌅", text:"Како изгледа твоје савршено јутро?"},
+  {icon:"👨‍👩‍👧‍👦", text:"Зашто нам је потребна породица?"},
+  {icon:"🤝", text:"Зашто су нам потребни пријатељи?"},
+  {icon:"💛", text:"Какве људе волиш?"},
+  {icon:"✨", text:"Шта ти је данас било најлепше?"},
+  {icon:"😊", text:"Како се данас осећаш?"},
+  {icon:"🥰", text:"Са ким ти је увек лепо?"},
+  {icon:"🌟", text:"Реци три лепе ствари о себи."},
+  {icon:"🐾", text:"Која животиња би волео/ла да будеш? Зашто?"},
+  {icon:"🎂", text:"Како изгледа твој савршен рођендан?"},
+  {icon:"👨‍👩‍👧‍👦", text:"Заврши: „Моја породица је...“"},
+  {icon:"💕", text:"Заврши: „Волим када моји родитељи...“"},
+  {icon:"🤗", text:"Шта ти помаже када си тужан/на?"},
+  {icon:"🤝", text:"Ко ти је добар друг или другарица? Зашто?"},
+  {icon:"🌞", text:"На шта си прво помислио/ла јутрос?"},
+  {icon:"💪", text:"У чему си баш добар/добра?"},
+  {icon:"🪄", text:"Да имаш чаробни штапић, шта би урадио/ла?"},
+  {icon:"💛", text:"Ко је данас урадио нешто лепо за тебе?"},
+  {icon:"😄", text:"Шта радиш када си баш срећан/на?"},
+  {icon:"🍎", text:"Да си учитељ/ица један дан, чему би учио/ла децу?"},
+  {icon:"👻", text:"Чега се понекад плашиш?"},
+  {icon:"🎉", text:"Који ти је омиљени празник? Зашто?"},
+  {icon:"✈️", text:"Да можеш да отпутујеш било где, где би отишао/ла?"},
+  {icon:"🏡", text:"Где се осећаш најлепше?"},
+  {icon:"😢", text:"Шта може да те растужи?"},
+  {icon:"🎲", text:"Шта волиш да радиш када си сам/а?"},
+  {icon:"😭", text:"Зашто људи понекад плачу?"},
+  {icon:"🎈", text:"Шта би те данас баш обрадовало?"},
+  {icon:"🦅", text:"Шта бираш: да летиш или да читаш мисли? Зашто?"},
+  {icon:"🤗", text:"Шта ти помогне кад си тужан/на?"},
+  {icon:"😇", text:"Ко је најљубазнија особа коју познајеш?"},
+  {icon:"🎯", text:"Шта би волео/ла да радиш баш сада?"},
+  {icon:"🏆", text:"На шта си баш поносан/на?"},
+  {icon:"🚀", text:"Шта желиш да будеш кад порастеш?"},
+  {icon:"🤲", text:"Коме би волео/ла да помогнеш? Како?"},
+  {icon:"💫", text:"Шта највише волиш код себе?"},
+  {icon:"🐘", text:"Да је твоја породица група животиња, ко би био која животиња?"},
+  {icon:"🙏", text:"Коме желиш да кажеш „хвала“? Зашто?"},
+  {icon:"🍬", text:"Да пада киша од хране, шта би волео/ла да пада?"},
+  {icon:"👀", text:"Шта ти се допада код мене?"},
+  {icon:"🎓", text:"Зашто идемо у школу?"},
+  {icon:"🧠", text:"Шта си ново научио/ла данас?"},
+  {icon:"🤲", text:"Коме си данас помогао/ла? Како?"},
+  {icon:"✅", text:"Шта си данас урадио/ла корисно?"},
+  {icon:"🤝", text:"Какав је добар пријатељ?"},
+  {icon:"☀️", text:"Наведи два разлога зашто је данас добар дан."}
+];
+
+let dailyMode = 'redom';
+let dailyOrder = DAILY_QUESTIONS.map(function(_, i){ return i; });
+let dailyPos = 0;
+
+function setMode(mode){
+  dailyMode = mode;
+  document.getElementById('modeRedomBtn').classList.toggle('active', mode==='redom');
+  document.getElementById('modeSlucajnoBtn').classList.toggle('active', mode==='slucajno');
+  if(mode === 'slucajno'){
+    dailyOrder = shuffleArr(DAILY_QUESTIONS.map(function(_, i){ return i; }));
+  } else {
+    dailyOrder = DAILY_QUESTIONS.map(function(_, i){ return i; });
+  }
+  dailyPos = 0;
+  renderDaily();
+}
+function shuffleArr(arr){
+  return [...arr].sort(function(){ return Math.random()-0.5; });
+}
+function dailyShuffleNow(){
+  dailyPos = Math.floor(Math.random()*DAILY_QUESTIONS.length);
+  const qIdx = dailyOrder[dailyPos];
+  // ako smo u redom modu, samo skoci na nasumicnu poziciju u trenutnom redosledu
+  renderDaily();
+}
+function dailyNav(dir){
+  dailyPos = Math.max(0, Math.min(DAILY_QUESTIONS.length-1, dailyPos+dir));
+  renderDaily();
+}
+function renderDaily(){
+  const qIdx = dailyOrder[dailyPos];
+  const q = DAILY_QUESTIONS[qIdx];
+  const color = PASTELS[qIdx % 10];
+  document.getElementById('dailyStage').innerHTML =
+    '<div class="qcard" style="background:'+color+';">' +
+      '<div class="qnum">Питање '+(qIdx+1)+' / 50</div>' +
+      '<div class="qicon">'+q.icon+'</div>' +
+      '<div class="qtext">'+q.text+'</div>' +
+    '</div>';
+  document.getElementById('dailyPos').textContent = dailyPos+1;
+  document.getElementById('dailyProgressFill').style.width = ((dailyPos+1)/DAILY_QUESTIONS.length*100)+'%';
+  document.getElementById('dailyPrevBtn').disabled = dailyPos === 0;
+  document.getElementById('dailyNextBtn').disabled = dailyPos === DAILY_QUESTIONS.length-1;
+}
+
+/* ===================== PO TEMAMA ===================== */
+const THEMES = [
+  {key:'sebi', icon:'🪞', title:'О себи', questions:[
+    "Шта је твоја омиљена ствар код тебе самог/саме?",
+    "У чему си стварно добар/добра?",
+    "Шта волиш да радиш кад си сам/сама?",
+    "Коју ствар ниси још научио/научила да радиш, а желиш?",
+    "Шта те чини поносним/поносном на себе?",
+    "Ако би описао/описала себе са 3 речи, које би то биле?",
+    "Шта волиш да носиш кад се посебно обучеш?",
+    "Које је твоје омиљено доба дана и зашто?",
+    "Шта радиш кад желиш да се смириш?",
+    "Шта би волео/волела да сви знају о теби?"
+  ]},
+  {key:'porodica', icon:'👨‍👩‍👧‍👦', title:'О породици', questions:[
+    "Шта ти се највише свиђа у нашој породици?",
+    "Која је твоја омиљена породична традиција?",
+    "Са ким у породици волиш највише да се играш?",
+    "Која успомена са породичног путовања ти је најдража?",
+    "Шта би волео/волела да радимо чешће заједно?",
+    "Ко те у породици најбоље разуме?",
+    "Која је твоја омиљена породична вечера?",
+    "Шта смо ти и ја заједно научили овог месеца?",
+    "Да можеш да промениш једно правило код куће, које би то било?",
+    "Шта мислиш да те чини делом наше породице?"
+  ]},
+  {key:'emocije', icon:'💛', title:'О емоцијама', questions:[
+    "Шта радиш кад си тужан/тужна?",
+    "Шта те брзо насмеје кад си лошег расположења?",
+    "Како знаш кад је неко други тужан?",
+    "Шта те данас изненадило?",
+    "Шта радиш кад си јако љут/љута?",
+    "Ко ти помаже да се осећаш боље кад ти је тешко?",
+    "Шта те чини поносним/поносном на себе?",
+    "Да ли је у реду плакати? Зашто?",
+    "Шта те смирује кад си узнемирен/узнемирена?",
+    "Која емоција ти је данас била највећа?"
+  ]},
+  {key:'prijateljstvo', icon:'🤝', title:'О пријатељствима', questions:[
+    "Шта тражиш код правог друга?",
+    "Како стекнеш новог друга?",
+    "Шта радиш кад се посвађаш са другом?",
+    "Са ким волиш највише да се играш у школи?",
+    "Шта значи бити добар друг?",
+    "Да ли ти је тешко да поделиш играчку?",
+    "Која је твоја омиљена игра са друговима?",
+    "Шта би урадио/урадила да видиш да је неко сам/сама на игралишту?",
+    "Ко те увек насмеје у друштву?",
+    "Шта волиш да радите заједно са другарима?"
+  ]},
+  {key:'snovi', icon:'✨', title:'О снима и жељама', questions:[
+    "Шта желиш да будеш кад порастеш?",
+    "Која је твоја највећа жеља ове године?",
+    "Шта би волео/волела да научиш пре него што порастеш?",
+    "Да имаш три жеље, које би биле?",
+    "Коју земљу би волео/волела да посетиш?",
+    "Шта би волео/волела да измислиш?",
+    "Какав си сан сањао/сањала скоро?",
+    "Шта би радио/радила да си одрастао/одрасла већ сутра?",
+    "Коју суперспособност би волео/волела да имаш?",
+    "Шта би волео/волела да се деси до краја године?"
+  ]},
+  {key:'zivotinje', icon:'🐾', title:'О животињама', questions:[
+    "Која ти је омиљена животиња и зашто?",
+    "Да можеш да имаш било коју животињу код куће, коју би изабрао/изабрала?",
+    "Која животиња ти изгледа најзанимљивије?",
+    "Шта мислиш да животиње сањају?",
+    "Коју животињу би волео/волела да упознаш уживо?",
+    "Да можеш да разговараш са једном животињом, са ком би то био?",
+    "Која животиња је по теби најхрабрија?",
+    "Шта мислиш да мачке и пси причају једни другима?",
+    "Која животиња живи у твом комшилуку?",
+    "Да си животиња, која би била и зашто?"
+  ]},
+  {key:'priroda', icon:'🌳', title:'О природи', questions:[
+    "Које ти је омиљено годишње доба и зашто?",
+    "Шта волиш да радиш напољу?",
+    "Која биљка или дрво ти се највише свиђа?",
+    "Шта си видео/видела занимљиво у природи скоро?",
+    "Шта мислиш да се дешава са лишћем кад опадне?",
+    "Волиш ли кишу или сунце више, и зашто?",
+    "Која животиња живи у нашем дворишту или парку?",
+    "Шта би посадио/посадила да имаш своју башту?",
+    "Шта ти се највише свиђа на мору или у планинама?",
+    "Зашто мислиш да треба да чувамо природу?"
+  ]},
+  {key:'aktivnosti', icon:'🎨', title:'О активностима и хобијима', questions:[
+    "Шта волиш највише да радиш у слободно време?",
+    "Коју игру би волео/волела да измислиш?",
+    "Шта би волео/волела да научиш да правиш?",
+    "Која ти је омиљена игра напољу?",
+    "Шта волиш да црташ или градиш?",
+    "Која ти је омиљена песма или музика?",
+    "Шта би радио/радила цео дан да можеш да бираш?",
+    "Коју нову активност би волео/волела да пробаш?",
+    "Шта те опусти кад си уморан/уморна?",
+    "Која ти је омиљена игра са друштвом?"
+  ]},
+  {key:'profesije', icon:'💼', title:'О професијама', questions:[
+    "Шта желиш да радиш кад порастеш?",
+    "Шта мислиш да ради мама, а шта тата?",
+    "Које занимање ти изгледа најзанимљивије?",
+    "Ко по теби ради најважнији посао, и зашто?",
+    "Да можеш да пробаш било који посао на један дан, који би то био?",
+    "Шта мислиш да је тешко у послу лекара?",
+    "Шта мислиш да је тешко у послу учитеља/учитељице?",
+    "Коју вештину мораш да научиш за посао који желиш?",
+    "Ко ти је узор у неком занимању?",
+    "Шта мислиш да значи волети свој посао?"
+  ]}
+];
+
+let currentTheme = null;
+let themeOrder = [];
+let themePos = 0;
+
+function buildThemeGrid(){
+  const grid = document.getElementById('themeGrid');
+  grid.innerHTML = '';
+  THEMES.forEach(function(t){
+    const btn = document.createElement('button');
+    btn.className = 'themebtn';
+    btn.innerHTML = '<span class="ticon">'+t.icon+'</span><span>'+t.title+'</span>';
+    btn.onclick = function(){ openTheme(t.key); };
+    grid.appendChild(btn);
+  });
+}
+function openTheme(key){
+  currentTheme = THEMES.find(function(t){ return t.key === key; });
+  themeOrder = currentTheme.questions.map(function(_, i){ return i; });
+  themePos = 0;
+  document.getElementById('themeListView').style.display = 'none';
+  document.getElementById('themeCardView').style.display = 'block';
+  renderTheme();
+}
+function closeTheme(){
+  document.getElementById('themeListView').style.display = 'block';
+  document.getElementById('themeCardView').style.display = 'none';
+}
+function themeNav(dir){
+  themePos = Math.max(0, Math.min(currentTheme.questions.length-1, themePos+dir));
+  renderTheme();
+}
+function themeShuffleNow(){
+  themeOrder = shuffleArr(currentTheme.questions.map(function(_, i){ return i; }));
+  themePos = 0;
+  renderTheme();
+}
+function renderTheme(){
+  const qIdx = themeOrder[themePos];
+  const text = currentTheme.questions[qIdx];
+  const color = PASTELS[qIdx % 10];
+  document.getElementById('themeStage').innerHTML =
+    '<div class="qcard" style="background:'+color+';">' +
+      '<div class="qnum">'+currentTheme.icon+' '+currentTheme.title+'</div>' +
+      '<div class="qicon">'+currentTheme.icon+'</div>' +
+      '<div class="qtext">'+text+'</div>' +
+    '</div>';
+  document.getElementById('themePos').textContent = themePos+1;
+  document.getElementById('themeProgressFill').style.width = ((themePos+1)/currentTheme.questions.length*100)+'%';
+  document.getElementById('themePrevBtn').disabled = themePos === 0;
+  document.getElementById('themeNextBtn').disabled = themePos === currentTheme.questions.length-1;
+}
+
+/* ===================== INIT ===================== */
+renderDaily();
+buildThemeGrid();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,2072 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Свет око нас · Породица и насеље</title>
+<meta name="description" content="Игре из света око нас: породица, кућа, моје насеље и правила понашања.">
+<meta name="theme-color" content="#C99A62">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%B2%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    box-sizing:border-box;
+    padding-top:env(safe-area-inset-top,0px);
+    padding-bottom:env(safe-area-inset-bottom,0px);
+    --bg:#C99A62;
+    --card:#FFFCF5;
+    --tile:#FFFFFF;
+    --ink:#25392E;
+    --ink-soft:#5B6B60;
+    --line:#E3DAC4;
+    --accent:#3457A6;
+    --accent-bg:#DEE7F7;
+    --on-accent:#FFFFFF;
+    --ok:#3E8E55;
+    --ok-bg:#D3ECD9;
+    --bad:#C0392B;
+    --bad-bg:#FFD9D4;
+    --title:#FFFFFF;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#4A3826;
+      --card:#26302B;
+      --tile:#2F3B35;
+      --ink:#F1EDE2;
+      --ink-soft:#B6BFB7;
+      --line:#3A4740;
+      --accent:#8FB0FF;
+      --accent-bg:#2B3A5C;
+      --on-accent:#10182B;
+      --ok:#6FCF8A;
+      --ok-bg:#25412E;
+      --bad:#FF8A7A;
+      --bad-bg:#4A2621;
+      --title:#F6E9D5;
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#4A3826;
+    --card:#26302B;
+    --tile:#2F3B35;
+    --ink:#F1EDE2;
+    --ink-soft:#B6BFB7;
+    --line:#3A4740;
+    --accent:#8FB0FF;
+    --accent-bg:#2B3A5C;
+    --on-accent:#10182B;
+    --ok:#6FCF8A;
+    --ok-bg:#25412E;
+    --bad:#FF8A7A;
+    --bad-bg:#4A2621;
+    --title:#F6E9D5;
+  }
+  html{scroll-padding-top:env(safe-area-inset-top,0px);background:#C99A62;background:var(--bg);min-height:100%;}
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:#C99A62;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Nunito',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+    min-height:100vh;
+    min-height:100dvh;
+  }
+  .page{background:#C99A62;background:var(--bg);min-height:100vh;min-height:100dvh;}
+  main{max-width:720px;margin:0 auto;padding:14px 14px 40px;}
+  header{text-align:center;padding:8px 0 14px;}
+  h1{margin:0;font-size:clamp(26px,7vw,36px);font-weight:800;color:var(--title);text-shadow:0 2px 4px rgba(0,0,0,.2);}
+  header p{margin:4px 0 0;color:var(--title);opacity:.92;font-weight:700;font-size:16px;}
+
+  button{font-family:inherit;color:inherit;}
+  .tabs{display:flex;gap:8px;margin-bottom:10px;}
+  .tab,.games-link{
+    flex:1;padding:13px 4px;border-radius:16px;border:0;
+    background:rgba(255,255,255,.55);color:#25392E;font-weight:800;font-size:17px;cursor:pointer;line-height:1.15;
+  }
+  .tab.active{background:var(--card);color:var(--ink);box-shadow:0 4px 0 rgba(0,0,0,.18);}
+  .games-link{
+    flex:1;
+    text-decoration:none;
+    text-align:center;
+    background:#F8E7F0;
+    color:#7A4260;
+    border:2px solid #F1C6D8;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:4px;
+  }
+  .games-link span{font-size:22px;line-height:1;}
+  .games-link:hover{background:#FBEFF5;}
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]) .tab{background:rgba(255,255,255,.14);color:#F1EDE2;}
+    :root:not([data-theme="light"]) .tab.active{background:var(--card);color:var(--ink);}
+  }
+  :root[data-theme="dark"] .tab{background:rgba(255,255,255,.14);color:#F1EDE2;}
+  :root[data-theme="dark"] .tab.active{background:var(--card);color:var(--ink);}
+
+  .chips{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 10px;align-items:center;}
+  .chip{
+    padding:8px 14px;border-radius:999px;border:2px solid var(--title);background:transparent;
+    color:var(--title);font-weight:800;font-size:15px;cursor:pointer;
+  }
+  .chip.on{background:var(--title);color:#25392E;}
+  .chiplabel{color:var(--title);font-weight:800;font-size:15px;}
+  #letters .chip{font-size:20px;padding:6px 16px;}
+
+  .card{background:var(--card);border-radius:22px;padding:18px 16px 16px;box-shadow:0 6px 0 rgba(0,0,0,.14);}
+  .head{position:relative;display:flex;justify-content:center;align-items:center;gap:10px;margin-bottom:6px;min-height:38px;padding:0 92px;}
+  .head h2{margin:0;font-size:24px;font-weight:800;color:var(--accent);text-align:center;line-height:1.15;}
+  .head .pill{position:absolute;right:0;top:50%;transform:translateY(-50%);}
+  .pill{background:var(--accent-bg);color:var(--accent);font-weight:800;padding:6px 14px;border-radius:999px;font-size:17px;white-space:nowrap;}
+  .hint{margin:0 0 14px;text-align:center;font-size:18px;font-weight:700;color:var(--ink-soft);line-height:1.35;}
+
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
+  .grid.g4{grid-template-columns:repeat(4,1fr);}
+  .tile{
+    min-height:96px;border-radius:16px;border:3px solid var(--line);background:var(--tile);color:var(--ink);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:8px 4px;cursor:pointer;
+  }
+  .tile:disabled{opacity:1;color:var(--ink);cursor:default;}
+  .tile .em{font-size:44px;line-height:1;}
+  .tile .wd{font-size:17px;font-weight:800;}
+  .tile .letter{font-size:46px;font-weight:800;line-height:1;}
+  .tile .lsvg{width:100%;color:var(--ink);}
+  .tile .lsvg svg{width:100%;height:58px;display:block;}
+  .tile.right,.box.right{background:var(--ok-bg);border-color:var(--ok);}
+  .tile.wrong,.box.wrong,.btn.wrong{animation:shake .3s;border-color:var(--bad);}
+  .tile.wrong,.box.wrong{background:var(--bad-bg);}
+  @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+
+  .target{text-align:center;font-size:20px;font-weight:800;margin:0 0 12px;color:var(--ink);}
+  .target b{font-size:30px;color:var(--accent);margin:0 4px;}
+
+  .bigem{text-align:center;font-size:84px;line-height:1.1;margin:4px 0 8px;}
+  .wordrow{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:6px;}
+  .box{
+    width:56px;height:72px;border-radius:14px;border:3px solid var(--line);background:var(--tile);color:var(--ink);
+    font-size:38px;font-weight:800;cursor:pointer;
+  }
+  .box:disabled{opacity:1;color:var(--ink);cursor:default;}
+
+  .opts{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:10px 0;}
+  .btn{
+    padding:14px 22px;border-radius:16px;border:3px solid transparent;background:var(--accent);color:var(--on-accent);
+    font-weight:800;font-size:22px;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.2);min-height:56px;
+  }
+  .btn:active{transform:translateY(2px);box-shadow:none;}
+  .btn:disabled{opacity:.6;cursor:default;}
+  .btn.ghost{background:transparent;color:var(--accent);border-color:var(--accent);box-shadow:none;font-size:17px;padding:10px 18px;min-height:46px;}
+  .btn.okbtn{background:var(--ok);color:#fff;opacity:1;}
+  .btn.opt{font-size:18px;padding:12px 14px;line-height:1.2;min-width:112px;max-width:100%;}
+  .btn.opt .big{display:block;font-size:38px;margin-bottom:2px;}
+  .tools{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:0 0 12px;}
+  .tracebox+.tools,.bar+.tools{margin-top:12px;}
+
+  .bigline{display:flex;justify-content:center;background:var(--tile);border:3px solid var(--line);border-radius:18px;padding:12px;margin:0 auto 6px;max-width:420px;color:var(--ink);}
+  .bigline svg{width:100%;height:150px;}
+
+  .scen{text-align:center;}
+  .scen .em{font-size:72px;line-height:1.1;}
+  .scen .txt{font-size:22px;font-weight:800;line-height:1.3;margin:6px 6px 10px;}
+  .light svg{display:block;margin:0 auto 6px;height:200px;width:auto;}
+
+  .bigtext{text-align:center;background:var(--tile);border:3px solid var(--line);border-radius:18px;padding:16px 12px;margin:0 auto 8px;max-width:460px;color:var(--ink);}
+  .bigtext .em2{font-size:48px;line-height:1.15;}
+  .bigtext .lt{font-size:100px;font-weight:800;line-height:1.05;}
+  .bigtext .wd2{font-size:52px;font-weight:800;line-height:1.15;}
+  .bigtext .st{font-size:32px;font-weight:800;line-height:1.3;}
+  .dots{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;min-height:42px;margin:6px 0 4px;}
+  .dots .dot{width:34px;height:34px;border-radius:50%;background:var(--accent);}
+  .hl{color:var(--accent);}
+  nav.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;}
+  @media (min-width:720px){ nav.tabs{grid-template-columns:repeat(6,1fr);} }
+  .modetoggle{
+    display:flex;align-items:center;gap:8px;width:100%;margin:0 0 10px;padding:11px 14px;border-radius:14px;border:0;
+    background:rgba(255,255,255,.55);color:#25392E;font-weight:800;font-size:16px;cursor:pointer;text-align:left;
+  }
+  .modetoggle .mt-l{opacity:.7;font-weight:700;font-size:14px;}
+  .modetoggle b{flex:1;font-size:17px;}
+  .modetoggle #chev{font-size:18px;}
+  .chips.hidden{display:none;}
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]) .modetoggle{background:rgba(255,255,255,.14);color:#F1EDE2;}
+  }
+  :root[data-theme="dark"] .modetoggle{background:rgba(255,255,255,.14);color:#F1EDE2;}
+  .linkbtn{display:inline-block;text-decoration:none;text-align:center;}
+  .tocl{display:grid;gap:8px;margin-top:6px;}
+  .toc{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:10px 12px;border-radius:14px;border:3px solid var(--line);background:var(--tile);color:var(--ink);cursor:pointer;}
+  .toc .tocm{font-size:32px;line-height:1;}
+  .toc .tocn{flex:1;display:flex;flex-direction:column;gap:2px;}
+  .toc .tocn b{font-size:18px;}
+  .toc .tocn i{font-size:14px;font-style:normal;font-weight:700;color:var(--ink-soft);}
+  .toc .tocq{font-size:22px;}
+  .tocnote{margin:10px 4px 0;text-align:center;font-size:15px;font-weight:700;color:var(--ink-soft);}
+  .resl{text-align:left;margin:10px auto;max-width:460px;}
+  .resl div{font-size:17px;font-weight:700;margin:7px 0;line-height:1.35;}
+  .resl .goal{margin-top:12px;padding-top:10px;border-top:2px dashed var(--line);color:var(--accent);}
+  .bigtext.read{text-align:left;padding:16px 16px 8px;}
+  .rd{font-size:20px;line-height:1.5;font-weight:700;margin:0 0 12px;color:var(--ink);}
+  .rd.lead{color:var(--accent);font-size:21px;}
+  .rd.ask{color:var(--ink-soft);border-top:2px dashed var(--line);padding-top:10px;}
+  .tabs .tab{padding:9px 2px;font-size:14px;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0;}
+  .tabs .tab span{font-size:22px;line-height:1;}
+  .btn.wide{flex:1 1 100%;font-size:19px;padding:12px 14px;line-height:1.25;text-align:left;}
+  .box.slot{border-style:dashed;background:transparent;}
+  .box.slot:disabled{opacity:1;}
+  .grid.g2{grid-template-columns:repeat(2,1fr);}
+  .grid.g2 .tile{min-height:110px;}
+  .family-tree{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:0 auto;max-width:720px;padding:16px 10px 12px;border-radius:26px;background:linear-gradient(#EAF7E6 0 62%, #D79A54 62% 100%);overflow:hidden;}
+  .family-tree:before{content:"";position:absolute;left:50%;bottom:74px;width:46px;height:210px;transform:translateX(-50%);background:#8B5A2B;border-radius:24px 24px 8px 8px;box-shadow:inset 8px 0 rgba(255,255,255,.14);}
+  .family-tree:after{content:"";position:absolute;left:50%;bottom:210px;width:420px;height:210px;transform:translateX(-50%);background:rgba(93,151,78,.2);border:6px solid rgba(93,151,78,.28);border-radius:48% 52% 46% 54%;pointer-events:none;}
+  .family-side{position:relative;z-index:1;border:3px solid var(--line);border-radius:26px;padding:12px;background:rgba(255,255,255,.82);box-shadow:0 4px 0 rgba(0,0,0,.08);}
+  .family-side.mom{border-color:#D98AAE;background:rgba(255,243,248,.9);}
+  .family-side.dad{border-color:#83A7DF;background:rgba(241,246,255,.9);}
+  :root[data-theme="dark"] .family-side.mom{background:#3B2530;}
+  :root[data-theme="dark"] .family-side.dad{background:#243145;}
+  .family-side h3{margin:0 0 8px;text-align:center;color:var(--accent);font-size:18px;}
+  .tree-generation{position:relative;margin:0 0 12px;padding-top:12px;}
+  .tree-generation:before{content:"";position:absolute;left:14%;right:14%;top:2px;border-top:3px solid rgba(107,83,44,.45);}
+  .tree-generation:after{content:"";position:absolute;left:50%;top:2px;height:12px;border-left:3px solid rgba(107,83,44,.45);}
+  .tree-generation.parents:before{left:22%;right:22%;}
+  .tree-label{margin:0 0 7px;text-align:center;font-size:13px;font-weight:800;color:var(--ink-soft);}
+  .tree-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-bottom:7px;}
+  .tree-row.three{grid-template-columns:repeat(3,minmax(0,1fr));}
+  .tree-row.four{grid-template-columns:repeat(4,minmax(0,1fr));}
+  .tree-row.one{grid-template-columns:1fr;}
+  .tree-slot{min-height:66px;border:2px dashed var(--line);border-radius:14px;background:rgba(255,255,255,.55);padding:5px;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:800;font-size:13px;color:var(--ink-soft);}
+  .tree-slot.textonly{border-style:solid;background:rgba(255,255,255,.28);color:var(--ink);cursor:default;}
+  .tree-slot.filled{border-style:solid;background:var(--ok-bg);color:var(--ink);}
+  .tree-slot .person-card{width:100%;cursor:default;}
+  .person-bank{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin:12px 0 4px;}
+  .person-card{border:2px solid var(--line);border-radius:13px;background:var(--tile);color:var(--ink);padding:7px 9px;font-weight:800;font-size:14px;cursor:grab;box-shadow:0 2px 0 rgba(0,0,0,.12);}
+  .person-card.mom{border-color:#D98AAE;background:#FFF3F8;}
+  .person-card.dad{border-color:#83A7DF;background:#F1F6FF;}
+  .person-card.me{border-color:#E7C35D;background:#FFF8D8;}
+  :root[data-theme="dark"] .person-card.mom{background:#3B2530;}
+  :root[data-theme="dark"] .person-card.dad{background:#243145;}
+  :root[data-theme="dark"] .person-card.me{background:#3E351F;}
+  .person-card:active{cursor:grabbing;}
+  .person-card .pe{font-size:24px;display:block;line-height:1;}
+  .person-card.used{opacity:.45;cursor:default;}
+  .person-card.selected{outline:3px solid var(--accent);}
+  .tree-couple{display:grid;grid-template-columns:1fr 1fr;gap:7px;}
+  .tree-me{position:relative;z-index:1;grid-column:1 / -1;border:3px solid var(--accent);border-radius:22px;padding:10px;background:rgba(222,231,247,.94);text-align:center;font-weight:800;color:var(--accent);}
+  .tree-parent-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:7px;margin:6px 0 7px;}
+  .tree-me-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:6px;}
+  .mini-home{display:flex;justify-content:center;gap:10px;margin:0 auto 10px;max-width:520px;}
+  .room-card{width:min(100%,260px);border:3px solid var(--line);background:var(--tile);border-radius:16px;padding:12px 8px;text-align:center;font-weight:800;}
+  .room-card .em{font-size:46px;line-height:1.1;}
+  .room-card small{display:block;color:var(--ink-soft);font-size:14px;line-height:1.25;}
+  @media (max-width:640px){.family-tree{grid-template-columns:1fr}.family-tree:before,.family-tree:after{display:none}.tree-row.four{grid-template-columns:repeat(2,1fr)}.tree-parent-grid,.tree-me-grid{grid-template-columns:1fr}}
+  .em svg,.em2 svg,.bigem svg{display:inline-block;width:1em;height:1em;vertical-align:-0.12em;}
+  .tile .letter,.tile .wd,.bigtext .lt,.bigtext .wd2,.bigtext .st,.box,.target b{font-family:'Andika','Nunito',system-ui,sans-serif;font-weight:700;}
+  .nav{display:grid;grid-template-columns:56px 1fr 56px;align-items:center;gap:8px;margin-top:14px;padding-top:12px;border-top:2px dashed var(--line);}
+  .nav .btn.ghost{width:56px;height:56px;padding:0;border-radius:14px;font-size:24px;line-height:1;display:flex;align-items:center;justify-content:center;}
+  .prog{font-weight:800;color:var(--ink-soft);font-size:17px;white-space:nowrap;text-align:center;}
+  @media (max-width:420px){
+    .bigtext .lt{font-size:84px;}
+    .bigtext .wd2{font-size:42px;}
+    .bigtext .st{font-size:27px;}
+  }
+
+  .tracebox{position:relative;width:100%;aspect-ratio:2/1;background:var(--tile);border:3px solid var(--line);border-radius:18px;overflow:hidden;}
+  .tracebox svg,.tracebox canvas{position:absolute;inset:0;width:100%;height:100%;}
+  .tracebox canvas{touch-action:none;cursor:crosshair;}
+  .bar{height:12px;border-radius:6px;background:var(--line);margin:10px 0 0;overflow:hidden;}
+  .bar i{display:block;height:100%;width:0;background:var(--ok);transition:width .1s;}
+
+  .cheer{min-height:36px;margin-top:10px;text-align:center;font-size:20px;font-weight:800;color:var(--ink-soft);line-height:1.3;}
+  .cheer.ok{color:var(--ok);}
+
+  .note{margin:16px 4px 0;text-align:center;color:var(--title);opacity:.9;font-size:14px;font-weight:700;line-height:1.4;}
+  @media (max-width:420px){
+    .tile .em{font-size:38px;}
+    .tile .letter{font-size:40px;}
+    .box{width:48px;height:64px;font-size:32px;}
+    .chip{font-size:14px;padding:7px 12px;}
+    .tab{font-size:14px;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .tile.wrong,.box.wrong,.btn.wrong{animation:none;}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+<main>
+  <header>
+    <h1>🌍 Свет око нас</h1>
+    <p>Породица, кућа, насеље и правила понашања</p>
+  </header>
+
+  <nav class="tabs" id="tabs">
+    <button class="tab" data-tab="f"><span>👪</span>Породица и кућа</button>
+    <button class="tab" data-tab="n"><span>🏘️</span>Насеље</button>
+    <a class="games-link" href="index.html"><span>🎲</span>Игре</a>
+  </nav>
+
+  <button class="modetoggle" id="modetoggle" aria-expanded="false"><span class="mt-l">Игра:</span><b id="modecur"></b><span id="chev">▾</span></button>
+  <div class="chips" id="modes"></div>
+  <div class="chips" id="letters" style="display:none"></div>
+  <div class="chips" id="cases" style="display:none"></div>
+  <div class="chips" id="stories" style="display:none"></div>
+
+  <section class="card">
+    <div class="head"><h2 id="title"></h2><span class="pill" id="stars">⭐ 0</span></div>
+    <p class="hint" id="hint"></p>
+    <div id="stage"></div>
+    <div class="cheer" id="cheer" aria-live="polite"></div>
+    <div class="nav"><button class="btn ghost" id="navprev" aria-label="Претходно">◀</button><span class="prog" id="prog"></span><button class="btn ghost" id="navnext" aria-label="Следеће">▶</button></div>
+  </section>
+
+  <p class="note">За родитеље: породица, породично стабло, моја кућа, моје насеље, град и село, правила понашања и семафор. Звездице се броје у свакој игри и крећу од нуле када се игра почне поново.</p>
+</main>
+</div>
+
+<script>
+(function(){
+  var $ = function(s){ return document.querySelector(s); };
+  var stage = $('#stage'), cheerEl = $('#cheer');
+
+  function shuffle(a){ a = a.slice(); for (var i = a.length - 1; i > 0; i--){ var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function pick(a, n){ return shuffle(a).slice(0, n); }
+  function rnd(a, b){ return a + Math.random() * (b - a); }
+  function cap(s){ return s.charAt(0).toUpperCase() + s.slice(1); }
+  function cssVar(n){ return getComputedStyle(document.documentElement).getPropertyValue(n).trim(); }
+
+  /* latinicna slova koja lice na cirilicu -> cirilica (zastita podataka) */
+  var LOOK = { a:'\u0430', e:'\u0435', o:'\u043E', p:'\u0440', c:'\u0441', x:'\u0445', y:'\u0443', k:'\u043A', m:'\u043C', t:'\u0442',
+               A:'\u0410', B:'\u0412', E:'\u0415', K:'\u041A', M:'\u041C', H:'\u041D', O:'\u041E', P:'\u0420', C:'\u0421', T:'\u0422', X:'\u0425' };
+  function fix(s){ return s.replace(/[aeopcxykmtABEKMHOPCTX]/g, function(ch){ return LOOK[ch]; }); }
+
+  var LET = { A: 0x410, M: 0x41C, T: 0x422, I: 0x418 };
+  function up(k){ return String.fromCharCode(LET[k]); }
+  function lo(k){ return String.fromCharCode(LET[k] + 32); }
+  var OTHER = [0x41E, 0x415, 0x423, 0x41D, 0x420, 0x41A, 0x421, 0x412, 0x414, 0x41F, 0x411, 0x413];
+
+  var token = 0;
+  function later(fn, ms){ var t = token; setTimeout(function(){ if (t === token) fn(); }, ms); }
+
+  var CHEERS = ['Браво!', 'Одлично!', 'Тачно!', 'Супер!', 'Одлично радиш!', 'Ти то умеш!'];
+  function cheer(msg, ok){
+    cheerEl.textContent = msg || CHEERS[Math.floor(Math.random() * CHEERS.length)];
+    cheerEl.className = 'cheer' + (ok === false ? '' : ' ok');
+  }
+  function clearCheer(){ cheerEl.textContent = ''; cheerEl.className = 'cheer'; }
+  function setHint(t){ $('#hint').textContent = t; }
+  function shakeEl(b){ b.classList.add('wrong'); setTimeout(function(){ b.classList.remove('wrong'); }, 450); }
+
+  /* ---------- runde: prethodno / sledece, zavrsni ekran ---------- */
+  var N_ROUNDS = 8;
+  var hist = {}, starred = {}, curH = null, curRound = '';
+  var realRandom = Math.random;
+  function newSeed(){ return Math.floor(realRandom() * 4294967296); }
+  function mulberry32(a){
+    return function(){
+      a |= 0; a = a + 0x6D2B79F5 | 0;
+      var t = Math.imul(a ^ a >>> 15, 1 | a);
+      t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+      return ((t ^ t >>> 14) >>> 0) / 4294967296;
+    };
+  }
+  function sessPick(list){
+    var r = mulberry32(curH.sess), a = list.slice();
+    for (var i = a.length - 1; i > 0; i--){ var j = Math.floor(r() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; }
+    return a[curH.i % a.length];
+  }
+
+  try { localStorage.removeItem('lazar_n1'); } catch (e) {}
+  function addStar(k){
+    if (curRound && starred[curRound]) return;
+    if (curRound) starred[curRound] = true;
+    if (curH) curH.won++;
+    paintStars();
+  }
+  function paintStars(){ $('#stars').textContent = '⭐ ' + (curH ? curH.won : 0); }
+
+  function isWide(){ return typeof window.matchMedia === 'function' && window.matchMedia('(min-width: 720px)').matches; }
+  var state = { tab: 'f', letter: 'A', cs: 'B', story: 'pace', modesOpen: isWide(),
+                mode: { a: 'pics', l: 'kind', f: 'familyTree', n: 'places', b: 'tbook', e: 'elisten' } };
+
+  /* ---------- glas (samo ako uredjaj ima srpski glas) ---------- */
+  var synth = ('speechSynthesis' in window) ? window.speechSynthesis : null;
+  var voices = [];
+  function loadVoices(){ try { voices = synth ? synth.getVoices() : []; } catch (e) { voices = []; } }
+  if (synth){ loadVoices(); synth.onvoiceschanged = loadVoices; }
+  /* ---------- pomocno: "nadji sve" ---------- */
+  function findAll(o){
+    var g = document.createElement('div');
+    g.className = 'grid' + (o.cols === 4 ? ' g4' : '');
+    var need = 0, found = 0;
+    o.items.forEach(function(it){ if (o.isTarget(it)) need++; });
+    o.items.forEach(function(it){
+      var b = document.createElement('button');
+      b.className = 'tile';
+      b.innerHTML = o.render(it);
+      b.onclick = function(){
+        if (b.disabled) return;
+        if (o.isTarget(it)){
+          b.classList.add('right'); b.disabled = true; found++;
+          if (o.onHit) o.onHit(it);
+          if (found === need) o.onDone();
+        } else {
+          shakeEl(b);
+          if (o.onWrong) o.onWrong(it);
+        }
+      };
+      g.appendChild(b);
+    });
+    stage.appendChild(g);
+  }
+
+  function choiceButtons(labels, correctIdx, msgOk, next, star, cls){
+    var box = document.createElement('div');
+    box.className = 'opts';
+    var btns = [];
+    labels.forEach(function(t, i){
+      var b = document.createElement('button');
+      b.className = 'btn' + (cls ? ' ' + cls : '');
+      b.textContent = t;
+      b.onclick = function(){
+        if (b.disabled) return;
+        if (i === correctIdx){
+          b.classList.add('okbtn');
+          btns.forEach(function(x){ x.disabled = true; });
+          cheer(msgOk); addStar(star); later(next, 2200);
+        } else { shakeEl(b); cheer('Пробај поново 🙂', false); }
+      };
+      btns.push(b); box.appendChild(b);
+    });
+    stage.appendChild(box);
+  }
+
+  /* ================= SLOVA A M T I ================= */
+  var WORDS = [
+    { w: 'авион', e: '✈️' }, { w: 'ауто', e: '🚗' }, { w: 'ананас', e: '🍍' }, { w: 'ајкула', e: '🦈' }, { w: 'аутобус', e: '🚌' }, { w: 'аплауз', e: '👏' },
+    { w: 'мачка', e: '🐱' }, { w: 'месец', e: '🌙' }, { w: 'мајмун', e: '🐵' }, { w: 'миш', e: '🐭' }, { w: 'море', e: '🌊' },
+    { w: 'маказе', e: '✂️' }, { w: 'мрав', e: '🐜' }, { w: 'мед', e: '🍯' }, { w: 'млеко', e: '🥛' }, { w: 'мост', e: '🌉' }, { w: 'мајица', e: '👕' },
+    { w: 'торта', e: '🎂' }, { w: 'тигар', e: '🐯' }, { w: 'трактор', e: '🚜' }, { w: 'торба', e: '👜' }, { w: 'телефон', e: '📱' },
+    { w: 'тањир', e: '🍽️' }, { w: 'тролејбус', e: '🚎' }, { w: 'такси', e: '🚕' }, { w: 'туш', e: '🚿' },
+    { w: 'играчка', e: '🧸' }, { w: 'игра', e: '🎲' }, { w: 'ињекција', e: '💉' }, { w: 'изложба', e: '🖼️' }, { w: 'ирвас', e: '🦌' }, { w: 'инструмент', e: '🎻' },
+    { w: 'лопта', e: '⚽' }, { w: 'кућа', e: '🏠' }, { w: 'сунце', e: '☀️' }, { w: 'слон', e: '🐘' }, { w: 'воз', e: '🚂' }, { w: 'риба', e: '🐟' },
+    { w: 'цвет', e: '🌸' }, { w: 'пас', e: '🐶' }, { w: 'зец', e: '🐰' }, { w: 'јабука', e: '🍎' }, { w: 'банана', e: '🍌' }, { w: 'кишобран', e: '☂️' },
+    { w: 'кључ', e: '🔑' }, { w: 'сат', e: '🕐' }, { w: 'књига', e: '📖' }, { w: 'дрво', e: '🌳' }, { w: 'коњ', e: '🐴' }, { w: 'жаба', e: '🐸' },
+    { w: 'нос', e: '👃' }, { w: 'ухо', e: '👂' }, { w: 'ракета', e: '🚀' }, { w: 'гитара', e: '🎸' }, { w: 'патка', e: '🦆' }, { w: 'крава', e: '🐄' },
+    { w: 'змија', e: '🐍' }, { w: 'лампа', e: '💡' }, { w: 'слика', e: '🏞️' }, { w: 'башта', e: '🏡' }, { w: 'лисица', e: '🦊' }, { w: 'кутија', e: '📦' }, { w: 'тиква', e: '🎃' },
+    { w: 'мама', e: '👩' }, { w: 'тата', e: '👨' }, { w: 'зуб', e: '🦷' }, { w: 'око', e: '👁️' }
+  ];
+  var IC = {
+    sto: '<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="14" width="38" height="7" rx="2" fill="#a1743d"/><rect x="9" y="21" width="4" height="20" fill="#7d5c35"/><rect x="35" y="21" width="4" height="20" fill="#7d5c35"/></svg>',
+    tepih: '<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="13" width="36" height="22" rx="2" fill="#c0392b"/><rect x="10" y="17" width="28" height="14" fill="none" stroke="#f5d76e" stroke-width="2"/><path d="M10 9v4M16 9v4M22 9v4M28 9v4M34 9v4M40 9v4M10 35v4M16 35v4M22 35v4M28 35v4M34 35v4M40 35v4" stroke="#f5d76e" stroke-width="2" stroke-linecap="round"/></svg>',
+    dugme: '<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="17" fill="#5dade2" stroke="#2874a6" stroke-width="2"/><circle cx="24" cy="24" r="11" fill="none" stroke="#2874a6" stroke-width="1.5"/><circle cx="20" cy="21" r="2.2" fill="#1b4f72"/><circle cx="28" cy="21" r="2.2" fill="#1b4f72"/><circle cx="20" cy="27" r="2.2" fill="#1b4f72"/><circle cx="28" cy="27" r="2.2" fill="#1b4f72"/></svg>',
+    igla: '<svg viewBox="0 0 48 48" aria-hidden="true"><line x1="9" y1="41" x2="37" y2="8" stroke="#95a5a6" stroke-width="2.6" stroke-linecap="round"/><ellipse cx="37" cy="9" rx="1.7" ry="3.4" transform="rotate(40 37 9)" fill="none" stroke="#7f8c8d" stroke-width="1.5"/><path d="M36 10 C28 20 44 25 34 36" fill="none" stroke="#e74c3c" stroke-width="2"/></svg>',
+    zhir: '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 24 C14 38 24 44 24 44 C24 44 34 38 34 24 Z" fill="#c9a24d"/><path d="M11 25 C11 14 37 14 37 25 Z" fill="#7d5c35"/><rect x="22" y="8" width="4" height="7" rx="1.5" fill="#5b3f24"/></svg>',
+    glista: '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 33 C12 15 20 42 26 27 S38 14 42 22" fill="none" stroke="#e59866" stroke-width="7" stroke-linecap="round"/><circle cx="41" cy="20" r="1.7" fill="#333"/></svg>',
+    kocka: '<svg viewBox="0 0 48 48" aria-hidden="true"><polygon points="24,6 40,14 24,22 8,14" fill="#f5b041"/><polygon points="8,14 24,22 24,42 8,34" fill="#e67e22"/><polygon points="40,14 24,22 24,42 40,34" fill="#ca6f1e"/></svg>'
+  };
+  WORDS.push(
+    { w: 'рак', e: '🦀' }, { w: 'бубамара', e: '🐞' }, { w: 'писмо', e: '✉️' }, { w: 'мара', e: '👧' },
+    { w: 'дугме', e: IC.dugme }, { w: 'када', e: '🛁' }, { w: 'метла', e: '🧹' }, { w: 'чамац', e: '🛶' },
+    { w: 'иглу', e: '❄️🏠' }, { w: 'рам', e: '🖼️' }, { w: 'тенис', e: '🎾' }, { w: 'скијање', e: '⛷️' },
+    { w: 'клизање', e: '⛸️' }, { w: 'пливање', e: '🏊' }, { w: 'карате', e: '🥋' }, { w: 'жир', e: IC.zhir },
+    { w: 'киви', e: '🥝' }, { w: 'лист', e: '🍂' }, { w: 'шал', e: '🧣' }, { w: 'капа', e: '🧢' },
+    { w: 'рукавице', e: '🧤' }, { w: 'сто', e: IC.sto }, { w: 'кревет', e: '🛏️' }, { w: 'тепих', e: IC.tepih },
+    { w: 'машна', e: '🎀' }, { w: 'игла', e: IC.igla }, { w: 'тигањ', e: '🍳' }, { w: 'мотоцикл', e: '🏍️' },
+    { w: 'глиста', e: IC.glista }, { w: 'петао', e: '🐓' }, { w: 'камила', e: '🐪' }, { w: 'коцка', e: IC.kocka }
+  );
+  WORDS.forEach(function(x){ x.w = fix(x.w); });
+  /* reci iz udzbenika imaju prednost u igrama */
+  var BOOK = ('пас рак ајкула жаба миш мачка бубамара мајмун маказе писмо мара мама мост књига дугме када метла чамац мајица ' +
+    'кишобран иглу рам тенис скијање клизање пливање карате ирвас жир киви лист шал капа рукавице торта сто кревет тепих ' +
+    'машна игла тигањ ауто мотоцикл телефон патка глиста тигар лисица петао камила коцка').split(' ').map(fix);
+  WORDS.forEach(function(x){ x.b = BOOK.indexOf(x.w) >= 0; if (x.w === fix('изложба')) x.e = '🎨'; });
+  function pickPref(list, n){
+    var b = pick(list.filter(function(x){ return x.b; }), n);
+    if (b.length < n) b = b.concat(pick(list.filter(function(x){ return !x.b; }), n - b.length));
+    return b;
+  }
+  function curLetter(){ return state.letter === 'ALL' ? pick(['A', 'M', 'T', 'I'], 1)[0] : state.letter; }
+  function startsWith(x, k){ return x.w.charAt(0) === lo(k); }
+  function contains(x, k){ return x.w.indexOf(lo(k)) >= 0; }
+
+  function runPics(){
+    var k = curLetter();
+    setHint('Тапни све слике чије име почиње на слово ' + up(k) + '.');
+    var targets = WORDS.filter(function(x){ return startsWith(x, k); });
+    var nt = Math.min(targets.length, 2 + Math.floor(Math.random() * 2));
+    var others = WORDS.filter(function(x){ return !contains(x, k); });
+    if (others.length < 6 - nt) others = WORDS.filter(function(x){ return !startsWith(x, k); });
+    var items = shuffle(
+      pickPref(targets, nt).map(function(x){ return { w: x.w, e: x.e, a: true }; })
+        .concat(pickPref(others, 6 - nt).map(function(x){ return { w: x.w, e: x.e, a: false }; }))
+    );
+    findAll({
+      items: items, cols: 3,
+      isTarget: function(i){ return i.a; },
+      render: function(i){ return '<span class="em">' + i.e + '</span><span class="wd">' + i.w + '</span>'; },
+      onWrong: function(i){ cheer('Реч „' + i.w + '“ не почиње на ' + up(k) + '.', false); },
+      onDone: function(){ cheer(); addStar('a'); later(go, 1800); }
+    });
+  }
+
+  function runFind(){
+    var k = curLetter();
+    setHint('Тапни сва слова ' + up(k) + ' и ' + lo(k) + '.');
+    var na = 3 + Math.floor(Math.random() * 3);
+    var items = [];
+    for (var i = 0; i < na; i++) items.push({ c: (i % 2 ? lo(k) : up(k)), a: true });
+    var codes = OTHER.slice();
+    ['A', 'M', 'T', 'I'].forEach(function(x){ if (x !== k) codes.push(LET[x]); });
+    pick(codes, 12 - na).forEach(function(cd){
+      items.push({ c: String.fromCharCode(Math.random() < 0.5 ? cd : cd + 32), a: false });
+    });
+    stage.insertAdjacentHTML('beforeend', '<div class="target">Тражимо: <b>' + up(k) + '</b> <b>' + lo(k) + '</b></div>');
+    findAll({
+      items: shuffle(items), cols: 4,
+      isTarget: function(i){ return i.a; },
+      render: function(i){ return '<span class="letter">' + i.c + '</span>'; },
+      onWrong: function(){ cheer('То није ' + up(k) + '. Пробај друго слово.', false); },
+      onDone: function(){ cheer(); addStar('a'); later(go, 1800); }
+    });
+  }
+
+  function runInWord(){
+    var k = curLetter();
+    setHint('Тапни свако слово ' + up(k) + ' у речи.');
+    var cand = WORDS.filter(function(x){ return contains(x, k) && x.w.length <= 9; });
+    var it = pickPref(cand, 1)[0];
+    var letters = it.w.toUpperCase().split('');
+    var need = letters.filter(function(c){ return c === up(k); }).length, found = 0;
+    stage.innerHTML = '<div class="bigem">' + it.e + '</div><div class="wordrow"></div>' +
+      '';
+    var row = stage.querySelector('.wordrow');
+    letters.forEach(function(ch){
+      var b = document.createElement('button');
+      b.className = 'box'; b.textContent = ch;
+      b.onclick = function(){
+        if (b.disabled) return;
+        if (ch === up(k)){
+          b.classList.add('right'); b.disabled = true; found++;
+          if (found === need){ cheer('Има ' + need + ' × ' + up(k) + '!'); addStar('a'); later(go, 2200); }
+        } else { shakeEl(b); }
+      };
+      row.appendChild(b);
+    });
+  }
+
+  /* ---------- slovo / rec / recenica ---------- */
+  var SENTENCES = [
+    { t: 'Мама има торту.', e: '👩🎂' },
+    { t: 'Тата има ауто.', e: '👨🚗' },
+    { t: 'Мачка спава.', e: '🐱' },
+    { t: 'Тигар трчи.', e: '🐯' },
+    { t: 'Авион лети.', e: '✈️' },
+    { t: 'Мајмун једе банану.', e: '🐵🍌' },
+    { t: 'Пас лаје.', e: '🐶' },
+    { t: 'Лопта је округла.', e: '⚽' },
+    { t: 'Сунце сија.', e: '☀️' },
+    { t: 'Мама и тата се смеју.', e: '👩👨' },
+    { t: 'Риба плива.', e: '🐟' }
+  ];
+  SENTENCES.forEach(function(x){ x.t = fix(x.t); });
+
+  function hl(text, k){
+    var lc = lo(k), uc = up(k), out = '';
+    for (var i = 0; i < text.length; i++){
+      var c = text.charAt(i);
+      out += (c === lc || c === uc) ? '<span class="hl">' + c + '</span>' : c;
+    }
+    return out;
+  }
+
+  function runSRR(){
+    var k = curLetter();
+    setHint('Слово је једно. Реч има више слова. Реченица има више речи.');
+    var kinds = ['letter', 'word', 'sentence'];
+    var kind = pick(kinds, 1)[0], html, msg, say = null;
+    if (kind === 'letter'){
+      var ch = Math.random() < 0.5 ? up(k) : lo(k);
+      html = '<div class="lt"><span class="hl">' + ch + '</span></div>';
+      msg = 'Тачно! Ово је слово ' + up(k) + '. Слово је један знак.';
+    } else if (kind === 'word'){
+      var w = pickPref(WORDS.filter(function(x){ return startsWith(x, k); }), 1)[0];
+      html = '<div class="em2">' + w.e + '</div><div class="wd2">' + hl(w.w, k) + '</div>';
+      msg = 'Тачно! Реч „' + w.w + '“ почиње на слово ' + up(k) + ' и има ' + w.w.length + ' слова.';
+      say = w.w;
+    } else {
+      var sp = SENTENCES.filter(function(x){ return x.t.indexOf(lo(k)) >= 0 || x.t.indexOf(up(k)) >= 0; });
+      var s = pick(sp, 1)[0];
+      html = '<div class="em2">' + s.e + '</div><div class="st">' + hl(s.t, k) + '</div>';
+      msg = 'Тачно! Реченица почиње великим словом и на крају има тачку. Слово ' + up(k) + ' је у њој.';
+      say = s.t;
+    }
+    stage.innerHTML = '<div class="bigtext">' + html + '</div>' +
+      (say ? '' : '');
+    choiceButtons(['Слово', 'Реч', 'Реченица'], kinds.indexOf(kind), msg, go, 'a');
+  }
+
+  /* ---------- samoglasnik / suglasnik ---------- */
+  function isVowelKey(k){ return k === 'A' || k === 'I'; }
+  function runTapVowel(){
+    var wantV = Math.random() < 0.5, items = [];
+    setHint(wantV ? 'Тапни све самогласнике.' : 'Тапни све сугласнике.');
+    ['A', 'M', 'T', 'I'].forEach(function(k){
+      items.push({ c: up(k), v: isVowelKey(k) });
+      items.push({ c: lo(k), v: isVowelKey(k) });
+    });
+    findAll({
+      items: shuffle(items), cols: 4,
+      isTarget: function(i){ return i.v === wantV; },
+      render: function(i){ return '<span class="letter">' + i.c + '</span>'; },
+      onWrong: function(i){ cheer('Слово ' + i.c + ' је ' + (i.v ? 'самогласник' : 'сугласник') + '.', false); },
+      onDone: function(){ cheer(); addStar('a'); later(go, 1800); }
+    });
+  }
+
+  /* ---------- slozi rec ---------- */
+  function runBuild(){
+    var k = curLetter();
+    setHint('Од слова сложи реч. Тапни слова редом.');
+    var cand = WORDS.filter(function(x){ return contains(x, k) && x.w.length >= 3 && x.w.length <= 6; });
+    var it = pickPref(cand, 1)[0];
+    var L = it.w.toUpperCase().split(''), pos = 0;
+    stage.innerHTML = '<div class="bigtext"><div class="em2" style="font-size:72px">' + it.e + '</div></div>' +
+      '<div class="tools"><button class="btn ghost" id="help">💡 Помоћ</button></div>' +
+      '<div class="wordrow" id="slots"></div><div class="wordrow" id="tiles"></div>';
+    $('#help').onclick = function(){ cheer('Реч је „' + it.w + '“.', false); };
+    var slots = [], slotBox = $('#slots'), tileBox = $('#tiles');
+    function ltr(c){ return c === up(k) ? '<span class="hl">' + c + '</span>' : c; }
+    L.forEach(function(){
+      var b = document.createElement('button');
+      b.className = 'box slot'; b.disabled = true; b.innerHTML = '&nbsp;';
+      slots.push(b); slotBox.appendChild(b);
+    });
+    shuffle(L.map(function(c){ return c; })).forEach(function(c){
+      var b = document.createElement('button');
+      b.className = 'box'; b.innerHTML = ltr(c);
+      b.onclick = function(){
+        if (b.disabled) return;
+        if (c === L[pos]){
+          slots[pos].innerHTML = ltr(c); slots[pos].classList.remove('slot'); slots[pos].classList.add('right');
+          b.disabled = true; b.classList.add('right'); pos++;
+          if (pos === L.length){ cheer('Браво! Сложио си реч „' + it.w + '“.'); addStar('a'); later(go, 2800); }
+          else clearCheer();
+        } else { shakeEl(b); }
+      };
+      tileBox.appendChild(b);
+    });
+  }
+
+  /* ---------- koliko glasova u reci ---------- */
+  function glasWord(n){ return n === 1 ? 'глас' : (n >= 2 && n <= 4 ? 'гласа' : 'гласова'); }
+  function runSounds(){
+    var k = curLetter();
+    setHint('Изговори реч полако и тапни за сваки глас.');
+    var cand = WORDS.filter(function(x){ return contains(x, k) && x.w.length >= 2 && x.w.length <= 6; });
+    var it = pickPref(cand, 1)[0], n = it.w.length, count = 0, tries = 0, done = false;
+    stage.innerHTML = '<div class="bigtext"><div class="em2" style="font-size:72px">' + it.e + '</div><div class="wd2">' + hl(it.w, k) + '</div></div>' +
+      '' +
+      '<div class="dots" id="dots"></div>' +
+      '<div class="opts"><button class="btn" id="tap">👆 Глас</button></div>' +
+      '<div class="tools"><button class="btn ghost" id="reset">Испочетка</button><button class="btn" id="check">Провери ✓</button></div>' +
+      '<div class="wordrow" id="wr"></div>';
+    function paint(){
+      var h = '';
+      for (var i = 0; i < count; i++) h += '<span class="dot"></span>';
+      $('#dots').innerHTML = h;
+    }
+    function reveal(){
+      $('#wr').innerHTML = it.w.toUpperCase().split('').map(function(c){
+        return '<button class="box right" disabled>' + (c === up(k) ? '<span class="hl">' + c + '</span>' : c) + '</button>';
+      }).join('');
+    }
+    $('#tap').onclick = function(){ if (done || count >= 12) return; count++; paint(); };
+    $('#reset').onclick = function(){ if (done) return; count = 0; paint(); clearCheer(); };
+    $('#check').onclick = function(){
+      if (done) return;
+      if (count === 0){ cheer('Прво тапни за сваки глас.', false); return; }
+      if (count === n){
+        done = true; reveal();
+        cheer('Тачно! Реч „' + it.w + '“ има ' + n + ' ' + glasWord(n) + '.');
+        addStar('a'); later(go, 3200);
+      } else {
+        tries++;
+        if (tries >= 2){
+          done = true; reveal();
+          cheer('Реч „' + it.w + '“ има ' + n + ' ' + glasWord(n) + '. Пробајмо другу реч.', false);
+          later(go, 3800);
+        } else {
+          cheer('Изговори реч још једном, споро, и тапни за сваки глас.', false);
+          count = 0; paint();
+        }
+      }
+    };
+  }
+
+  /* ---------- crtamo slova A M T I (redosled poteza kao u bukvaru) ---------- */
+  var LETTER_STROKES = {
+    A: { U: ['M150 45 L60 255', 'M150 45 L240 255', 'M98 175 L202 175'],
+         L: ['M192 128 A60 60 0 1 0 192 212', 'M209 108 L209 234'] },
+    M: { U: ['M60 45 L60 255', 'M60 45 L150 185', 'M150 185 L240 45', 'M240 45 L240 255'],
+         L: ['M90 110 L90 230', 'M90 110 L150 200', 'M150 200 L210 110', 'M210 110 L210 230'] },
+    T: { U: ['M150 50 L150 255', 'M55 50 L245 50'],
+         L: ['M150 105 L150 235', 'M100 105 L200 105'] },
+    I: { U: ['M60 45 L60 255', 'M60 255 L240 45', 'M240 45 L240 255'],
+         L: ['M90 110 L90 230', 'M90 230 L210 110', 'M210 110 L210 230'] }
+  };
+  function runDrawLetter(){
+    var k = curLetter();
+    var phases = state.cs === 'B' ? ['U', 'L'] : [state.cs];
+    var COV = 16, END_R = 18;
+
+    function phase(idx){
+      var big = phases[idx] === 'U';
+      var strokes = LETTER_STROKES[k][phases[idx]], n = strokes.length, glyph = big ? up(k) : lo(k);
+      var kindTxt = big ? 'Велико слово ' : 'Мало слово ';
+      var inner = '<defs><marker id="arr" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto">' +
+        '<path d="M0 0 L10 5 L0 10 z" style="fill:var(--ink)"/></marker></defs>';
+      strokes.forEach(function(d, i){
+        inner += '<path id="gs' + i + '" d="' + d + '" fill="none" style="stroke:var(--accent-bg)" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/>';
+      });
+      strokes.forEach(function(d, i){
+        inner += '<path id="gd' + i + '" d="' + d + '" fill="none" style="stroke:var(--ink-soft)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 9" marker-end="url(#arr)"/>';
+      });
+      strokes.forEach(function(d, i){
+        var m = /M(\d+) (\d+)/.exec(d);
+        inner += '<g id="gb' + i + '"><circle cx="' + m[1] + '" cy="' + m[2] + '" r="12" style="fill:var(--ok)"/>' +
+          '<text x="' + m[1] + '" y="' + (+m[2] + 5) + '" font-size="15" font-weight="800" text-anchor="middle" style="fill:var(--on-accent)">' + (i + 1) + '</text></g>';
+      });
+      var K = canvasBox(inner, true, 300, 300), cv = K.cv, ctx = K.ctx, pos = K.pos;
+      ctx.lineWidth = 12;
+      var samples = [];
+      strokes.forEach(function(d, i){
+        var el = $('#gd' + i), len = el.getTotalLength(), a = [];
+        for (var q = 0; q <= len; q += 6){ var pt = el.getPointAtLength(q); a.push([pt.x, pt.y]); }
+        var pe = el.getPointAtLength(len); a.push([pe.x, pe.y]);
+        samples.push(a);
+      });
+      var cur = 0, user = [], paths = [], drawing = false, last = null, done = false;
+
+      function near(p, arr, r){
+        for (var i = 0; i < arr.length; i++) if (Math.hypot(p[0] - arr[i][0], p[1] - arr[i][1]) <= r) return true;
+        return false;
+      }
+      function addPts(a, b){
+        var d = Math.hypot(b[0] - a[0], b[1] - a[1]), st = Math.max(1, Math.ceil(d / 6));
+        for (var q = 1; q <= st; q++) user.push([a[0] + (b[0] - a[0]) * q / st, a[1] + (b[1] - a[1]) * q / st]);
+      }
+      function cover(){
+        var S = samples[cur], c = 0;
+        for (var a = 0; a < S.length; a++){
+          for (var b = 0; b < user.length; b++){
+            if (Math.hypot(S[a][0] - user[b][0], S[a][1] - user[b][1]) <= COV){ c++; break; }
+          }
+        }
+        return c / S.length;
+      }
+      function endReached(){
+        var S = samples[cur], E = S[S.length - 1];
+        for (var b = 0; b < user.length; b++) if (Math.hypot(E[0] - user[b][0], E[1] - user[b][1]) <= END_R) return true;
+        return false;
+      }
+      function precision(){
+        var good = 0;
+        for (var b = 0; b < user.length; b++) if (near(user[b], samples[cur], 30)) good++;
+        return user.length ? good / user.length : 1;
+      }
+      function redraw(){
+        ctx.clearRect(0, 0, 300, 300);
+        paths.forEach(function(pt){
+          ctx.beginPath();
+          pt.forEach(function(p, i){ if (i === 0) ctx.moveTo(p[0], p[1]); else ctx.lineTo(p[0], p[1]); });
+          ctx.stroke();
+        });
+      }
+      function paintStep(){
+        for (var i = 0; i < n; i++){
+          var gs = $('#gs' + i), gd = $('#gd' + i), gb = $('#gb' + i);
+          if (i < cur){ gs.style.stroke = 'var(--ok-bg)'; gs.style.opacity = '1'; gd.style.display = 'none'; gb.style.display = 'none'; }
+          else if (i === cur){ gs.style.stroke = 'var(--accent-bg)'; gs.style.opacity = '1'; gd.style.display = ''; gb.style.display = ''; }
+          else { gs.style.stroke = 'var(--accent-bg)'; gs.style.opacity = '0.45'; gd.style.display = ''; gb.style.display = 'none'; }
+        }
+        if (cur < n) setHint(kindTxt + glyph + ': потез ' + (cur + 1) + ' од ' + n + '. Крени од зеленог броја, прати стрелицу до краја.');
+        $('#bar').style.width = Math.round((cur / n) * 100) + '%';
+      }
+      function update(){
+        var c = cover();
+        $('#bar').style.width = Math.round(((cur + Math.min(c, 1)) / n) * 100) + '%';
+        if (c >= 0.9 && endReached()){
+          if (precision() >= 0.7){
+            paths.push(user.slice()); user = []; drawing = false; cur++;
+            if (cur >= n){
+              done = true; paintStep(); $('#bar').style.width = '100%';
+              if (idx + 1 < phases.length){
+                setHint(kindTxt + glyph + ' је готово!');
+                cheer('Одлично! Сада мало слово ' + lo(k) + '.');
+                later(function(){ phase(idx + 1); }, 1700);
+              } else {
+                setHint('Слово ' + (phases.length === 2 ? up(k) + ' ' + lo(k) : glyph) + ' је готово!');
+                cheer('Браво! Нацртао си слово ' + (phases.length === 2 ? up(k) + ' и ' + lo(k) : glyph) + '!');
+                addStar('a'); later(go, 3000);
+              }
+            } else {
+              paintStep(); cheer('Одлично! Сада потез ' + (cur + 1) + '.');
+            }
+          } else {
+            cheer('Тај потез је шарен. Пробај поново, полако.', false);
+            user = []; drawing = false; redraw();
+          }
+        }
+      }
+      cv.onpointerdown = function(ev){
+        if (done) return;
+        var p = pos(ev);
+        if (!user.length){
+          if (Math.hypot(p[0] - samples[cur][0][0], p[1] - samples[cur][0][1]) > 36){
+            cheer('Крени од зеленог круга са бројем ' + (cur + 1) + '.', false); return;
+          }
+          clearCheer();
+        } else if (!near(p, samples[cur], 36)) return;
+        drawing = true;
+        try { cv.setPointerCapture(ev.pointerId); } catch (x) {}
+        last = p; user.push(p);
+      };
+      cv.onpointermove = function(ev){
+        if (!drawing || done) return;
+        var p = pos(ev);
+        if (Math.hypot(p[0] - last[0], p[1] - last[1]) < 2.5) return;
+        ctx.beginPath(); ctx.moveTo(last[0], last[1]); ctx.lineTo(p[0], p[1]); ctx.stroke();
+        addPts(last, p);
+        last = p; update();
+      };
+      cv.onpointerup = cv.onpointercancel = function(){ drawing = false; };
+      $('#clr').onclick = function(){
+        ctx.clearRect(0, 0, 300, 300);
+        cur = 0; user = []; paths = []; drawing = false; done = false;
+        clearCheer(); paintStep();
+      };
+      paintStep();
+    }
+    phase(0);
+  }
+
+  /* ================= LINIJE I TACKE ================= */
+  function segDist(px, py, ax, ay, bx, by){
+    var dx = bx - ax, dy = by - ay, l2 = dx * dx + dy * dy;
+    var t = l2 ? ((px - ax) * dx + (py - ay) * dy) / l2 : 0;
+    t = Math.max(0, Math.min(1, t));
+    return Math.hypot(px - (ax + t * dx), py - (ay + t * dy));
+  }
+
+  function linePath(kind){
+    if (kind === 'straight'){
+      var S = [['M10 40 L110 40', [10, 40], [110, 40]], ['M60 8 L60 72', [60, 8], [60, 72]], ['M14 68 L106 12', [14, 68], [106, 12]]];
+      var s = pick(S, 1)[0]; return { d: s[0], a: s[1], b: s[2] };
+    }
+    if (kind === 'curve'){
+      var C = [['M10 50 C35 0 85 80 110 30', [10, 50], [110, 30]], ['M10 62 Q60 -14 110 62', [10, 62], [110, 62]],
+               ['M12 40 C30 0 50 0 60 40 S90 80 108 40', [12, 40], [108, 40]], ['M14 20 Q60 100 106 20', [14, 20], [106, 20]]];
+      var c = pick(C, 1)[0]; return { d: c[0], a: c[1], b: c[2] };
+    }
+    var n = 4 + Math.floor(Math.random() * 2), pts = [], first = null, lastp = null;
+    for (var i = 0; i <= n; i++){
+      var x = Math.round(10 + i * (100 / n)), y = Math.round((i % 2 ? 18 : 62) + rnd(-5, 5));
+      pts.push(x + ' ' + y);
+      if (i === 0) first = [x, y];
+      lastp = [x, y];
+    }
+    return { d: 'M' + pts.join(' L'), a: first, b: lastp };
+  }
+  function lineSVG(kind, dots){
+    var p = linePath(kind);
+    var flip = Math.random() < 0.5 ? 'scaleX(-1)' : 'none';
+    var s = '<svg viewBox="0 0 120 80" style="transform:' + flip + '" aria-hidden="true"><path d="' + p.d +
+      '" fill="none" style="stroke:currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>';
+    if (dots){
+      s += '<circle cx="' + p.a[0] + '" cy="' + p.a[1] + '" r="6" style="fill:var(--accent)"/>' +
+           '<circle cx="' + p.b[0] + '" cy="' + p.b[1] + '" r="6" style="fill:var(--accent)"/>';
+    }
+    return s + '</svg>';
+  }
+  function pathSVG(d){
+    var flip = Math.random() < 0.5 ? 'scaleX(-1)' : 'none';
+    return '<svg viewBox="0 0 120 80" style="transform:' + flip + '" aria-hidden="true"><path d="' + d +
+      '" fill="none" style="stroke:currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  }
+
+  /* 1. kakva je linija */
+  var KINDS = [{ k: 'straight', n: 'Права' }, { k: 'curve', n: 'Крива' }, { k: 'zigzag', n: 'Изломљена' }];
+  function runKind(){
+    var t = pick(KINDS, 1)[0];
+    stage.innerHTML = '<div class="bigline">' + lineSVG(t.k, false) + '</div>';
+    choiceButtons(KINDS.map(function(x){ return x.n; }), KINDS.indexOf(t),
+      'Тачно! То је ' + t.n.toLowerCase() + ' линија.', go, 'l');
+  }
+
+  /* 2. otvorena / zatvorena */
+  var CLOSED = [
+    'M30 40 A30 30 0 1 1 90 40 A30 30 0 1 1 30 40 Z',
+    'M20 15 H100 V65 H20 Z',
+    'M60 10 L105 68 L15 68 Z',
+    'M20 40 C20 10 55 5 75 15 C105 22 108 55 80 65 C55 75 20 70 20 40 Z',
+    'M15 15 H70 V40 H105 V68 H15 Z'
+  ];
+  var OPEN = [
+    'M15 60 A45 45 0 0 1 105 60',
+    'M20 68 V15 H100 V68',
+    'M86 25 A30 30 0 1 0 86 55',
+    'M10 62 L35 18 L60 62 L85 18 L110 62',
+    'M10 40 C30 0 50 0 60 40 S90 80 110 40',
+    'M20 15 H100 V65 H20 V35'
+  ];
+  function runOpenClosed(){
+    var closed = Math.random() < 0.5;
+    var d = pick(closed ? CLOSED : OPEN, 1)[0];
+    stage.innerHTML = '<div class="bigline">' + pathSVG(d) + '</div>';
+    choiceButtons(['Затворена', 'Отворена'], closed ? 0 : 1,
+      closed ? 'Тачно! Затворена линија се завршава тамо где је почела.' : 'Тачно! Отворена линија има почетак и крај на различитим местима.',
+      go, 'l');
+  }
+
+  /* 3. unutra / spolja */
+  function triSd(x, y){
+    var P = [[100, 20], [160, 125], [40, 125]], d = 1e9, pos = 0, neg = 0;
+    for (var i = 0; i < 3; i++){
+      var a = P[i], b = P[(i + 1) % 3];
+      d = Math.min(d, segDist(x, y, a[0], a[1], b[0], b[1]));
+      var c = (b[0] - a[0]) * (y - a[1]) - (b[1] - a[1]) * (x - a[0]);
+      if (c >= 0) pos++; else neg++;
+    }
+    return (pos === 3 || neg === 3) ? -d : d;
+  }
+  var IO_SHAPES = [
+    { svg: '<circle cx="100" cy="75" r="50"/>', sd: function(x, y){ return Math.hypot(x - 100, y - 75) - 50; } },
+    { svg: '<rect x="50" y="30" width="100" height="90" rx="4"/>', sd: function(x, y){
+        var dx = Math.max(50 - x, x - 150), dy = Math.max(30 - y, y - 120);
+        var o = Math.hypot(Math.max(dx, 0), Math.max(dy, 0));
+        return o > 0 ? o : Math.min(Math.max(dx, dy), 0); } },
+    { svg: '<ellipse cx="100" cy="75" rx="65" ry="42"/>', sd: function(x, y){ return (Math.hypot((x - 100) / 65, (y - 75) / 42) - 1) * 42; } },
+    { svg: '<polygon points="100,20 160,125 40,125"/>', sd: triSd }
+  ];
+  var ANIMALS = [{ e: '🐰', n: 'зец' }, { e: '🐶', n: 'пас' }, { e: '🐱', n: 'мачка' }, { e: '🐥', n: 'пиле' }];
+  function samplePoint(sh, wantInside){
+    for (var i = 0; i < 400; i++){
+      var x = rnd(16, 184), y = rnd(16, 134), s = sh.sd(x, y);
+      if (wantInside ? s <= -18 : s >= 18) return [x, y];
+    }
+    return wantInside ? [100, 75] : [20, 20];
+  }
+  function runInOut(){
+    var sh = pick(IO_SHAPES, 1)[0], an = pick(ANIMALS, 1)[0], inside = Math.random() < 0.5;
+    var p = samplePoint(sh, inside);
+    setHint('Где је ' + an.n + ': унутра или споља?');
+    stage.innerHTML = '<div class="bigline"><svg viewBox="0 0 200 150" style="width:100%;max-width:320px;height:auto" aria-hidden="true">' +
+      '<g style="fill:var(--accent-bg);stroke:var(--ink)" stroke-width="5" stroke-linejoin="round">' + sh.svg + '</g>' +
+      '<text x="' + p[0].toFixed(1) + '" y="' + p[1].toFixed(1) + '" font-size="28" text-anchor="middle" dominant-baseline="central">' + an.e + '</text></svg></div>';
+    choiceButtons(['Унутра', 'Споља'], inside ? 0 : 1,
+      'Тачно! ' + cap(an.n) + ' је ' + (inside ? 'унутра' : 'споља') + '.', go, 'l');
+  }
+
+  /* 4. tacka */
+  function dotSVG(kind){
+    var inner;
+    if (kind === 'dot') inner = '<circle cx="' + (30 + rnd(-8, 8)).toFixed(1) + '" cy="' + (30 + rnd(-8, 8)).toFixed(1) + '" r="4" style="fill:var(--ink)"/>';
+    else if (kind === 'ring') inner = '<circle cx="30" cy="30" r="15" fill="none" style="stroke:var(--ink)" stroke-width="4"/>';
+    else if (kind === 'disc') inner = '<circle cx="30" cy="30" r="14" style="fill:var(--ink)"/>';
+    else if (kind === 'dash') inner = '<line x1="10" y1="30" x2="50" y2="30" style="stroke:var(--ink)" stroke-width="4" stroke-linecap="round"/>';
+    else inner = '<polygon points="30,12 48,46 12,46" fill="none" style="stroke:var(--ink)" stroke-width="4" stroke-linejoin="round"/>';
+    return '<svg viewBox="0 0 60 60" aria-hidden="true">' + inner + '</svg>';
+  }
+  function runPoints(){
+    setHint('Тачка је најмањи траг оловке. Тапни све тачке.');
+    var nd = 2 + Math.floor(Math.random() * 2), items = [];
+    for (var i = 0; i < nd; i++) items.push({ k: 'dot' });
+    for (var j = 0; j < 6 - nd; j++) items.push({ k: pick(['ring', 'disc', 'dash', 'tri'], 1)[0] });
+    findAll({
+      items: shuffle(items), cols: 3,
+      isTarget: function(i){ return i.k === 'dot'; },
+      render: function(i){ return '<span class="lsvg">' + dotSVG(i.k) + '</span>'; },
+      onWrong: function(){ cheer('То није тачка. Тачка је сасвим мала.', false); },
+      onDone: function(){ cheer(); addStar('l'); later(go, 1800); }
+    });
+  }
+
+  /* 5. tacka na liniji */
+  var TRACES = [
+    { n: 'права', d: 'M25 75 L275 75' },
+    { n: 'права', d: 'M30 120 L270 30' },
+    { n: 'крива', d: 'M20 75 C60 5 100 5 150 75 S240 145 280 75' },
+    { n: 'крива', d: 'M25 115 Q150 -25 275 115' },
+    { n: 'изломљена', d: 'M20 110 L70 40 L120 110 L170 40 L220 110 L270 40' }
+  ];
+  function runPointOnLine(){
+    var on = Math.random() < 0.5, P = pick(TRACES, 1)[0];
+    setHint(on ? 'Тапни тачно на линију: стави тачку на линију.' : 'Тапни ван линије: стави тачку ван линије.');
+    stage.innerHTML = '<div class="tracebox"><svg id="ps" viewBox="0 0 300 150"><path id="pp" d="' + P.d +
+      '" fill="none" style="stroke:var(--ink)" stroke-width="6" stroke-linecap="round"/></svg></div>';
+    var pp = $('#pp'), len = pp.getTotalLength(), pts = [];
+    for (var i = 0; i <= 150; i++){ var q = pp.getPointAtLength(len * i / 150); pts.push([q.x, q.y]); }
+    var svg = $('#ps'), done = false;
+    svg.onclick = function(ev){
+      if (done) return;
+      var r = svg.getBoundingClientRect();
+      var x = (ev.clientX - r.left) / r.width * 300, y = (ev.clientY - r.top) / r.height * 150;
+      var dmin = 1e9;
+      for (var a = 0; a < pts.length; a++) dmin = Math.min(dmin, Math.hypot(pts[a][0] - x, pts[a][1] - y));
+      var okTap = on ? dmin <= 10 : dmin >= 28;
+      if (okTap){
+        done = true;
+        svg.insertAdjacentHTML('beforeend', '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="7" style="fill:var(--accent)"/>');
+        cheer(on ? 'Браво! Тачка је на линији.' : 'Браво! Тачка је ван линије.');
+        addStar('l'); later(go, 2000);
+      } else if (on && dmin <= 26){
+        cheer('Скоро! Тапни тачно на линију.', false);
+      } else if (on){
+        cheer('То је далеко од линије. Тапни на линију.', false);
+      } else {
+        cheer('То је превише близу линије. Тапни даље.', false);
+      }
+    };
+  }
+
+  /* 6. duz */
+  function runSegments(){
+    setHint('Дуж је права линија између две тачке. Тапни све дужи.');
+    var ns = 2 + Math.floor(Math.random() * 2), items = [];
+    for (var i = 0; i < ns; i++) items.push({ k: 'straight' });
+    for (var j = 0; j < 6 - ns; j++) items.push({ k: Math.random() < 0.5 ? 'curve' : 'zigzag' });
+    findAll({
+      items: shuffle(items), cols: 3,
+      isTarget: function(i){ return i.k === 'straight'; },
+      render: function(i){ return '<span class="lsvg">' + lineSVG(i.k, true) + '</span>'; },
+      onWrong: function(){ cheer('Та линија није права, па није дуж.', false); },
+      onDone: function(){ cheer(); addStar('l'); later(go, 1800); }
+    });
+  }
+
+  /* platno za crtanje prstom */
+  function canvasBox(inner, showBar, W, H){
+    W = W || 300; H = H || 150;
+    stage.innerHTML = '<div class="tracebox" style="aspect-ratio:' + W + '/' + H + (W === H ? ';max-width:340px;margin-left:auto;margin-right:auto' : '') + '">' +
+      '<svg id="bsvg" viewBox="0 0 ' + W + ' ' + H + '" aria-hidden="true">' + inner + '</svg>' +
+      '<canvas id="cv" width="' + (W * 2) + '" height="' + (H * 2) + '"></canvas></div>' +
+      (showBar ? '<div class="bar"><i id="bar"></i></div>' : '') +
+      '<div class="tools"><button class="btn ghost" id="clr">Обриши</button></div>';
+    var cv = $('#cv'), ctx = cv.getContext('2d');
+    ctx.scale(2, 2);
+    ctx.lineWidth = 7; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    ctx.strokeStyle = cssVar('--accent') || '#3457A6';
+    function pos(ev){ var r = cv.getBoundingClientRect(); return [(ev.clientX - r.left) / r.width * W, (ev.clientY - r.top) / r.height * H]; }
+    return { cv: cv, ctx: ctx, pos: pos, W: W, H: H };
+  }
+
+  /* 7. nacrtaj duz */
+  function runDrawSegment(){
+    setHint('Нацртај дуж: иди прстом право од једне тачке до друге.');
+    var A = [rnd(30, 80), rnd(30, 120)], B = [rnd(220, 270), rnd(30, 120)];
+    if (Math.random() < 0.5){ var tmp = A; A = B; B = tmp; }
+    var LA = String.fromCharCode(0x410), LB = String.fromCharCode(0x411);
+    var inner = '<circle cx="' + A[0] + '" cy="' + A[1] + '" r="9" style="fill:var(--accent)"/>' +
+      '<circle cx="' + B[0] + '" cy="' + B[1] + '" r="9" style="fill:var(--accent)"/>' +
+      '<text x="' + A[0] + '" y="' + (A[1] - 16) + '" font-size="17" font-weight="800" text-anchor="middle" style="fill:var(--ink)">' + LA + '</text>' +
+      '<text x="' + B[0] + '" y="' + (B[1] - 16) + '" font-size="17" font-weight="800" text-anchor="middle" style="fill:var(--ink)">' + LB + '</text>';
+    var K = canvasBox(inner, false), cv = K.cv, ctx = K.ctx, pos = K.pos;
+    var user = [], drawing = false, last = null, startEnd = -1, done = false;
+    function near(p, P){ return Math.hypot(p[0] - P[0], p[1] - P[1]) <= 28; }
+    function reset(){ ctx.clearRect(0, 0, 300, 150); user = []; drawing = false; startEnd = -1; }
+    cv.onpointerdown = function(ev){
+      if (done) return;
+      var p = pos(ev);
+      startEnd = near(p, A) ? 0 : near(p, B) ? 1 : -1;
+      if (startEnd < 0){ cheer('Почни од једне тачке.', false); return; }
+      drawing = true; clearCheer();
+      try { cv.setPointerCapture(ev.pointerId); } catch (x) {}
+      last = p; user = [p];
+    };
+    cv.onpointermove = function(ev){
+      if (!drawing || done) return;
+      var p = pos(ev);
+      if (Math.hypot(p[0] - last[0], p[1] - last[1]) < 2) return;
+      ctx.beginPath(); ctx.moveTo(last[0], last[1]); ctx.lineTo(p[0], p[1]); ctx.stroke();
+      last = p; user.push(p);
+    };
+    function finish(){
+      if (!drawing || done) return;
+      drawing = false;
+      var end = user[user.length - 1], target = startEnd === 0 ? B : A, dev = 0;
+      for (var i = 0; i < user.length; i++) dev = Math.max(dev, segDist(user[i][0], user[i][1], A[0], A[1], B[0], B[1]));
+      if (user.length > 3 && near(end, target) && dev <= 16){
+        done = true;
+        ctx.clearRect(0, 0, 300, 150);
+        ctx.strokeStyle = cssVar('--ok') || '#3E8E55';
+        ctx.beginPath(); ctx.moveTo(A[0], A[1]); ctx.lineTo(B[0], B[1]); ctx.stroke();
+        cheer('Браво! Ово је дуж ' + LA + LB + '.');
+        addStar('l'); later(go, 2400);
+      } else {
+        cheer('Пробај поново: иди право до друге тачке.', false);
+        setTimeout(function(){ if (!done) reset(); }, 600);
+      }
+    }
+    cv.onpointerup = finish; cv.onpointercancel = finish;
+    $('#clr').onclick = function(){ reset(); clearCheer(); };
+  }
+
+  /* 8. oznaci tackama gde se seku linije */
+  function segX(a, b, c, d){
+    var rx = b[0] - a[0], ry = b[1] - a[1], sx = d[0] - c[0], sy = d[1] - c[1];
+    var den = rx * sy - ry * sx;
+    if (Math.abs(den) < 1e-6) return { st: 'none' };
+    var t = ((c[0] - a[0]) * sy - (c[1] - a[1]) * sx) / den;
+    var u = ((c[0] - a[0]) * ry - (c[1] - a[1]) * rx) / den;
+    if (t >= 0.12 && t <= 0.88 && u >= 0.12 && u <= 0.88){
+      var cosang = Math.abs(rx * sx + ry * sy) / (Math.hypot(rx, ry) * Math.hypot(sx, sy));
+      if (cosang > 0.9) return { st: 'bad' };
+      return { st: 'x', p: [a[0] + t * rx, a[1] + t * ry] };
+    }
+    if (t >= -0.02 && t <= 1.02 && u >= -0.02 && u <= 1.02) return { st: 'bad' };
+    return { st: 'none' };
+  }
+  function nearMiss(a, b, c, d){
+    var m = Math.min(segDist(a[0], a[1], c[0], c[1], d[0], d[1]), segDist(b[0], b[1], c[0], c[1], d[0], d[1]),
+                     segDist(c[0], c[1], a[0], a[1], b[0], b[1]), segDist(d[0], d[1], a[0], a[1], b[0], b[1]));
+    return m < 16;
+  }
+  function randSeg(){
+    for (var i = 0; i < 60; i++){
+      var a = [rnd(15, 285), rnd(15, 135)], b = [rnd(15, 285), rnd(15, 135)];
+      if (Math.hypot(b[0] - a[0], b[1] - a[1]) >= 120) return [a, b];
+    }
+    return [[20, 20], [280, 130]];
+  }
+  function crossLayout(nl){
+    for (var tries = 0; tries < 500; tries++){
+      var L = [], i, j;
+      for (i = 0; i < nl; i++) L.push(randSeg());
+      var pts = [], ok = true;
+      for (i = 0; i < nl && ok; i++){
+        for (j = i + 1; j < nl && ok; j++){
+          var r = segX(L[i][0], L[i][1], L[j][0], L[j][1]);
+          if (r.st === 'bad') ok = false;
+          else if (r.st === 'x') pts.push(r.p);
+          else if (nearMiss(L[i][0], L[i][1], L[j][0], L[j][1])) ok = false;
+        }
+      }
+      if (!ok || pts.length < 1 || pts.length > 5) continue;
+      var good = true;
+      for (i = 0; i < pts.length && good; i++){
+        if (pts[i][0] < 20 || pts[i][0] > 280 || pts[i][1] < 18 || pts[i][1] > 132) good = false;
+        for (j = i + 1; j < pts.length; j++) if (Math.hypot(pts[i][0] - pts[j][0], pts[i][1] - pts[j][1]) < 34) good = false;
+      }
+      if (good) return { lines: L, pts: pts };
+    }
+    return { lines: [[[30, 30], [270, 120]], [[30, 120], [270, 30]]], pts: [[150, 75]] };
+  }
+  function runCross(){
+    var nl = 2 + Math.min(2, Math.floor(curH.i / 3));
+    var lay = crossLayout(nl), n = lay.pts.length;
+    setHint('Тапни сва места где се линије секу. Тражи их: ' + n + '.');
+    var COLS = ['var(--ink)', 'var(--accent)', 'var(--ok)', '#d98a00'], inner = '';
+    lay.lines.forEach(function(L, i){
+      inner += '<line x1="' + L[0][0].toFixed(1) + '" y1="' + L[0][1].toFixed(1) + '" x2="' + L[1][0].toFixed(1) + '" y2="' + L[1][1].toFixed(1) +
+        '" stroke-width="5" stroke-linecap="round" style="stroke:' + COLS[i] + '"/>';
+    });
+    stage.innerHTML = '<div class="tracebox"><svg id="xs" viewBox="0 0 300 150">' + inner + '</svg></div>' +
+      '<div class="tools"><button class="btn ghost" id="xclr">Испочетка</button></div>';
+    var svg = $('#xs'), marked = [], done = false;
+    svg.onclick = function(ev){
+      if (done) return;
+      var r = svg.getBoundingClientRect();
+      var x = (ev.clientX - r.left) / r.width * 300, y = (ev.clientY - r.top) / r.height * 150;
+      var idx = -1, best = 1e9;
+      for (var i = 0; i < n; i++){
+        var d = Math.hypot(lay.pts[i][0] - x, lay.pts[i][1] - y);
+        if (d < best){ best = d; idx = i; }
+      }
+      if (best <= 18){
+        if (marked.indexOf(idx) >= 0) return;
+        marked.push(idx);
+        svg.insertAdjacentHTML('beforeend', '<circle cx="' + lay.pts[idx][0].toFixed(1) + '" cy="' + lay.pts[idx][1].toFixed(1) +
+          '" r="8" style="fill:var(--bad);stroke:var(--tile)" stroke-width="2"/>');
+        if (marked.length === n){
+          done = true; cheer('Браво! Пронашао си сва места где се линије секу.');
+          addStar('l'); later(go, 2600);
+        } else cheer('Добро! Означено ' + marked.length + ' од ' + n + '.', false);
+      } else {
+        cheer('Ту се линије не секу. Тражи место где се две линије укрштају.', false);
+      }
+    };
+    $('#xclr').onclick = function(){
+      svg.querySelectorAll('circle').forEach(function(c){ c.remove(); });
+      marked = []; done = false; clearCheer();
+    };
+  }
+
+  /* 10. lavirint */
+  var MAZE_PAIRS = [['🐭', '🧀'], ['🐰', '🥕'], ['🐶', '🦴'], ['🐝', '🌸']];
+  function makeMaze(cols, rows){
+    var H = [], V = [], seen = [], r, c;
+    for (r = 0; r <= rows; r++){ H[r] = []; for (c = 0; c < cols; c++) H[r][c] = true; }
+    for (r = 0; r < rows; r++){
+      V[r] = []; seen[r] = [];
+      for (c = 0; c <= cols; c++) V[r][c] = true;
+      for (c = 0; c < cols; c++) seen[r][c] = false;
+    }
+    var stack = [[0, 0]]; seen[0][0] = true;
+    while (stack.length){
+      var cur = stack[stack.length - 1], cc = cur[0], rr = cur[1], nb = [];
+      if (rr > 0 && !seen[rr - 1][cc]) nb.push([cc, rr - 1, 'N']);
+      if (rr < rows - 1 && !seen[rr + 1][cc]) nb.push([cc, rr + 1, 'S']);
+      if (cc > 0 && !seen[rr][cc - 1]) nb.push([cc - 1, rr, 'W']);
+      if (cc < cols - 1 && !seen[rr][cc + 1]) nb.push([cc + 1, rr, 'E']);
+      if (!nb.length){ stack.pop(); continue; }
+      var nx = pick(nb, 1)[0];
+      if (nx[2] === 'N') H[rr][cc] = false;
+      else if (nx[2] === 'S') H[rr + 1][cc] = false;
+      else if (nx[2] === 'W') V[rr][cc] = false;
+      else V[rr][cc + 1] = false;
+      seen[nx[1]][nx[0]] = true; stack.push([nx[0], nx[1]]);
+    }
+    return { H: H, V: V };
+  }
+  function runMaze(){
+    var lvl = Math.min(2, Math.floor(curH.i / 3));
+    var cols = [4, 5, 6][lvl], rows = [3, 4, 4][lvl], cell = [56, 42, 42][lvl];
+    var W = 300, HH = 210, ox = (W - cols * cell) / 2, oy = (HH - rows * cell) / 2;
+    var mz = makeMaze(cols, rows), walls = [], inner = '', r, c;
+    for (r = 0; r <= rows; r++) for (c = 0; c < cols; c++) if (mz.H[r][c]) walls.push([ox + c * cell, oy + r * cell, ox + (c + 1) * cell, oy + r * cell]);
+    for (r = 0; r < rows; r++) for (c = 0; c <= cols; c++) if (mz.V[r][c]) walls.push([ox + c * cell, oy + r * cell, ox + c * cell, oy + (r + 1) * cell]);
+    var pair = pick(MAZE_PAIRS, 1)[0];
+    var S = [ox + cell / 2, oy + cell / 2], E = [ox + cols * cell - cell / 2, oy + rows * cell - cell / 2];
+    walls.forEach(function(w){
+      inner += '<line x1="' + w[0].toFixed(1) + '" y1="' + w[1].toFixed(1) + '" x2="' + w[2].toFixed(1) + '" y2="' + w[3].toFixed(1) +
+        '" stroke-width="6" stroke-linecap="round" style="stroke:var(--ink)"/>';
+    });
+    var fs = Math.round(cell * 0.62);
+    inner += '<text x="' + S[0] + '" y="' + S[1] + '" font-size="' + fs + '" text-anchor="middle" dominant-baseline="central">' + pair[0] + '</text>' +
+             '<text x="' + E[0] + '" y="' + E[1] + '" font-size="' + fs + '" text-anchor="middle" dominant-baseline="central">' + pair[1] + '</text>';
+    setHint('Проведи прстом од ' + pair[0] + ' до ' + pair[1] + ', а да не додирнеш зид.');
+    var K = canvasBox(inner, false, W, HH), cv = K.cv, ctx = K.ctx, pos = K.pos;
+    ctx.lineWidth = 6;
+    var user = [], drawing = false, last = null, done = false;
+    function hitsWall(p){
+      for (var i = 0; i < walls.length; i++){
+        var w = walls[i];
+        if (segDist(p[0], p[1], w[0], w[1], w[2], w[3]) < 5) return true;
+      }
+      return false;
+    }
+    function reset(){ ctx.clearRect(0, 0, W, HH); user = []; drawing = false; }
+    cv.onpointerdown = function(ev){
+      if (done) return;
+      var p = pos(ev);
+      if (!user.length){
+        if (Math.hypot(p[0] - S[0], p[1] - S[1]) > 28){ cheer('Крени од ' + pair[0] + '.', false); return; }
+        clearCheer();
+      } else if (Math.hypot(p[0] - last[0], p[1] - last[1]) > 34){
+        cheer('Настави од краја линије.', false); return;
+      }
+      drawing = true;
+      try { cv.setPointerCapture(ev.pointerId); } catch (x) {}
+      last = p; user.push(p);
+    };
+    cv.onpointermove = function(ev){
+      if (!drawing || done) return;
+      var p = pos(ev), d = Math.hypot(p[0] - last[0], p[1] - last[1]);
+      if (d < 2.5) return;
+      var st = Math.max(1, Math.ceil(d / 4));
+      for (var q = 1; q <= st; q++){
+        var pt = [last[0] + (p[0] - last[0]) * q / st, last[1] + (p[1] - last[1]) * q / st];
+        if (hitsWall(pt)){ cheer('Ударио си у зид! Крени поново од почетка.', false); reset(); return; }
+      }
+      ctx.beginPath(); ctx.moveTo(last[0], last[1]); ctx.lineTo(p[0], p[1]); ctx.stroke();
+      last = p; user.push(p);
+      if (Math.hypot(p[0] - E[0], p[1] - E[1]) <= 20){
+        done = true; cheer('Браво! Стигао си до циља!'); addStar('l'); later(go, 2600);
+      }
+    };
+    cv.onpointerup = cv.onpointercancel = function(){ drawing = false; };
+    $('#clr').onclick = function(){ reset(); done = false; clearCheer(); };
+  }
+
+  /* 9. prati liniju */
+  function runTrace(){
+    var P = pick(TRACES, 1)[0];
+    setHint('Прати линију прстом, од зеленог до црвеног круга.');
+    var K = canvasBox('<path id="gp" d="' + P.d + '" fill="none" style="stroke:var(--ink-soft)" stroke-width="9" stroke-linecap="round" stroke-dasharray="1 15" opacity=".8"/>' +
+      '<circle id="sd" r="10" style="fill:var(--ok)"/><circle id="ed" r="10" style="fill:var(--bad)"/>', true);
+    var cv = K.cv, ctx = K.ctx, pos = K.pos;
+    var gp = $('#gp'), len = gp.getTotalLength();
+    var s = gp.getPointAtLength(0), e = gp.getPointAtLength(len);
+    $('#sd').setAttribute('cx', s.x); $('#sd').setAttribute('cy', s.y);
+    $('#ed').setAttribute('cx', e.x); $('#ed').setAttribute('cy', e.y);
+    var N = 70, pts = [];
+    for (var i = 0; i <= N; i++){ var p = gp.getPointAtLength(len * i / N); pts.push([p.x, p.y]); }
+    var user = [], drawing = false, last = null, done = false;
+    function cover(){
+      var c = 0;
+      for (var a = 0; a < pts.length; a++){
+        for (var b = 0; b < user.length; b++){
+          if (Math.hypot(pts[a][0] - user[b][0], pts[a][1] - user[b][1]) <= 17){ c++; break; }
+        }
+      }
+      return c / pts.length;
+    }
+    function update(){
+      var c = cover();
+      $('#bar').style.width = Math.round(c * 100) + '%';
+      if (c >= 0.88 && !done){ done = true; cheer('Браво! Лепа ' + P.n + ' линија!'); addStar('l'); later(go, 2200); }
+    }
+    cv.onpointerdown = function(ev){
+      if (done) return;
+      drawing = true;
+      try { cv.setPointerCapture(ev.pointerId); } catch (x) {}
+      last = pos(ev); user.push(last);
+    };
+    cv.onpointermove = function(ev){
+      if (!drawing || done) return;
+      var p = pos(ev);
+      if (Math.hypot(p[0] - last[0], p[1] - last[1]) < 2.5) return;
+      ctx.beginPath(); ctx.moveTo(last[0], last[1]); ctx.lineTo(p[0], p[1]); ctx.stroke();
+      last = p; user.push(p); update();
+    };
+    cv.onpointerup = cv.onpointercancel = function(){ drawing = false; };
+    $('#clr').onclick = function(){ ctx.clearRect(0, 0, 300, 150); user = []; done = false; $('#bar').style.width = '0'; clearCheer(); };
+  }
+
+  /* ================= MOJE NASELJE ================= */
+  var PLACES = [
+    { q: 'Где учимо да читамо и рачунамо?', e: '🏫', n: 'школа' },
+    { q: 'Где купујемо хлеб и млеко?', e: '🏪', n: 'продавница' },
+    { q: 'Где идемо код лекара?', e: '🏥', n: 'болница' },
+    { q: 'Где се играмо на љуљашци и клацкалици?', e: '🌳', n: 'парк' },
+    { q: 'Одакле шаљемо писмо и пакет?', e: '🏤', n: 'пошта' },
+    { q: 'Где чекамо аутобус?', e: '🚏', n: 'станица' },
+    { q: 'Где купујемо лек?', e: '💊', n: 'апотека' },
+    { q: 'Одакле полазе ватрогасци када нешто гори?', e: '🚒', n: 'ватрогасна станица' }
+  ];
+  function runPlaces(){
+    setHint('Моје насеље: где шта има?');
+    var q = sessPick(PLACES);
+    var opts = shuffle([q].concat(pick(PLACES.filter(function(p){ return p !== q; }), 2)));
+    stage.innerHTML = '<div class="scen"><div class="txt">' + q.q + '</div>' +
+      '</div><div class="opts" id="op"></div>';
+    var box = $('#op'), btns = [];
+    opts.forEach(function(p){
+      var b = document.createElement('button');
+      b.className = 'btn opt';
+      b.innerHTML = '<span class="big">' + p.e + '</span>' + p.n;
+      b.onclick = function(){
+        if (b.disabled) return;
+        if (p === q){
+          b.classList.add('okbtn');
+          btns.forEach(function(x){ x.disabled = true; });
+          cheer('Тачно! ' + cap(p.n) + '.'); addStar('n'); later(go, 2000);
+        } else { shakeEl(b); cheer('Пробај поново 🙂', false); }
+      };
+      btns.push(b); box.appendChild(b);
+    });
+  }
+
+  var RULES = [
+    { e: '🚦', t: 'Прелазим улицу када је зелено светло.', ok: true, why: 'Тако је. Зелено значи да могу да пређем, али прво погледам лево и десно.' },
+    { e: '🔴', t: 'Прелазим улицу када је црвено светло.', ok: false, why: 'Црвено значи: стани и чекај.' },
+    { e: '🚸', t: 'Улицу прелазим на пешачком прелазу.', ok: true, why: 'Тако је. Пешачки прелаз је безбедно место за прелазак.' },
+    { e: '⚽', t: 'Истрчавам на улицу за лоптом.', ok: false, why: 'Стани и не трчи на улицу. Позови одраслог да помогне.' },
+    { e: '🗑️', t: 'Смеће бацам у корпу.', ok: true, why: 'Тако је. Насеље је чисто када сви бацају смеће у корпу.' },
+    { e: '🍬', t: 'Папирић од бомбоне бацам на земљу.', ok: false, why: 'Папирић иде у корпу, да насеље буде чисто.' },
+    { e: '👋', t: 'Поздрављам комшије.', ok: true, why: 'Тако је. Лепо је поздравити људе у свом насељу.' },
+    { e: '📢', t: 'Вичем испред зграде док комшије спавају.', ok: false, why: 'Комшијама је потребан мир. Причамо тише.' },
+    { e: '🌷', t: 'У парку не кидам цвеће и не ломим гране.', ok: true, why: 'Тако је. Парк је за све, зато га чувамо.' },
+    { e: '🚌', t: 'У аутобусу уступам место старијој особи.', ok: true, why: 'Тако је. То је лепо понашање.' },
+    { e: '🛴', t: 'Возим тротинет по улици између аутомобила.', ok: false, why: 'Улица је за аутомобиле. Тротинет возим у парку или на игралишту.' },
+    { e: '🐕', t: 'Не дирам непознатог пса.', ok: true, why: 'Тако је. Непознати пас може да се уплаши.' },
+    { e: '🙋', t: 'Ако се изгубим, тражим помоћ од одрасле особе у радњи или од полицајца.', ok: true, why: 'Тако је. Не идем са непознатом особом.' },
+    { e: '🚶', t: 'Ходам тротоаром, а не коловозом.', ok: true, why: 'Тако је. Тротоар је за пешаке, а коловоз за возила.' },
+    { e: '🚗', t: 'Ходам по коловозу, поред аутомобила.', ok: false, why: 'Коловоз је за возила. Пешаци иду тротоаром.' },
+    { e: '🤝', t: 'Помажем комшији да понесе тешке кесе.', ok: true, why: 'Тако је. Помажемо онима којима је помоћ потребна.' },
+    { e: '🍭', t: 'Са непознатим човеком одлазим до његове куће.', ok: false, why: 'Никад не идем са непознатима, чак и ако нуде слаткише. Идем до одраслог.' },
+    { e: '🤫', t: 'Увече у згради не правим буку.', ok: true, why: 'Тако је. Комшијама је потребан мир, нарочито увече.' }
+  ];
+  function runRules(){
+    setHint('Прочитај шта пише. Да ли се тако понаша у насељу?');
+    var r = sessPick(RULES);
+    stage.innerHTML = '<div class="scen"><div class="em">' + r.e + '</div><div class="txt">' + r.t + '</div>' +
+      '</div><div class="opts" id="op"></div>';
+    var box = $('#op'), btns = [];
+    [{ t: '✅ Тако се ради', v: true }, { t: '❌ Не ради се', v: false }].forEach(function(o){
+      var b = document.createElement('button');
+      b.className = 'btn opt'; b.textContent = o.t;
+      b.onclick = function(){
+        if (b.disabled) return;
+        if (o.v === r.ok){
+          b.classList.add('okbtn');
+          btns.forEach(function(x){ x.disabled = true; });
+          cheer(r.why); addStar('n'); later(go, 3600);
+        } else { shakeEl(b); cheer('Размисли још једном 🙂', false); }
+      };
+      btns.push(b); box.appendChild(b);
+    });
+  }
+
+  var CV = [
+    { e: '🏢', t: 'небодер', k: 0, why: 'Небодере и високе зграде видимо у граду.' },
+    { e: '🚋', t: 'трамвај', k: 0, why: 'Трамваји возе по градским улицама.' },
+    { e: '🏬', t: 'велики тржни центар', k: 0, why: 'Велики тржни центри су у граду.' },
+    { e: '🎬', t: 'биоскоп', k: 0, why: 'Биоскопа и позоришта има у граду.' },
+    { e: '🎭', t: 'позориште', k: 0, why: 'Позоришта су у граду.' },
+    { e: '🚦', t: 'много семафора на раскрсницама', k: 0, why: 'У граду има много саобраћаја, зато има и много семафора.' },
+    { e: '🚜', t: 'трактор', k: 1, why: 'Трактор виђамо на селу, на њивама.' },
+    { e: '🌾', t: 'њива са житом', k: 1, why: 'Њиве и ливаде су на селу.' },
+    { e: '🐄', t: 'штала са кравама', k: 1, why: 'Штале и домаће животиње су на селу.' },
+    { e: '🐔', t: 'кокошке у дворишту', k: 1, why: 'Кокошке у дворишту виђамо на селу.' },
+    { e: '🐑', t: 'овце на ливади', k: 1, why: 'Овце пасу на селу.' },
+    { e: '🍎', t: 'воћњак', k: 1, why: 'Воћњаке виђамо на селу.' },
+    { e: '🏫', t: 'школа', k: 2, why: 'Школа има и у граду и на селу.' },
+    { e: '🏪', t: 'продавница', k: 2, why: 'Продавнице има и у граду и на селу.' },
+    { e: '🏠', t: 'кућа', k: 2, why: 'Куће има и у граду и на селу.' },
+    { e: '🚌', t: 'аутобус', k: 2, why: 'Аутобус вози и у граду и на селу.' },
+    { e: '🌳', t: 'дрвеће', k: 2, why: 'Дрвеће има и у граду и на селу.' },
+    { e: '🏤', t: 'пошта', k: 2, why: 'Пошта има и у граду и на селу.' },
+    { e: '🩺', t: 'амбуланта', k: 2, why: 'Амбуланта (лекар) има и у граду и на селу.' },
+    { e: '🚗', t: 'аутомобил', k: 2, why: 'Аутомобиле виђамо и у граду и на селу.' }
+  ];
+  function runCityVillage(){
+    setHint('Где то видимо: у граду, на селу, или и у граду и на селу?');
+    var c = sessPick(CV);
+    stage.innerHTML = '<div class="scen"><div class="em">' + c.e + '</div><div class="txt">' + c.t + '</div></div>';
+    choiceButtons(['🏙️ Град', '🌾 Село', '🏘️ И град и село'], c.k, 'Тачно! ' + c.why, go, 'n');
+  }
+
+  var DO = [
+    { e: '🍭', q: 'Непознат човек нуди слаткише и каже: „Хајде са мном до моје куће.“',
+      ok: 'Не идем и одем до одраслог коме верујем.', bad: ['Идем, слаткиши су укусни.', 'Кажем му где станујем и идем.'],
+      why: 'Тако је. Никад не идем са непознатим људима, чак ни ако су љубазни.' },
+    { e: '🛍️', q: 'Комшија носи тешке кесе уз степенице.',
+      ok: 'Понудим да му помогнем.', bad: ['Гледам и прођем.', 'Претрчим поред њега.'],
+      why: 'Тако је. Помажемо комшијама и онима којима је помоћ потребна.' },
+    { e: '👋', q: 'Срећеш комшију у улазу зграде.',
+      ok: 'Кажем: „Добар дан!“', bad: ['Прођем и не кажем ништа.', 'Направим гримасу.'],
+      why: 'Тако је. Љубазан сам и јављам се комшијама.' },
+    { e: '🚶', q: 'Поред улице има тротоар. Где ходаш?',
+      ok: 'Тротоаром.', bad: ['Коловозом, поред аутомобила.', 'Средином улице.'],
+      why: 'Тако је. Пешаци иду тротоаром, а коловоз је за возила.' },
+    { e: '🗑️', q: 'Појео си бомбону. Где иде папирић?',
+      ok: 'У корпу за смеће.', bad: ['На земљу.', 'У жбун.'],
+      why: 'Тако је. Смеће бацамо у корпу, да насеље буде чисто.' },
+    { e: '🌙', q: 'Увече је и комшије одмарају. Хоћеш да се играш.',
+      ok: 'Играм се тише, без вике и буке.', bad: ['Вичем и трчим по степеништу.', 'Пуштам гласну музику.'],
+      why: 'Тако је. Не правимо буку, нарочито увече.' },
+    { e: '🏠', q: 'Непознат човек пита: „Где станујеш? Реци ми адресу.“',
+      ok: 'Не кажем и питам одраслог.', bad: ['Кажем му адресу.', 'Кажем му у коју школу идем.'],
+      why: 'Тако је. Адресу и школу не говоримо непознатим људима.' },
+    { e: '🤕', q: 'Неко је пао на улици и не може да устане.',
+      ok: 'Позовем одраслог у помоћ.', bad: ['Побегнем.', 'Смејем се.'],
+      why: 'Тако је. Ако је некоме потребна помоћ, зовемо одраслог.' },
+    { e: '🏠', q: 'Непознат човек каже: „Имам лепу кућу. Хоћеш да дођеш са мном да је погледамо?“',
+      ok: 'Не идем и одем до одраслог коме верујем.', bad: ['Идем, волим лепе куће.', 'Идем, али само на кратко.'],
+      why: 'Тако је. Никад не идем са непознатим људима, ма шта нудили.' },
+    { e: '👵', q: 'Непозната бака те моли да јој однесеш кесу до куће.',
+      ok: 'Не идем са њом. Позовем одраслог да јој помогне.', bad: ['Идем са њом до куће.', 'Идем са њом само до пола пута.'],
+      why: 'Тако је. Бака можда треба помоћ, али ја не идем са непознатима. Зовем одраслог да јој помогне.' },
+    { e: '🚦', q: 'Светло за пешаке је зелено, али видиш да неки аутомобил јако брзо иде.',
+      ok: 'Стојим и чекам док аутомобил не прође.', bad: ['Прелазим, јер је зелено.', 'Трчим да стигнем пре њега.'],
+      why: 'Тако је. Чак и на зеленом прво погледам лево и десно и не прелазим ако аутомобил не успорава.' },
+    { e: '🚗', q: 'Непознат човек стане аутомобилом и каже: „Хајде, повешћу те кући.“',
+      ok: 'Не улазим и одем до одраслог.', bad: ['Улазим, брже ћу стићи.', 'Улазим ако ми да слаткиш.'],
+      why: 'Тако је. Никад не улазим у ауто са непознатом особом.' },
+    { e: '📞', q: 'Непознат човек каже: „Мама ме је послала по тебе.“',
+      ok: 'Не идем и питам одраслог кога познајем.', bad: ['Идем са њим.', 'Дам му број телефона.'],
+      why: 'Тако је. Ако не знам ко је, не идем, ма шта рекао.' }
+  ];
+  function runWhatDo(){
+    var d = sessPick(DO);
+    setHint('Шта радиш?');
+    var labels = shuffle([d.ok].concat(d.bad));
+    stage.innerHTML = '<div class="scen"><div class="em">' + d.e + '</div><div class="txt">' + d.q + '</div>' +
+      '</div>';
+    choiceButtons(labels, labels.indexOf(d.ok), d.why, go, 'n', 'wide');
+  }
+
+  /* ================= PORODICA I MOJ DOM ================= */
+  var FAMILY_CARDS = [
+    { id:'mm', e:'👵', n:'Баба', side:'mom', slot:'mm' },
+    { id:'mt', e:'👴', n:'Деда', side:'mom', slot:'mt' },
+    { id:'tm', e:'👵', n:'Баба', side:'dad', slot:'tm' },
+    { id:'tt', e:'👴', n:'Деда', side:'dad', slot:'tt' },
+    { id:'mama', e:'👩', n:'Мама', side:'mom', slot:'mama' },
+    { id:'tata', e:'👨', n:'Тата', side:'dad', slot:'tata' },
+    { id:'ujak', e:'👨‍🦱', n:'Ујак', side:'mom', slot:'ujak' },
+    { id:'ujna', e:'👩‍🦱', n:'Ујна', side:'mom', slot:'ujna' },
+    { id:'mtetka', e:'👩', n:'Тетка', side:'mom', slot:'mtetka' },
+    { id:'mteca', e:'👨', n:'Теча', side:'mom', slot:'mteca' },
+    { id:'stric', e:'👨‍🦰', n:'Стриц', side:'dad', slot:'stric' },
+    { id:'strina', e:'👩‍🦰', n:'Стрина', side:'dad', slot:'strina' },
+    { id:'ttetka', e:'👩', n:'Тетка', side:'dad', slot:'ttetka' },
+    { id:'tteca', e:'👨', n:'Теча', side:'dad', slot:'tteca' },
+    { id:'ja', e:'🙂', n:'Ја', side:'me', slot:'ja' },
+    { id:'brat', e:'👦', n:'Брат', side:'me', slot:'brat' },
+    { id:'sestra', e:'👧', n:'Сестра', side:'me', slot:'sestra' },
+    { id:'rodjakU', e:'🧒', n:'Брат/сестра од ујака', side:'mom', slot:'rodjakU' },
+    { id:'rodjakT', e:'🧒', n:'Брат/сестра од тетке', side:'mom', slot:'rodjakT' },
+    { id:'rodjakS', e:'🧒', n:'Брат/сестра од стрица', side:'dad', slot:'rodjakS' }
+  ];
+  var FAMILY_WHO = [
+    { q:'Мајка твоје мајке је...', a:'баба', bad:['тетка','ујна'] },
+    { q:'Мајка твог оца је...', a:'баба', bad:['стрина','тетка'] },
+    { q:'Отац твоје мајке је...', a:'деда', bad:['ујак','теча'] },
+    { q:'Отац твог оца је...', a:'деда', bad:['стриц','теча'] },
+    { q:'Жена која је тебе родила је...', a:'твоја мајка', bad:['баба','стрина'] },
+    { q:'Ћерка моје бабе, која је моја мајка, је...', a:'мама', bad:['тетка','стрина'] },
+    { q:'Син мог деде, који је мој отац, је...', a:'тата', bad:['ујак','теча'] },
+    { q:'Други син татиног тате је мени...', a:'стриц', bad:['ујак','деда'] },
+    { q:'Друга ћерка мамине маме је мени...', a:'тетка', bad:['ујна','стрина'] },
+    { q:'Мамин брат је...', a:'ујак', bad:['стриц','теча'] },
+    { q:'Татин брат је...', a:'стриц', bad:['ујак','деда'] },
+    { q:'Мамина сестра је...', a:'тетка', bad:['ујна','стрина'] },
+    { q:'Татина сестра је...', a:'тетка', bad:['ујна','стрина'] },
+    { q:'Ујакова жена је...', a:'ујна', bad:['стрина','тетка'] },
+    { q:'Стричева жена је...', a:'стрина', bad:['ујна','тетка'] },
+    { q:'Теткин муж је...', a:'теча', bad:['ујак','стриц'] },
+    { q:'Дете моје маме или тате, ако је дечак, мени је...', a:'брат', bad:['ујак','стриц'] },
+    { q:'Дете моје маме или тате, ако је девојчица, мени је...', a:'сестра', bad:['тетка','ујна'] },
+    { q:'Дете мог ујака је...', a:'брат или сестра од ујака', bad:['теча','деда'] },
+    { q:'Дете моје тетке је...', a:'брат или сестра од тетке', bad:['ујак','стриц'] },
+    { q:'Дете мог стрица је...', a:'брат или сестра од стрица', bad:['теча','ујна'] },
+    { q:'Моја мама, ујак и тетка су...', a:'браћа и сестре', bad:['комшије','родитељи'] },
+    { q:'Мој тата, стриц и тетка су...', a:'браћа и сестре', bad:['деца','комшије'] },
+    { q:'Моја мама је мојој баби са татине стране...', a:'снајка', bad:['тетка','ујна'] },
+    { q:'Моја мама је мом деди са татине стране...', a:'снајка', bad:['стрина','тетка'] },
+    { q:'Мојој мами је татина мама...', a:'свекрва', bad:['ташта','ујна'] },
+    { q:'Мојој мами је татин тата...', a:'свекар', bad:['таст','теча'] },
+    { q:'Мом тати је мамина мама...', a:'ташта', bad:['свекрва','стрина'] },
+    { q:'Мом тати је мамин тата...', a:'таст', bad:['свекар','стриц'] }
+  ];
+  var FAMILY_SCOPE = [
+    { q:'Мама, тата и деца чине...', a:'ужу породицу', bad:['ширу породицу','комшије'] },
+    { q:'Деца, родитељи, баке и деде чине...', a:'ширу породицу', bad:['ужу породицу','одељење'] },
+    { q:'Брат и сестра су деца у породици.', a:'ужа породица', bad:['само шира породица','нису породица'] },
+    { q:'Баба, деда, ујак, стриц, тетка и рођаци припадају...', a:'широј породици', bad:['само ужој породици','скупу комшија'] }
+  ];
+  var HOME_ROOMS = [
+    { item:'кревет', e:'🛏️', room:'дечја соба', bad:['кухиња','купатило'] },
+    { item:'сто за учење', e:'🧸', room:'дечја соба', bad:['ходник','купатило'] },
+    { item:'фотеља', e:'🛋️', room:'дневна соба', bad:['купатило','ходник'] },
+    { item:'телевизор', e:'📺', room:'дневна соба', bad:['кухиња','купатило'] },
+    { item:'када', e:'🛁', room:'купатило', bad:['дечја соба','ходник'] },
+    { item:'лавабо', e:'🚰', room:'купатило', bad:['дневна соба','ходник'] },
+    { item:'ципеле', e:'👟', room:'ходник', bad:['кухиња','купатило'] },
+    { item:'чивилук', e:'🧥', room:'ходник', bad:['дечја соба','кухиња'] },
+    { item:'шпорет', e:'🍳', room:'кухиња са трпезаријом', bad:['купатило','дечја соба'] },
+    { item:'сто за ручак', e:'🍽️', room:'кухиња са трпезаријом', bad:['ходник','купатило'] }
+  ];
+  var HOME_CHORES = [
+    { e:'👟', q:'Чишћење обуће', a:'смем сам/сама', bad:['само уз одраслог'] },
+    { e:'🐾', q:'Храњење љубимца', a:'смем сам/сама', bad:['само уз одраслог'] },
+    { e:'🧸', q:'Спремање играчака', a:'смем сам/сама', bad:['само уз одраслог'] },
+    { e:'🍽️', q:'Прање посуђа', a:'смем сам/сама', bad:['само уз одраслог'] },
+    { e:'🎒', q:'Спремање ранца за школу', a:'смем сам/сама', bad:['само уз одраслог'] },
+    { e:'🧹', q:'Усисавање', a:'уз одраслог', bad:['смем сам/сама'] },
+    { e:'👕', q:'Пеглање веша', a:'уз одраслог', bad:['смем сам/сама'] },
+    { e:'🪟', q:'Прање прозора', a:'уз одраслог', bad:['смем сам/сама'] },
+    { e:'🐕', q:'Шетња пса', a:'уз одраслог', bad:['смем сам/сама'] },
+    { e:'🍲', q:'Кување', a:'уз одраслог', bad:['смем сам/сама'] }
+  ];
+  function cardHtml(c){
+    return '<span class="pe">' + c.e + '</span><span>' + c.n + '</span>';
+  }
+  function runFamilyTree(){
+    setHint('Склопи стабло. Повуци картицу или кликни картицу па место.');
+    var cards = shuffle(FAMILY_CARDS);
+    stage.innerHTML =
+      '<div class="family-tree">' +
+        '<section class="family-side mom"><h3>Мамина страна</h3>' +
+          '<div class="tree-generation"><p class="tree-label">Родитељи: баба и деда</p><div class="tree-row"><div class="tree-slot" data-slot="mm">баба</div><div class="tree-slot" data-slot="mt">деда</div></div></div>' +
+          '<div class="tree-generation parents"><p class="tree-label">Мама, ујак и тетка су брат и сестре</p><div class="tree-row three"><div class="tree-slot textonly">мама</div><div class="tree-slot" data-slot="ujak">ујак</div><div class="tree-slot" data-slot="mtetka">тетка</div></div></div>' +
+          '<div class="tree-row"><div class="tree-slot" data-slot="ujna">ујна</div><div class="tree-slot" data-slot="mteca">теча</div></div>' +
+          '<div class="tree-row"><div class="tree-slot" data-slot="rodjakU">брат/сестра<br>од ујака</div><div class="tree-slot" data-slot="rodjakT">брат/сестра<br>од тетке</div></div>' +
+        '</section>' +
+        '<section class="family-side dad"><h3>Татина страна</h3>' +
+          '<div class="tree-generation"><p class="tree-label">Родитељи: баба и деда</p><div class="tree-row"><div class="tree-slot" data-slot="tm">баба</div><div class="tree-slot" data-slot="tt">деда</div></div></div>' +
+          '<div class="tree-generation parents"><p class="tree-label">Тата, стриц и тетка су браћа и сестра</p><div class="tree-row three"><div class="tree-slot textonly">тата</div><div class="tree-slot" data-slot="stric">стриц</div><div class="tree-slot" data-slot="ttetka">тетка</div></div></div>' +
+          '<div class="tree-row"><div class="tree-slot" data-slot="strina">стрина</div><div class="tree-slot" data-slot="tteca">теча</div></div>' +
+          '<div class="tree-row"><div class="tree-slot" data-slot="rodjakS">брат/сестра<br>од стрица</div><div class="tree-slot textonly">брат/сестра<br>од тетке</div></div>' +
+        '</section>' +
+        '<div class="tree-me">Ја и моја ужа породица<div class="tree-parent-grid"><span class="tree-slot" data-slot="mama">мама</span><span class="tree-slot" data-slot="tata">тата</span></div><div class="tree-me-grid"><span class="tree-slot" data-slot="ja">Ја</span><span class="tree-slot" data-slot="brat">брат</span><span class="tree-slot" data-slot="sestra">сестра</span></div></div>' +
+      '</div><div class="person-bank" id="familyBank"></div>';
+    var bank = $('#familyBank'), selected = null, placed = 0;
+    cards.forEach(function(c){
+      var b = document.createElement('button');
+      b.className = 'person-card ' + c.side; b.draggable = true; b.dataset.id = c.id; b.dataset.slot = c.slot; b.innerHTML = cardHtml(c);
+      b.ondragstart = function(ev){ ev.dataTransfer.setData('text/plain', c.id); selected = b; };
+      b.onclick = function(){
+        if (b.classList.contains('used')) return;
+        if (selected) selected.classList.remove('selected');
+        selected = b; b.classList.add('selected');
+      };
+      bank.appendChild(b);
+    });
+    function place(slot, card){
+      if (!card || card.classList.contains('used')) return;
+      if (card.dataset.slot !== slot.dataset.slot){ shakeEl(slot); cheer('Погледај страну породице и пробај поново 🙂', false); return; }
+      slot.innerHTML = card.innerHTML; slot.classList.add('filled'); card.classList.add('used'); card.draggable = false;
+      if (selected) selected.classList.remove('selected');
+      selected = null; placed++;
+      if (placed === FAMILY_CARDS.length){ cheer('Браво! Склопљено је цело породично стабло.'); addStar('f'); later(go, 2600); }
+    }
+    stage.querySelectorAll('.tree-slot').forEach(function(s){
+      if (!s.dataset.slot) return;
+      s.ondragover = function(ev){ ev.preventDefault(); };
+      s.ondrop = function(ev){ ev.preventDefault(); var id = ev.dataTransfer.getData('text/plain'); place(s, stage.querySelector('.person-card[data-id="' + id + '"]')); };
+      s.onclick = function(){ place(s, selected); };
+    });
+  }
+  function runFamilyWho(){
+    var q = sessPick(FAMILY_WHO);
+    setHint('Ко је ко у породици?');
+    stage.innerHTML = '<div class="bigtext"><div class="st">' + q.q + '</div></div>';
+    var labels = shuffle([q.a].concat(q.bad));
+    choiceButtons(labels, labels.indexOf(q.a), 'Тачно! ' + q.a + '.', go, 'f', 'wide');
+  }
+  function runFamilyScope(){
+    var q = sessPick(FAMILY_SCOPE);
+    setHint('Ужа или шира породица?');
+    stage.innerHTML = '<div class="bigtext"><div class="st">' + q.q + '</div></div>';
+    var labels = shuffle([q.a].concat(q.bad));
+    choiceButtons(labels, labels.indexOf(q.a), 'Тачно!', go, 'f', 'wide');
+  }
+  function runHomeRooms(){
+    var q = sessPick(HOME_ROOMS);
+    setHint('Где припада предмет?');
+    stage.innerHTML = '<div class="mini-home"><div class="room-card"><div class="em">' + q.e + '</div><b>' + q.item + '</b><small>У којој је просторији?</small></div></div>';
+    var labels = shuffle([q.room].concat(q.bad));
+    choiceButtons(labels, labels.indexOf(q.room), 'Тачно! То припада просторији: ' + q.room + '.', go, 'f', 'wide');
+  }
+  function runHomeChores(){
+    var q = sessPick(HOME_CHORES);
+    setHint('Шта смем сам/сама, а шта радим уз одраслог?');
+    stage.innerHTML = '<div class="scen"><div class="em">' + q.e + '</div><div class="txt">' + q.q + '</div></div>';
+    var labels = shuffle([q.a].concat(q.bad));
+    choiceButtons(labels, labels.indexOf(q.a), 'Тачно!', go, 'f', 'wide');
+  }
+  function runLight(){
+    var col = sessPick(['red', 'yellow', 'green']);
+    setHint('Ово је семафор. Шта радиш?');
+    var lamp = { red: '#5a2a2a', yellow: '#5a5030', green: '#28402c' };
+    var lit = { red: '#e53935', yellow: '#fdd835', green: '#43a047' };
+    lamp[col] = lit[col];
+    stage.innerHTML = '<div class="light"><svg viewBox="0 0 120 220" aria-hidden="true">' +
+      '<rect x="30" y="10" width="60" height="200" rx="16" fill="#2b2f36"/>' +
+      '<circle cx="60" cy="55" r="20" fill="' + lamp.red + '"/>' +
+      '<circle cx="60" cy="110" r="20" fill="' + lamp.yellow + '"/>' +
+      '<circle cx="60" cy="165" r="20" fill="' + lamp.green + '"/></svg></div>';
+    var Q = {
+      red: { ok: 'Стојим и чекам.', bad: ['Трчим преко улице.', 'Прелазим ако не видим ниједан аутомобил.'],
+             msg: 'Тачно! Црвено значи: стани и чекај.' },
+      yellow: { ok: 'Пажња! Не почињем да прелазим, чекам зелено.', bad: ['Трчим брзо да стигнем.', 'Прелазим одмах.'],
+                msg: 'Тачно! Жуто значи: пажња, припреми се и чекај зелено.' },
+      green: { ok: 'Погледам лево и десно, па прелазим.', bad: ['Трчим преко улице, не гледам.', 'Гледам у телефон и прелазим.'],
+               msg: 'Тачно! Зелено значи да могу да пређем, али прво погледам лево и десно.' }
+    }[col];
+    var labels = shuffle([Q.ok].concat(Q.bad));
+    choiceButtons(labels, labels.indexOf(Q.ok), Q.msg, go, 'n', 'wide');
+  }
+
+  /* ================= ZASTO? ================= */
+  var WHY = [
+    { e: '🌈', q: 'Зашто настаје дуга?',
+      a: 'Сунчева светлост пролази кроз капи кише и разложи се на боје.',
+      bad: ['Неко је обојио небо фарбама.', 'Облаци су обојени у седам боја.'],
+      why: 'Дуга се појави када сија сунце, а киша тек престане или још пада. Сунчева светлост изгледа бела, али у себи има седам боја. Капи воде их раздвоје, па видимо шарени лук на небу.',
+      more: 'Бела сунчева светлост састоји се од седам основних боја: црвене, наранџасте, жуте, зелене, плаве, тамноплаве и љубичасте. Кад сија сунце, а пада киша, свака кап воде делује као мала стаклена призма: светлост се у њој прелама и раздвоји на те боје. Зато без сунца и кише нема дуге. Зраци морају да падају под одређеним углом, па дуге нема сваки пут кад су и сунце и киша. Виђамо је кад окренемо леђа сунцу, а понекад се појаве чак и две дуге.',
+      ask: 'Које боје дуге можеш да набројиш? Знаш ли како да направиш дугу баштенским цревом на сунцу?' },
+    { e: '🐶', q: 'Зашто животиње мрдају ушима?',
+      a: 'Да би боље чуле звукове.',
+      bad: ['Да им не буде хладно.', 'Да се играју.'],
+      why: 'Многе животиње, као пас или зец, могу да окрећу уши ка звуку. Тако ухвате и најтањи шум. Човек не може тако, зато некад ставимо шаку иза уха.',
+      more: 'Кад хоћемо боље да чујемо, ставимо шаку у облику трубе на ухо и тако га „повећамо“. Животиње то не могу, али зато лако покрећу уши. Ушне шкољке многих животиња су веома покретне и имају јаке мишиће, па оне брзо окрену једно или оба уха тамо одакле долази звук. Добар слух, као и оштар вид и њух, помаже животињама да лакше опстану. Најбољи пример је зец: његов спас је да на време чује непријатеља и брзо побегне.',
+      ask: 'Пробај: стави шаку иза уха. Да ли боље чујеш?' },
+    { e: '🙀', q: 'Зашто се мачка накостреши пред псом?',
+      a: 'Да се спреми за одбрану и да изгледа већа.',
+      bad: ['Да се загреје.', 'Да се игра са псом.'],
+      why: 'Мачка се плаши пса. Кад накостреши длаку и заобли леђа, спремна је да скочи и да се одбрани, а изгледа и већа.',
+      more: 'Мачке су неповерљиве и опрезне. Не дозвољавају да им се свако приближи, па су пред непознатим увек спремне на одбрану. Пас и мачка су од давнина непријатељи: чим се сретну, пас насрне на мачку, а она се погрби и накостреши, јер је тако спремнија и за одбрану и за напад. Мачка је веома хитра и спретна: пре скока се погрби, размакне шапе да има чврст ослонац, длака јој се накостреши, а реп затегне. Ипак, ако мачка и пас одрастају заједно док су мали, могу да постану добри другари.',
+      ask: 'Имаш ли ти мачку или пса, или познајеш некога ко их има? Како се понашају кад се сретну?' },
+    { e: '🐰', q: 'Зашто се каже „плашљив као зец“?',
+      a: 'Зец има много непријатеља, па је стално опрезан.',
+      bad: ['Зец се боји и своје хране.', 'Зец никад не бежи.'],
+      why: 'Зец није баш плашљив, него опрезан. Лисица, вук и ловац га јуре, па мора да буде на опрезу. Велике уши му јаве и најмањи шум, а јаке задње ноге га брзо носе у бег.',
+      more: 'У свету у коме зец живи има много непријатеља: вука, лисицу и друге звери, а често и човека са пушком и ловачким псима. Зато зец непрекидно живи на опрезу и чак спава отворених очију. Дугим ушима као антенама хвата и најмањи звук и шум. Предње ноге су му краће, а задње знатно дуже, па се њима снажно одбаци и прави велике скокове час на једну, час на другу страну, и тако умакне гониоцу. Због тог сталног бежања настала је изрека „плашљив као зец“, иако зец уме храбро да се бори кад га непријатељ притесни.',
+      ask: 'Шта ти радиш кад ти је нешто страшно? Да ли је у реду бити опрезан?' },
+    { e: '🌙🐱', q: 'Зашто мачка ноћу види боље него ми?',
+      a: 'Њене зенице се јако рашире и приме више светлости.',
+      bad: ['Мачка у оку носи лампу.', 'Мачка ноћу чује боље него дању.'],
+      why: 'Мачке лове у сумрак и ноћу. Њихово око може јако да се рашири и ухвати и најмање светла. Зато мачка у мраку види и оно што ми једва видимо.',
+      more: 'Мачје око није као људско. Зеница мачјег ока може да се рашири много више него наша, па прими знатно више светлосних зрака. Зато мачка у мраку ухвати и најслабију светлост и види предмете који су нама невидљиви. По природи би мачка већину времена требало да проведе у покрету по тами, где има мишева, који су јој главна храна. Због тога су мачкина чула, нарочито вид, прилагођена таквом животу. Дању јој се зенице сведу на танке прорезе, јер има довољно светлости.',
+      ask: 'Ако имате мачку, погледај њене очи дању и ноћу. Шта примећујеш?' },
+    { e: '🐸', q: 'Зашто жабе скачу?',
+      a: 'Имају јаке задње ноге, па скачу да побегну и ухвате инсекте.',
+      bad: ['Скачу јер им је хладно.', 'Скачу јер не умеју да плива.'],
+      why: 'Жаба има дуге и јаке задње ноге. Кад скочи, ноге се брзо испруже као опруга. Тако жаба брзо побегне од опасности или ухвати комарца.',
+      more: 'Коњ хода, а кад хоће брже, иде касом или галопом. Жаба хода споро и тромо, али у опасности скаче великим скоковима, јер има дуге задње ноге са веома јаким мишићима. Те ноге јој помажу и да добро и брзо плива. Кад мирује, задње ноге су јој савијене у облику слова Z и могу изненада да се испруже као опруга, па је жаба одбаци као катапулт. Предње ноге су јој краће и слабије, зато се углавном креће скоковима. Тим скоковима не бежи само од опасности, него и лови комарце и друге инсекте.',
+      ask: 'Можеш ли и ти да скочиш као жаба? Колико далеко скочиш?' },
+    { e: '🐕', q: 'Зашто ловачки пас њушка земљу?',
+      a: 'Има одличан нос и по мирису прати траг.',
+      bad: ['Тражи воду испод земље.', 'Игра се са земљом.'],
+      why: 'Пас осети мирисе које ми не осећамо. Мирис оставља траг по земљи, па пас по њему пронађе животињу или особу. Зато и полицијски пси тако траже.',
+      more: 'Дивљач за собом оставља једва осетан мирис, који ми тешко осећамо. Ловачки пас, међутим, има веома развијено чуло мириса, па њушка земљу по трагу и сигурно доведе ловца до места где се дивљач крије. Ловачки пси, а и неке друге расе, имају толико оштар нос да је скоро непогрешив. Да би се та особина још боље искористила, пси се посебно дресирају, нарочито полицијски пси трагачи. Добро дресиран пас може да помирише део одеће неке особе и, водећи се само носем, дође до те особе. На тај начин су ухваћени многи лопови и злочинци.',
+      ask: 'Које мирисе волиш? Шта можеш да препознаш само по мирису?' }
+  ];
+  function runWhyQuiz(){
+    var w = sessPick(WHY);
+    setHint('Изабери прави одговор.');
+    stage.innerHTML = '<div class="scen"><div class="em">' + w.e + '</div><div class="txt">' + w.q + '</div></div>';
+    var labels = shuffle([w.a].concat(w.bad));
+    choiceButtons(labels, labels.indexOf(w.a), 'Тачно! ' + w.why, go, 'w', 'wide');
+  }
+  function runWhyTalk(){
+    var w = sessPick(WHY);
+    setHint('Прочитајте заједно, па нека дете објасни својим речима.');
+    stage.innerHTML = '<div class="scen"><div class="em">' + w.e + '</div><div class="txt">' + w.q + '</div></div>' +
+      '<div class="bigtext read"><p class="rd lead">' + w.a + '</p><p class="rd">' + w.more + '</p><p class="rd ask">💬 Питај дете: ' + w.ask + '</p></div>' +
+      '<div class="opts"><button class="btn" id="done">✅ Објаснио сам</button></div>';
+    $('#done').onclick = function(){
+      var b = $('#done');
+      if (b.disabled) return;
+      b.disabled = true;
+      cheer('Браво! Сада знаш зашто.'); addStar('w'); later(go, 1600);
+    };
+  }
+
+  /* ================= BAJKE ================= */
+  var BOOK_URL = 'https://drive.google.com/file/d/1e0rnIPJBW7ZvfoG91_fcb_5wPoW1569_/view?usp=sharing';
+  var TALE_ORDER = ['pace', 'snezana', 'sebicni', 'aladin', 'carevo', 'azdaja', 'slavuj'];
+  var TALES = {
+    pace: { t: 'Ружно паче', s: 'Ружно паче', by: 'Х. К. Андерсен', p: 8, e: '🦢', q: [
+      { q: 'Какво је било паче које се последње излегло?', a: 'Велико и ружно.', bad: ['Мало и жуто.', 'Најлепше од свих.'] },
+      { q: 'Зашто је ружно паче побегло са пачјег двора?', a: 'Сви су га уједали, кљуцали и ругали му се.', bad: ['Досадило му је да плива.', 'Хтело је да се игра са псима.'] },
+      { q: 'Које лепе птице је паче угледало у јесен и веома их заволело?', a: 'Лабудове.', bad: ['Роде.', 'Гавранове.'] },
+      { q: 'Шта је паче угледало у води кад је у пролеће допливало до лабудова?', a: 'Себе као лепог белог лабуда.', bad: ['Своју мајку патку.', 'Ружну птицу као и пре.'] },
+      { q: 'Шта нас учи ова бајка?', a: 'Да се не ругамо другима због изгледа.', bad: ['Да ружне птице треба држати подаље.', 'Да је најважније да будеш велик.'] } ] },
+    snezana: { t: 'Снежана и седам патуљака', s: 'Снежана', by: 'Браћа Грим', p: 24, e: '🍎', q: [
+      { q: 'Шта је зла краљица питала своје чаробно огледало?', a: 'Ко је на свету најлепши.', bad: ['Какво ће бити време.', 'Колико је сати.'] },
+      { q: 'Зашто ловац није убио Снежану у шуми?', a: 'Сажалио се на њу и пустио је да побегне.', bad: ['Снежана је побегла док он није гледао.', 'Краљица му је рекла да је пусти.'] },
+      { q: 'Код кога је Снежана нашла склониште у шуми?', a: 'Код седам патуљака.', bad: ['Код три медведа.', 'Код једне старе бабе.'] },
+      { q: 'Шта је Снежана загризла кад је пала као мртва?', a: 'Отровну јабуку.', bad: ['Колач са медом.', 'Комад хлеба.'] },
+      { q: 'Зашто су патуљци рекли Снежани да никоме не отвара врата?', a: 'Да би била безбедна од зле краљице.', bad: ['Да се кућа не охлади.', 'Да у кућу не уђе прашина.'] } ] },
+    sebicni: { t: 'Себични џин', s: 'Себични џин', by: 'Оскар Вајлд', p: 37, e: '🌳', q: [
+      { q: 'Где су се деца играла сваког поподнева?', a: 'У џиновом лепом врту.', bad: ['На градском игралишту.', 'У школском дворишту.'] },
+      { q: 'Шта је џин урадио кад се вратио и видео децу у свом врту?', a: 'Подигао је висок зид и отерао их.', bad: ['Позвао их је да се играју с њим.', 'Дао им је колаче.'] },
+      { q: 'Шта се догодило у џиновом врту док деце није било?', a: 'Стално је била зима.', bad: ['Стално је било лето.', 'Стално је падала киша.'] },
+      { q: 'Шта је џин урадио кад је угледао малог дечака који не може да се попне на дрво?', a: 'Подигао га је на дрво, а затим срушио зид.', bad: ['Отерао га је из врта.', 'Позвао је стражаре.'] },
+      { q: 'Зашто се пролеће вратило у џинов врт?', a: 'Деца су се вратила, а џин је постао добар.', bad: ['Џин је посадио нове руже.', 'Пролеће је стигло само од себе.'] } ] },
+    aladin: { t: 'Аладин и чаробна лампа', s: 'Аладин', by: '1001 ноћ', p: 44, e: '🧞', q: [
+      { q: 'Како се зове Аладинов мали пријатељ мајмунче?', a: 'Абу.', bad: ['Јаго.', 'Раџа.'] },
+      { q: 'Шта је зли Џафар хтео да добије из тигрове пећине?', a: 'Чаробну лампу.', bad: ['Златну круну.', 'Велики рубин.'] },
+      { q: 'Колико жеља испуњава дух из лампе?', a: 'Три.', bad: ['Једну.', 'Десет.'] },
+      { q: 'Шта је Аладин урадио са својом последњом жељом?', a: 'Ослободио је духа из лампе.', bad: ['Пожелео је много злата.', 'Пожелео је нову палату.'] },
+      { q: 'Зашто је дух рекао да ће Аладин за њега заувек бити принц?', a: 'Био је добар и несебичан, а не зато што је био богат.', bad: ['Имао је највећу палату.', 'Био је најјачи у целој Аграби.'] } ] },
+    carevo: { t: 'Царево ново одело', s: 'Царево одело', by: 'Х. К. Андерсен', p: 58, e: '👑', q: [
+      { q: 'Шта је цар највише волео?', a: 'Да носи нова одела.', bad: ['Да иде у лов.', 'Да гледа позориште.'] },
+      { q: 'Шта су варалице рекле за тканину коју ткају?', a: 'Да је невидљива за онога ко је глуп или неспособан.', bad: ['Да је направљена од чистог злата.', 'Да је тешка као камен.'] },
+      { q: 'Зашто су сви говорили да виде тканину, иако су видели празан разбој?', a: 'Плашили су се да ће их сматрати глупим.', bad: ['Јер су је заиста видели.', 'Јер су добили пуно новца.'] },
+      { q: 'Ко је први рекао истину да цар нема одело?', a: 'Једно дете.', bad: ['Стари министар.', 'Командант параде.'] },
+      { q: 'Шта нас учи ова бајка?', a: 'Треба рећи истину и кад се други плаше.', bad: ['Треба често мењати одела.', 'Варалицама увек треба веровати.'] } ] },
+    azdaja: { t: 'Аждаја и царев син', s: 'Аждаја', by: 'српска народна бајка', p: 65, e: '🐉', q: [
+      { q: 'У шта се аждаја претварала да намами принчеве у пећину?', a: 'У зеца.', bad: ['У пастира.', 'У стару бабу.'] },
+      { q: 'Где је била аждајина права снага?', a: 'У врапцу који је био скривен у другим животињама.', bad: ['У огњишту у пећини.', 'У дрвету испред куће.'] },
+      { q: 'Како се најмлађи принц прерушио да би стигао до аждаје?', a: 'Прерушио се у пастира.', bad: ['Прерушио се у трговца.', 'Прерушио се у просјака.'] },
+      { q: 'Ко је принцу рекао где су затворена његова браћа?', a: 'Врабац кога је извукао из голуба.', bad: ['Стара бака из пећине.', 'Цар из туђег краљевства.'] },
+      { q: 'Зашто је најмлађи принц прошао боље од старије браће?', a: 'Није слепо јурио зеца, него је био опрезан и паметан.', bad: ['Био је најјачи од сва тројица.', 'Имао је највећи мач.'] } ] },
+    slavuj: { t: 'Славуј и ружа', s: 'Славуј', by: 'Оскар Вајлд', p: 75, e: '🌹', q: [
+      { q: 'Зашто је млади Студент био тужан?', a: 'Није имао црвену ружу за девојку коју воли.', bad: ['Изгубио је своју књигу.', 'Није могао да заспи.'] },
+      { q: 'Шта је Славуј морао да уради да би настала црвена ружа?', a: 'Целе ноћи да пева са грудима наслоњеним на трн.', bad: ['Да оде до Месеца по светлост.', 'Да посади нови грм руже.'] },
+      { q: 'Чиме је ружа постала црвена?', a: 'Крвљу славујевог срца.', bad: ['Црвеном фарбом.', 'Сунчевом светлошћу.'] },
+      { q: 'Шта је девојка рекла кад је Студент донео црвену ружу?', a: 'Да јој не иде уз хаљину и да су драгуљи вреднији.', bad: ['Да јој је то најлепша ствар на свету.', 'Да ће целу ноћ плесати са њим.'] },
+      { q: 'Зашто је Славуј жртвовао себе?', a: 'Из велике љубави и жеље да помогне.', bad: ['Јер га је неко натерао.', 'Јер је био уморан од певања.'] } ] }
+  };
+
+  function openStory(k){
+    state.story = k; state.mode.b = 'tquiz';
+    if (!isWide()) state.modesOpen = false;
+    var h = hist['b:tquiz:' + k];
+    go(h && h.fin ? 'restart' : 'keep');
+  }
+
+  function runTaleBook(){
+    setHint('Прочитајте бајку из књиге, па одговорите на питања.');
+    var li = TALE_ORDER.map(function(k){
+      var t = TALES[k];
+      return '<button class="toc" data-s="' + k + '"><span class="tocm">' + t.e + '</span><span class="tocn"><b>' + t.t +
+        '</b><i>' + t.by + ' · стр. ' + t.p + '</i></span><span class="tocq">❓</span></button>';
+    }).join('');
+    stage.innerHTML = '<div class="scen"><div class="em">📚</div><div class="txt">Најлепше бајке света</div></div>' +
+      '<div class="opts"><a class="btn linkbtn" href="' + BOOK_URL + '" target="_blank" rel="noopener noreferrer">📖 Отвори књигу</a>' +
+      '<button class="btn ghost" id="copylink">📋 Копирај линк</button></div>' +
+      '<div class="tocl">' + li + '</div>' +
+      '<p class="tocnote">Додирни бајку да одговориш на 5 питања.</p>';
+    stage.querySelectorAll('.toc').forEach(function(b){ b.onclick = function(){ openStory(b.dataset.s); }; });
+    $('#copylink').onclick = function(){
+      var done = function(){ cheer('Линк је копиран.'); };
+      var fail = function(){ cheer('Линк: ' + BOOK_URL, false); };
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(BOOK_URL).then(done, fail);
+        else fail();
+      } catch (e) { fail(); }
+    };
+  }
+
+  function runTaleQuiz(){
+    var T = TALES[state.story], i = curH.i, Q = T.q[i];
+    setHint('Бајка „' + T.t + '“. Прочитајте питање наглас.');
+    curH.qtx[i] = Q.q;
+    stage.innerHTML = '<div class="scen"><div class="em">' + T.e + '</div><div class="txt">' + Q.q + '</div></div>';
+    var labels = shuffle([Q.a].concat(Q.bad)), box = document.createElement('div'), btns = [], missed = false;
+    box.className = 'opts';
+    labels.forEach(function(t){
+      var b = document.createElement('button');
+      b.className = 'btn wide'; b.textContent = t;
+      b.onclick = function(){
+        if (b.disabled) return;
+        if (t === Q.a){
+          b.classList.add('okbtn');
+          btns.forEach(function(x){ x.disabled = true; });
+          curH.res[i] = missed ? 0 : 1;
+          if (!missed) addStar('b');
+          cheer(missed ? 'Тачно! Хајде да упамтимо.' : 'Тачно!');
+          later(go, 1700);
+        } else {
+          missed = true; curH.res[i] = 0;
+          shakeEl(b); cheer('Пробај поново 🙂', false);
+        }
+      };
+      btns.push(b); box.appendChild(b);
+    });
+    stage.appendChild(box);
+  }
+
+  /* ================= ENGLESKI: skolski pribor ================= */
+  IC.desk = '<svg viewBox="0 0 48 48" aria-hidden="true"><polygon points="8,13 40,13 45,22 3,22" fill="#c9a24d"/><rect x="5" y="22" width="38" height="5" fill="#a1743d"/><rect x="9" y="27" width="4" height="15" fill="#7d5c35"/><rect x="35" y="27" width="4" height="15" fill="#7d5c35"/><rect x="14" y="30" width="20" height="3" fill="#7d5c35"/></svg>';
+  IC.eraser = '<svg viewBox="0 0 48 48" aria-hidden="true"><g transform="rotate(-20 24 24)"><rect x="5" y="16" width="38" height="16" rx="3" fill="#f5b7b1"/><rect x="27" y="16" width="16" height="16" rx="3" fill="#5dade2"/></g></svg>';
+  var ENG = [
+    { en: 'pen', sr: 'пенкало', e: '🖊️' }, { en: 'pencil', sr: 'оловка', e: '✏️' }, { en: 'computer', sr: 'рачунар', e: '💻' },
+    { en: 'book', sr: 'књига', e: '📖' }, { en: 'desk', sr: 'клупа', e: IC.desk }, { en: 'table', sr: 'сто', e: IC.sto },
+    { en: 'apple', sr: 'јабука', e: '🍎' }, { en: 'eraser', sr: 'гумица', e: IC.eraser }, { en: 'ruler', sr: 'лењир', e: '📏' },
+    { en: 'school', sr: 'школа', e: '🏫' }, { en: 'box', sr: 'кутија', e: '📦' }, { en: 'girl', sr: 'девојчица', e: '👧' },
+    { en: 'woman', sr: 'жена', e: '👩' }, { en: 'man', sr: 'мушкарац', e: '👨' }, { en: 'schoolbag', sr: 'ранац', e: '🎒' }
+  ];
+  function sayEn(t){
+    if (!synth) return false;
+    try {
+      synth.cancel();
+      var u = new SpeechSynthesisUtterance(t);
+      u.lang = 'en-US'; u.rate = 0.8;
+      for (var i = 0; i < voices.length; i++){
+        var l = (voices[i].lang || '').toLowerCase().replace('_', '-');
+        if (l.indexOf('en') === 0){ u.voice = voices[i]; break; }
+      }
+      synth.speak(u);
+      return true;
+    } catch (e) { return false; }
+  }
+  function runEngListen(){
+    setHint('Слушај реч и тапни праву слику.');
+    var t = sessPick(ENG);
+    var opts = shuffle([t].concat(pick(ENG.filter(function(x){ return x !== t; }), 3)));
+    stage.innerHTML = '<div class="opts"><button class="btn big" id="say" style="font-size:34px;padding:16px 30px">🔊 ' + t.en + '</button></div>';
+    $('#say').onclick = function(){ sayEn(t.en); };
+    var g = document.createElement('div');
+    g.className = 'grid g2';
+    opts.forEach(function(o){
+      var b = document.createElement('button');
+      b.className = 'tile';
+      b.innerHTML = '<span class="em" style="font-size:56px">' + o.e + '</span>';
+      b.onclick = function(){
+        if (b.disabled) return;
+        if (o === t){
+          b.classList.add('right');
+          g.querySelectorAll('.tile').forEach(function(x){ x.disabled = true; });
+          cheer(t.en + ' — ' + t.sr); sayEn(t.en);
+          addStar('e'); later(go, 2400);
+        } else { shakeEl(b); cheer('Још једном: ' + t.en, false); }
+      };
+      g.appendChild(b);
+    });
+    stage.appendChild(g);
+    setTimeout(function(){ sayEn(t.en); }, 300);
+  }
+  function runEngPic(){
+    setHint('Како се ово каже на енглеском?');
+    var t = sessPick(ENG);
+    var opts = shuffle([t].concat(pick(ENG.filter(function(x){ return x !== t; }), 3)));
+    stage.innerHTML = '<div class="bigtext"><div class="em2" style="font-size:84px">' + t.e + '</div></div><div class="opts" id="words"></div>';
+    var box = $('#words');
+    opts.forEach(function(o){
+      var b = document.createElement('button');
+      b.className = 'btn'; b.textContent = o.en;
+      b.onclick = function(){
+        if (b.disabled) return;
+        sayEn(o.en);
+        if (o === t){
+          b.classList.add('okbtn');
+          box.querySelectorAll('.btn').forEach(function(x){ x.disabled = true; });
+          cheer(t.en + ' — ' + t.sr); addStar('e'); later(go, 2400);
+        } else { shakeEl(b); cheer('Пробај поново 🙂', false); }
+      };
+      box.appendChild(b);
+    });
+  }
+
+  /* ================= KONFIGURACIJA ================= */
+  var TABS = {
+    a: { title: 'Слова А М Т И', modes: [
+      { id: 'pics', label: 'Слике на слово', hint: '', run: runPics },
+      { id: 'find', label: 'Пронађи слово', hint: '', run: runFind },
+      { id: 'inword', label: 'Слово у речи', hint: '', run: runInWord },
+      { id: 'draw', label: 'Цртамо слово', hint: '', run: runDrawLetter },
+      { id: 'srr', label: 'Слово · реч · реченица', hint: '', run: runSRR },
+      { id: 'glasovi', label: 'Колико гласова?', hint: '', run: runSounds },
+      { id: 'tapvowel', label: 'Тапни сам / суг', hint: '', run: runTapVowel },
+      { id: 'build', label: 'Сложи реч', hint: '', run: runBuild } ] },
+    l: { title: 'Линије и тачке', modes: [
+      { id: 'kind', label: 'Каква је линија?', hint: 'Каква је ова линија?', run: runKind },
+      { id: 'openclosed', label: 'Отворена / затворена', hint: 'Каква је линија: отворена или затворена?', run: runOpenClosed },
+      { id: 'inout', label: 'Унутра / споља', hint: '', run: runInOut },
+      { id: 'points', label: 'Тачка', hint: '', run: runPoints },
+      { id: 'onpoint', label: 'Тачка на линији', hint: '', run: runPointOnLine },
+      { id: 'segments', label: 'Дуж', hint: '', run: runSegments },
+      { id: 'drawseg', label: 'Нацртај дуж', hint: '', run: runDrawSegment },
+      { id: 'cross', label: 'Где се секу', hint: '', run: runCross },
+      { id: 'trace', label: 'Прати линију', hint: '', run: runTrace },
+      { id: 'maze', label: 'Лавиринт', hint: '', run: runMaze } ] },
+    f: { title: 'Породица и кућа', modes: [
+      { id: 'familyTree', label: 'Породично стабло', hint: '', run: runFamilyTree, rounds: 1 },
+      { id: 'familyWho', label: 'Ко је ко?', hint: '', run: runFamilyWho, rounds: 5 },
+      { id: 'familyScope', label: 'Ужа или шира', hint: '', run: runFamilyScope, rounds: 4 },
+      { id: 'homeRooms', label: 'Просторије', hint: '', run: runHomeRooms },
+      { id: 'homeChores', label: 'Шта смем сам?', hint: '', run: runHomeChores } ] },
+    n: { title: 'Моје насеље', modes: [
+      { id: 'places', label: 'Где шта има', hint: '', run: runPlaces },
+      { id: 'rules', label: 'Правила у насељу', hint: '', run: runRules },
+      { id: 'cv', label: 'Град или село', hint: '', run: runCityVillage },
+      { id: 'whatdo', label: 'Шта радим?', hint: '', run: runWhatDo },
+      { id: 'light', label: 'Семафор', hint: '', run: runLight, rounds: 3 } ] },
+    b: { title: 'Бајке', modes: [
+      { id: 'tbook', label: '📖 Књига', hint: '', run: runTaleBook },
+      { id: 'tquiz', label: '❓ Питања', hint: '', run: runTaleQuiz, rounds: 5 } ] },
+    e: { title: 'English · школски прибор', modes: [
+      { id: 'elisten', label: 'Слушај', hint: '', run: runEngListen },
+      { id: 'epic', label: 'Која је реч?', hint: '', run: runEngPic } ] }
+  };
+
+  function paintNav(h){
+    $('#prog').textContent = (h.fin ? h.n : h.i + 1) + ' / ' + h.n;
+    $('#navprev').disabled = !h.fin && h.i <= 0;
+    $('#navnext').disabled = h.fin;
+  }
+
+  function renderFinish(T, M, h){
+    var isTale = M.id === 'tquiz';
+    var score = isTale ? 'Тачно на први пут: ⭐ ' + h.won + ' од ' + h.n : 'Освојио си ⭐ ' + h.won + ' од ' + h.n;
+    var rows = '';
+    if (isTale){
+      for (var i = 0; i < h.n; i++){
+        var mark = h.res[i] === 1 ? '✅' : (h.res[i] === 0 ? '❌' : '➖');
+        rows += '<div>' + mark + ' ' + (h.qtx[i] || '') + '</div>';
+      }
+      rows = '<div class="resl">' + rows + '<div class="goal">Циљ из плана: бар 4 од 5 тачно на први пут ' + (h.won >= 4 ? '✅' : '🎯') + '</div></div>';
+    }
+    stage.innerHTML = '<div class="scen"><div class="em">🎉</div>' +
+      '<div class="txt" style="font-size:38px;margin-bottom:2px">БРАВО!</div>' +
+      '<div class="txt" style="margin-top:0">' + score + '</div>' + rows +
+      '<div class="txt">Хоћеш поново?</div>' +
+      '<div class="opts"><button class="btn" id="again">🔁 Да, поново</button><button class="btn ghost" id="other">' + (isTale ? 'Друга бајка ▶' : 'Друга игра ▶') + '</button></div></div>';
+    $('#again').onclick = function(){ go('restart'); };
+    $('#other').onclick = function(){
+      if (isTale){
+        state.story = TALE_ORDER[(TALE_ORDER.indexOf(state.story) + 1) % TALE_ORDER.length];
+        go('restart'); return;
+      }
+      var ids = T.modes.map(function(m){ return m.id; });
+      state.mode[state.tab] = ids[(ids.indexOf(M.id) + 1) % ids.length];
+      go('restart');
+    };
+  }
+
+  function go(dir){
+    token++;
+    if (synth){ try { synth.cancel(); } catch (e) {} }
+    var T = TABS[state.tab];
+    var M = T.modes.filter(function(m){ return m.id === state.mode[state.tab]; })[0];
+    var key = state.tab + ':' + M.id + ':' + (state.tab === 'a' ? state.letter + (M.id === 'draw' ? state.cs : '') : (state.tab === 'b' ? state.story : '-'));
+    var h = hist[key];
+    if (!h || dir === 'restart'){
+      h = hist[key] = { seeds: [], i: -1, fin: false, won: 0, sess: newSeed(), n: M.rounds || N_ROUNDS, res: [], qtx: [] };
+      if (dir === 'restart') dir = undefined;
+    }
+    if (dir === 'prev'){
+      if (h.fin) h.fin = false; else if (h.i > 0) h.i--;
+    } else if (dir === 'keep'){
+      if (h.i < 0){ h.seeds.push(newSeed()); h.i = 0; }
+    } else if (!h.fin){
+      if (h.i >= h.n - 1) h.fin = true;
+      else if (h.i + 1 < h.seeds.length) h.i++;
+      else { h.seeds.push(newSeed()); h.i = h.seeds.length - 1; }
+    }
+    curH = h;
+    curRound = key + '#' + (h.i >= 0 ? h.seeds[h.i] : 'x');
+
+    document.querySelectorAll('.tab').forEach(function(b){ b.classList.toggle('active', b.dataset.tab === state.tab); });
+    $('#modes').innerHTML = T.modes.map(function(m){
+      return '<button class="chip' + (m.id === M.id ? ' on' : '') + '" data-m="' + m.id + '">' + m.label + '</button>';
+    }).join('');
+    $('#letters').style.display = (state.tab === 'a' && ['tapvowel'].indexOf(M.id) < 0) ? 'flex' : 'none';
+    $('#modes').classList.toggle('hidden', !state.modesOpen);
+    $('#modecur').textContent = M.label + ' (' + T.modes.length + ')';
+    $('#chev').textContent = state.modesOpen ? '▴' : '▾';
+    $('#modetoggle').setAttribute('aria-expanded', state.modesOpen ? 'true' : 'false');
+    $('#stories').style.display = (state.tab === 'b' && M.id === 'tquiz') ? 'flex' : 'none';
+    document.querySelectorAll('#stories .chip').forEach(function(b){ b.classList.toggle('on', b.dataset.st === state.story); });
+    $('#cases').style.display = (state.tab === 'a' && M.id === 'draw') ? 'flex' : 'none';
+    document.querySelectorAll('#cases .chip').forEach(function(b){ b.classList.toggle('on', b.dataset.cs === state.cs); });
+    document.querySelectorAll('#letters .chip').forEach(function(b){ b.classList.toggle('on', b.dataset.lt === state.letter); });
+    $('#title').textContent = T.title;
+    paintStars(); clearCheer(); stage.innerHTML = '';
+    paintNav(h);
+    if (h.fin){ setHint('Све си одиграо!'); renderFinish(T, M, h); return; }
+    setHint(M.hint);
+    Math.random = mulberry32(h.seeds[h.i]);
+    try { M.run(); } finally { Math.random = realRandom; }
+  }
+
+  $('#letters').innerHTML = '<span class="chiplabel">Слово:</span>' +
+    ['A', 'M', 'T', 'I'].map(function(k){ return '<button class="chip" data-lt="' + k + '">' + up(k) + '</button>'; }).join('') +
+    '<button class="chip" data-lt="ALL">Сва</button>';
+  $('#cases').innerHTML = '<span class="chiplabel">Слова:</span>' +
+    '<button class="chip" data-cs="U">Велика</button><button class="chip" data-cs="L">Мала</button><button class="chip" data-cs="B">Велика и мала</button>';
+  $('#stories').innerHTML = TALE_ORDER.map(function(k){ return '<button class="chip" data-st="' + k + '">' + TALES[k].s + '</button>'; }).join('');
+
+  document.querySelectorAll('.tab').forEach(function(b){ b.onclick = function(){ state.tab = b.dataset.tab; go('keep'); }; });
+  $('#modes').onclick = function(ev){ var b = ev.target.closest('[data-m]'); if (!b) return; state.mode[state.tab] = b.dataset.m; if (!isWide()) state.modesOpen = false; go('keep'); };
+  $('#letters').onclick = function(ev){ var b = ev.target.closest('[data-lt]'); if (!b) return; state.letter = b.dataset.lt; go('keep'); };
+  $('#cases').onclick = function(ev){ var b = ev.target.closest('[data-cs]'); if (!b) return; state.cs = b.dataset.cs; go('keep'); };
+  $('#modetoggle').onclick = function(){
+    state.modesOpen = !state.modesOpen;
+    $('#modes').classList.toggle('hidden', !state.modesOpen);
+    $('#chev').textContent = state.modesOpen ? '▴' : '▾';
+    $('#modetoggle').setAttribute('aria-expanded', state.modesOpen ? 'true' : 'false');
+  };
+  $('#stories').onclick = function(ev){ var b = ev.target.closest('[data-st]'); if (!b) return; state.story = b.dataset.st; go('keep'); };
+  $('#navprev').onclick = function(){ go('prev'); };
+  $('#navnext').onclick = function(){ go(); };
+
+  go('keep');
+})();
+</script>
+</body>
+</html>

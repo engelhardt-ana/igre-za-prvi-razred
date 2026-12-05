@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Емоције — игра</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  body{
+    margin:0;font-family:'Trebuchet MS','Segoe UI',Arial,sans-serif;
+    background:#FDE9D9;color:#3E2A1E;padding:14px;
+  }
+  header, .maintabs, .gamecard-wrap{max-width:480px;margin-left:auto;margin-right:auto;}
+  header{text-align:center;margin-bottom:16px;}
+  header h1{margin:6px 0 8px;font-family:'Fredoka',sans-serif;font-weight:700;font-size:24px;color:#B9860A;}
+  header p{margin:0;font-size:13px;color:#8a6a4a;}
+
+  .maintabs{display:flex;gap:8px;margin-bottom:16px;overflow-x:auto;-webkit-overflow-scrolling:touch;}
+  .maintab{
+    flex:0 0 auto;min-width:100px;padding:12px 10px;border-radius:14px;border:none;background:#FBEFE2;
+    font-weight:800;font-size:13px;color:#8a6a4a;cursor:pointer;white-space:nowrap;
+  }
+  .maintab.active{background:#E67E22;color:#fff;box-shadow:0 3px 0 rgba(0,0,0,.15);}
+
+  .mainpanel{display:none;}
+  .mainpanel.active{display:block;}
+
+  .gamecard{background:#FFFBF5;border-radius:18px;padding:20px;box-shadow:0 4px 14px rgba(0,0,0,.1);}
+  .gh h2{margin:0 0 4px;font-size:18px;color:#E67E22;}
+  .gamesub{font-size:13px;color:#8a6a4a;margin:0 0 16px;}
+  .score{display:inline-block;background:#FDE9D9;color:#B9860A;font-weight:800;padding:6px 12px;border-radius:999px;font-size:13px;margin-bottom:12px;}
+
+  .overview{text-align:center;padding:10px 0;}
+  .ansbtn{
+    background:#E67E22;color:#fff;border:none;border-radius:12px;
+    padding:16px 24px;font-size:17px;font-weight:800;cursor:pointer;
+    box-shadow:0 3px 0 rgba(0,0,0,.15);
+  }
+  .startbtn{margin-top:14px;}
+
+  .cheer{text-align:center;font-size:16px;font-weight:800;color:#4a9b5e;height:24px;margin-top:8px;}
+
+  .bigicon{text-align:center;font-size:76px;margin:12px 0 18px;}
+  .bigword{text-align:center;font-size:24px;font-weight:800;color:#E67E22;margin:14px 0 20px;}
+
+  .choicebtn{
+    display:block;width:100%;background:#fff;border:2px solid #E67E22;color:#8a4a12;
+    border-radius:12px;padding:14px;font-size:16px;font-weight:700;cursor:pointer;
+    text-align:center;margin-bottom:10px;
+  }
+  .choicebtn.right{background:#4a9b5e;color:#fff;border-color:#4a9b5e;}
+  .choicebtn.wrong{background:#c0392b;color:#fff;border-color:#c0392b;animation:shake .3s;}
+  @keyframes shake{0%,100%{transform:translateX(0);}25%{transform:translateX(-6px);}75%{transform:translateX(6px);}}
+
+  .emojigrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0 6px;}
+  .emojibtn{
+    background:#fff;border:2px solid #E67E22;border-radius:14px;padding:16px;
+    font-size:44px;cursor:pointer;
+  }
+  .emojibtn.right{background:#4a9b5e;border-color:#4a9b5e;}
+  .emojibtn.wrong{background:#c0392b;border-color:#c0392b;animation:shake .3s;}
+
+  .reflectgrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:14px 0;}
+  .reflectbtn{
+    background:#fff;border:2px solid #E67E22;border-radius:14px;padding:14px 4px;font-size:34px;cursor:pointer;
+  }
+  .reflectbtn.sel{background:#E67E22;}
+  .replybox{
+    background:#FDE9D9;border-radius:14px;padding:14px;text-align:center;margin-top:10px;font-size:16px;font-weight:800;color:#8a4a12;
+    display:none;
+  }
+  .replybox .situ{display:block;font-size:13px;font-weight:600;color:#8a6a4a;margin-top:6px;}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>😊 Емоције</h1>
+  <p>Учимо да препознамо и именујемо осећања</p>
+</header>
+
+<div class="maintabs">
+  <button class="maintab active" onclick="showMain('prepoznaj')">👁️ Препознај</button>
+  <button class="maintab" onclick="showMain('spoji')">🎯 Споји</button>
+  <button class="maintab" onclick="showMain('danas')">💬 Kako se osećam</button>
+</div>
+
+<div class="gamecard-wrap">
+
+<!-- ============ PREPOZNAJ (slika -> ime) ============ -->
+<div id="main-prepoznaj" class="mainpanel active">
+  <div class="gamecard">
+    <div class="gh"><h2>Препознај осећање</h2></div>
+    <p class="gamesub">Погледаj слику лица, izaberi тачно име осећања (3 понуђена)</p>
+
+    <div id="prepOverview" class="overview">
+      <div style="font-size:60px;">😊😢😠</div>
+      <button class="ansbtn startbtn" onclick="startPrep()">▶️ Почни игру</button>
+    </div>
+
+    <div id="prepGameArea" style="display:none;">
+      <div class="score"><span id="prepRound">1</span>/10 · ✅ <span id="prepScore">0</span></div>
+      <div class="bigicon" id="prepIcon">😊</div>
+      <div id="prepAnswers"></div>
+      <div class="cheer" id="cheerPrep"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ SPOJI (ime -> slika) ============ -->
+<div id="main-spoji" class="mainpanel">
+  <div class="gamecard">
+    <div class="gh"><h2>Споји реч и слику</h2></div>
+    <p class="gamesub">Прочитај реч, изабери тачну слику лица (4 понуђене)</p>
+
+    <div id="spojOverview" class="overview">
+      <div style="font-size:60px;">🎯😲</div>
+      <button class="ansbtn startbtn" onclick="startSpoj()">▶️ Почни игру</button>
+    </div>
+
+    <div id="spojGameArea" style="display:none;">
+      <div class="score"><span id="spojRound">1</span>/10 · ✅ <span id="spojScore">0</span></div>
+      <div class="bigword" id="spojWord">срећан</div>
+      <div class="emojigrid" id="spojAnswers"></div>
+      <div class="cheer" id="cheerSpoj"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ KAKO SE OSEĆAM DANAS (refleksija, bez bodova) ============ -->
+<div id="main-danas" class="mainpanel">
+  <div class="gamecard">
+    <div class="gh"><h2>Како се осећам данас?</h2></div>
+    <p class="gamesub">Изабери emoji који показује како се тренутно осећаш</p>
+
+    <div class="reflectgrid" id="reflectGrid"></div>
+    <div class="replybox" id="reflectReply"></div>
+  </div>
+</div>
+
+</div>
+
+<script>
+function showMain(id){
+  document.querySelectorAll('.maintab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.mainpanel').forEach(p=>p.classList.remove('active'));
+  event.currentTarget.classList.add('active');
+  document.getElementById('main-'+id).classList.add('active');
+}
+
+function speak(text){
+  if('speechSynthesis' in window) window.speechSynthesis.cancel();
+}
+
+/* ===================== PODACI ===================== */
+const EMOTIONS = [
+  {emoji:'😊', word:'срећан', situ:'Кад се играш са другарима.'},
+  {emoji:'😢', word:'тужан', situ:'Кад изгубиш омиљену играчку.'},
+  {emoji:'😠', word:'љут', situ:'Кад ти неко узме ствар без питања.'},
+  {emoji:'😨', word:'уплашен', situ:'Кад чујеш гласан звук у мраку.'},
+  {emoji:'😲', word:'изненађен', situ:'Кад добијеш неочекивани поклон.'},
+  {emoji:'😴', word:'уморан', situ:'Кад си дуго трчао и играо се.'},
+  {emoji:'😕', word:'збуњен', situ:'Кад не разумеш задатак.'},
+  {emoji:'😳', word:'постиђен', situ:'Кад направиш грешку пред другима.'},
+  {emoji:'😌', word:'поносан', situ:'Кад научиш нешто ново и успеш.'},
+  {emoji:'😟', word:'забринут', situ:'Кад чекаш резултат нечега важног.'}
+];
+function shuffledEmotions(){ return [...EMOTIONS].sort(()=>Math.random()-0.5); }
+
+/* ===================== PREPOZNAJ (slika -> ime) ===================== */
+let prepDeck = [], prepIdx = 0, prepScore = 0, prepAnswerKey = null, prepLocked = false;
+
+function startPrep(){
+  document.getElementById('prepOverview').style.display = 'none';
+  document.getElementById('prepGameArea').style.display = 'block';
+  if(!window._prepStarted){
+    window._prepStarted = true;
+    prepDeck = shuffledEmotions();
+    prepIdx = 0; prepScore = 0;
+    newPrepRound();
+  }
+}
+function newPrepRound(){
+  prepLocked = false;
+  document.getElementById('cheerPrep').textContent = '';
+  if(prepIdx >= prepDeck.length){
+    document.getElementById('prepIcon').style.display = 'none';
+    document.getElementById('prepAnswers').innerHTML = `
+      <div style="text-align:center;">
+        <div style="font-size:20px;font-weight:800;color:#E67E22;margin-bottom:10px;">🏁 Готово!</div>
+        <div style="margin-bottom:14px;">${prepScore}/${prepDeck.length} тачно</div>
+        <button class="ansbtn" style="width:100%;" onclick="restartPrep()">▶️ Играj поново</button>
+      </div>`;
+    return;
+  }
+  document.getElementById('prepIcon').style.display = 'block';
+  document.getElementById('prepRound').textContent = prepIdx+1;
+  const item = prepDeck[prepIdx];
+  prepAnswerKey = item.word;
+  document.getElementById('prepIcon').textContent = item.emoji;
+
+  let opts = new Set([item.word]);
+  const allWords = EMOTIONS.map(e=>e.word);
+  while(opts.size < 3){ opts.add(allWords[Math.floor(Math.random()*allWords.length)]); }
+  const arr = [...opts].sort(()=>Math.random()-0.5);
+
+  const box = document.getElementById('prepAnswers');
+  box.innerHTML = '';
+  arr.forEach(w=>{
+    const btn = document.createElement('button');
+    btn.className = 'choicebtn';
+    btn.textContent = w;
+    btn.onclick = ()=>checkPrep(w, btn);
+    box.appendChild(btn);
+  });
+}
+function checkPrep(val, btn){
+  if(prepLocked) return;
+  if(val === prepAnswerKey){
+    prepLocked = true;
+    btn.classList.add('right');
+    prepScore++; prepIdx++;
+    document.getElementById('prepScore').textContent = prepScore;
+    document.getElementById('cheerPrep').textContent = '✅ Тачно!';
+    speak(val);
+    setTimeout(newPrepRound, 1000);
+  } else {
+    btn.classList.add('wrong');
+    setTimeout(()=>btn.classList.remove('wrong'), 350);
+  }
+}
+function restartPrep(){
+  prepDeck = shuffledEmotions();
+  prepIdx = 0; prepScore = 0;
+  document.getElementById('prepScore').textContent = 0;
+  newPrepRound();
+}
+
+/* ===================== SPOJI (ime -> slika) ===================== */
+let spojDeck = [], spojIdx = 0, spojScore = 0, spojAnswerKey = null, spojLocked = false;
+
+function startSpoj(){
+  document.getElementById('spojOverview').style.display = 'none';
+  document.getElementById('spojGameArea').style.display = 'block';
+  if(!window._spojStarted){
+    window._spojStarted = true;
+    spojDeck = shuffledEmotions();
+    spojIdx = 0; spojScore = 0;
+    newSpojRound();
+  }
+}
+function newSpojRound(){
+  spojLocked = false;
+  document.getElementById('cheerSpoj').textContent = '';
+  if(spojIdx >= spojDeck.length){
+    document.getElementById('spojWord').style.display = 'none';
+    document.getElementById('spojAnswers').innerHTML = `
+      <div style="grid-column:1/-1;text-align:center;">
+        <div style="font-size:20px;font-weight:800;color:#E67E22;margin-bottom:10px;">🏁 Готово!</div>
+        <div style="margin-bottom:14px;">${spojScore}/${spojDeck.length} тачно</div>
+        <button class="ansbtn" style="width:100%;" onclick="restartSpoj()">▶️ Играj поново</button>
+      </div>`;
+    return;
+  }
+  document.getElementById('spojWord').style.display = 'block';
+  document.getElementById('spojRound').textContent = spojIdx+1;
+  const item = spojDeck[spojIdx];
+  spojAnswerKey = item.emoji;
+  document.getElementById('spojWord').textContent = item.word;
+
+  let opts = new Set([item.emoji]);
+  const allEmoji = EMOTIONS.map(e=>e.emoji);
+  while(opts.size < 4){ opts.add(allEmoji[Math.floor(Math.random()*allEmoji.length)]); }
+  const arr = [...opts].sort(()=>Math.random()-0.5);
+
+  const grid = document.getElementById('spojAnswers');
+  grid.innerHTML = '';
+  arr.forEach(em=>{
+    const btn = document.createElement('button');
+    btn.className = 'emojibtn';
+    btn.textContent = em;
+    btn.onclick = ()=>checkSpoj(em, btn);
+    grid.appendChild(btn);
+  });
+
+  speak(item.word);
+}
+function checkSpoj(val, btn){
+  if(spojLocked) return;
+  if(val === spojAnswerKey){
+    spojLocked = true;
+    btn.classList.add('right');
+    spojScore++; spojIdx++;
+    document.getElementById('spojScore').textContent = spojScore;
+    document.getElementById('cheerSpoj').textContent = '✅ Тачно!';
+    setTimeout(newSpojRound, 1000);
+  } else {
+    btn.classList.add('wrong');
+    setTimeout(()=>btn.classList.remove('wrong'), 350);
+  }
+}
+function restartSpoj(){
+  spojDeck = shuffledEmotions();
+  spojIdx = 0; spojScore = 0;
+  document.getElementById('spojScore').textContent = 0;
+  newSpojRound();
+}
+
+/* ===================== KAKO SE OSEĆAM DANAS (refleksija) ===================== */
+function buildReflect(){
+  const grid = document.getElementById('reflectGrid');
+  grid.innerHTML = '';
+  EMOTIONS.forEach(item=>{
+    const btn = document.createElement('button');
+    btn.className = 'reflectbtn';
+    btn.textContent = item.emoji;
+    btn.onclick = ()=>pickReflect(item, btn);
+    grid.appendChild(btn);
+  });
+}
+function pickReflect(item, btn){
+  document.querySelectorAll('#reflectGrid .reflectbtn').forEach(b=>b.classList.remove('sel'));
+  btn.classList.add('sel');
+  const box = document.getElementById('reflectReply');
+  box.innerHTML = 'Данас се осећам: <b>' + item.word + '</b>' + item.emoji +
+    '<span class="situ">' + item.situ + '</span>';
+  box.style.display = 'block';
+  speak('Данас се осећам ' + item.word);
+}
+buildReflect();
+</script>
+
+</body>
+</html>
