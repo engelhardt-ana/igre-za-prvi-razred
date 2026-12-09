@@ -41,6 +41,17 @@ body::before {
   animation: winter-snow 20s linear infinite;
 }
 
+body::after {
+  content: "";
+  position: fixed;
+  z-index: 9999;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='280' viewBox='0 0 360 280'%3E%3Cg fill='%23fff' fill-opacity='.48' font-family='Georgia,serif'%3E%3Ctext x='42' y='62' font-size='14'%3E%E2%9D%85%3C/text%3E%3Ctext x='278' y='112' font-size='17'%3E%E2%9D%84%3C/text%3E%3Ctext x='166' y='226' font-size='12'%3E%E2%9D%86%3C/text%3E%3Ccircle cx='318' cy='246' r='2'/%3E%3Ccircle cx='92' cy='174' r='2'/%3E%3C/g%3E%3C/svg%3E");
+  background-repeat: repeat;
+  pointer-events: none;
+  animation: winter-snow-front 28s linear infinite;
+}
+
 .page {
   background: transparent !important;
 }
@@ -75,6 +86,41 @@ header p,
   color: var(--winter-blue-dark) !important;
 }
 
+.tab,
+.gsub-tab,
+.chip,
+.topic,
+.variant,
+.modebtn,
+.modetoggle {
+  border-color: #9dbdd2 !important;
+}
+
+.tab:not(.active),
+.gsub-tab:not(.active),
+.chip:not(.on),
+.topic:not(.active),
+.variant:not(.active),
+.modetoggle {
+  background: rgba(247, 251, 253, .9) !important;
+  color: var(--winter-blue-dark) !important;
+}
+
+.tab.active,
+.gsub-tab.active,
+.chip.on,
+.topic.active,
+.variant.active {
+  background: var(--winter-blue) !important;
+  color: #fff !important;
+}
+
+.nav,
+.footer,
+.page-credit {
+  border-color: var(--winter-line) !important;
+}
+
 .games-link,
 .games-tab,
 .back {
@@ -88,11 +134,17 @@ header p,
   to { background-position: 40px 200px; }
 }
 
+@keyframes winter-snow-front {
+  from { background-position: 0 -280px; }
+  to { background-position: -35px 280px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   body::before {
     animation: none;
     background-position: 20px 100px;
   }
+  body::after { animation: none; }
 }
 
 @media (max-width: 560px) {
