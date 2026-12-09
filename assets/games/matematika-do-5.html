@@ -10,6 +10,7 @@
 :root{--paper:#fffcf5;--ink:#25392e;--soft:#5b6b60;--blue:#3457a6;--blue-bg:#dee7f7;--line:#e6d9c2;--green:#3e8e55;--red:#c43b30}
 *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:'Nunito',sans-serif}button{font:inherit}.app{padding:24px;min-height:710px}.head{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:6px}h1{font:700 clamp(25px,4vw,34px) 'Fredoka',sans-serif;color:var(--blue);margin:0}.score{background:var(--blue-bg);color:var(--blue);font-weight:900;padding:8px 15px;border-radius:999px;white-space:nowrap}.lead{margin:0 0 18px;color:var(--soft);font-weight:700}.topics{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;scrollbar-width:thin}.topic{flex:0 0 auto;border:2px solid var(--blue);border-radius:999px;background:#fff;color:var(--blue);padding:9px 14px;font-weight:900;cursor:pointer}.topic.active{background:var(--blue);color:#fff}.card{margin-top:8px;border:2px solid var(--line);border-radius:18px;background:#fffaf2;padding:22px;min-height:405px;display:flex;flex-direction:column;align-items:center}.eyebrow{font-weight:900;color:#916a35;text-align:center;margin-bottom:8px}.question{font:700 clamp(23px,4vw,32px) 'Fredoka',sans-serif;color:var(--blue);text-align:center;line-height:1.25;max-width:720px;margin:0 auto 12px}.visual{min-height:74px;display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;font-size:42px;margin:4px 0 16px}.math{font:700 44px 'Fredoka',sans-serif;color:var(--ink)}.answer-grid{display:grid;grid-template-columns:repeat(3,minmax(120px,1fr));gap:12px;width:100%;max-width:720px;margin-top:auto}.answer{min-height:62px;border:0;border-radius:13px;background:var(--blue);color:#fff;font:700 21px 'Fredoka',sans-serif;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.18);padding:12px}.answer:hover{filter:brightness(1.07)}.answer:active{transform:translateY(2px);box-shadow:0 2px 0 rgba(0,0,0,.18)}.answer.right{background:var(--green)}.answer.wrong{background:var(--red)}.answer:disabled{cursor:default;opacity:.82}.answer.right:disabled{opacity:1}.feedback{min-height:32px;margin:15px 0 0;font-weight:900;font-size:19px;text-align:center;color:var(--soft)}.feedback.ok{color:var(--green)}.feedback.bad{color:var(--red)}.nav{display:grid;grid-template-columns:52px 1fr 52px;align-items:center;gap:10px;margin-top:16px;border-top:2px dashed var(--line);padding-top:14px;width:100%}.navbtn{width:52px;height:52px;border:2px solid var(--blue);border-radius:13px;background:#fff;color:var(--blue);font-size:23px;font-weight:900;cursor:pointer}.navbtn:disabled{opacity:.35;cursor:default}.progress{text-align:center;font-weight:900;color:var(--soft)}
 .variants{display:none;gap:8px;justify-content:center;flex-wrap:wrap;margin:2px 0 10px}.variants.show{display:flex}.variant{border:2px solid var(--green);border-radius:999px;background:#fff;color:var(--green);padding:7px 13px;font-weight:900;cursor:pointer}.variant.active{background:var(--green);color:#fff}
+.range-picker{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 14px}.range-label{font-weight:900;color:var(--soft);margin-right:2px}.range-btn{border:2px solid var(--blue);border-radius:999px;background:#fff;color:var(--blue);padding:8px 14px;font-weight:900;cursor:pointer}.range-btn.active{background:var(--blue);color:#fff}.range-btn:focus-visible{outline:3px solid #f0bd4c;outline-offset:2px}
 @media(max-width:620px){.app{padding:16px 12px;min-height:700px}.head{align-items:flex-start}.lead{font-size:14px}.card{padding:17px 12px;min-height:470px}.answer-grid{grid-template-columns:1fr}.answer{min-height:54px}.visual{font-size:35px}.math{font-size:38px}}
 </style>
 <link rel="stylesheet" href="../css/winter-theme.css?v=20261209-01">
@@ -18,6 +19,13 @@
 <main class="app">
  <div class="head"><h1>🔟 Бројеви до 10</h1><div class="score">⭐ <span id="score">0</span>/<span id="done">0</span></div></div>
  <p class="lead">Бројање, сабирање, одузимање и задаци са бројевима до 10.</p>
+ <div class="range-picker" id="rangePicker" aria-label="Изабери опсег бројева">
+  <span class="range-label">Бројеви:</span>
+  <button class="range-btn" data-limit="5">До 5</button>
+  <button class="range-btn" data-limit="8">До 8</button>
+  <button class="range-btn" data-limit="9">До 9</button>
+  <button class="range-btn active" data-limit="10">Сви до 10</button>
+ </div>
  <div class="topics" id="topics" aria-label="Области"></div>
  <div class="variants" id="variants" aria-label="Варијанте пробне вежбе"></div>
  <section class="card">
@@ -129,15 +137,31 @@ const STORIES_TO_TEN={label:'📖 Текстуални задаци',questions:[
 TOPICS.unshift(COUNT_TO_TEN);
 TOPICS.splice(1,0,CALCULATE_TO_TEN,COMPARE_TO_TEN,TERMS_TO_TEN,STORIES_TO_TEN);
 
-let topic=0,index=0,variant=0,score=0,done=0,answered=false;const $=id=>document.getElementById(id);
+let topic=0,index=0,variant=0,score=0,done=0,answered=false,numberLimit=10;const $=id=>document.getElementById(id);
 function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
-function topics(){ $('topics').innerHTML=TOPICS.map((t,i)=>`<button class="topic${i===topic?' active':''}" data-i="${i}">${t.label}</button>`).join('') }
-function questions(){const t=TOPICS[topic];return t.variants?t.variants[variant]:t.questions}
+function questionLimit(item){
+ const source=[item.text,item.answer,item.visual].concat(item.options).join(' ').replace(/<[^>]*>/g,' ');
+ const numbers=source.match(/\d+/g)||[];
+ return numbers.length?Math.max(...numbers.map(Number)):0;
+}
+function filteredList(list){return list.filter(item=>questionLimit(item)<=numberLimit)}
+function topicQuestions(t){
+ if(t.variants){
+  const selected=filteredList(t.variants[variant]||[]);
+  if(selected.length)return selected;
+  return filteredList(t.variants.flat());
+ }
+ return filteredList(t.questions);
+}
+function availableTopics(){return TOPICS.map((t,i)=>({t,i})).filter(x=>topicQuestions(x.t).length)}
+function ensureTopic(){if(!topicQuestions(TOPICS[topic]).length){const first=availableTopics()[0];topic=first?first.i:0;variant=0}}
+function topics(){ensureTopic();$('topics').innerHTML=availableTopics().map(x=>`<button class="topic${x.i===topic?' active':''}" data-i="${x.i}">${x.t.label}</button>`).join('')}
+function questions(){return topicQuestions(TOPICS[topic])}
 function renderVariants(){const box=$('variants');if(!TOPICS[topic].variants){box.className='variants';box.innerHTML='';return}box.className='variants show';box.innerHTML=TOPICS[topic].variants.map((_,i)=>`<button class="variant${i===variant?' active':''}" data-vr="${i}">Варијанта ${i+1}</button>`).join('')}
-function render(){answered=false;const t=TOPICS[topic],list=questions(),item=list[index];topics();renderVariants();$('eyebrow').textContent=t.label+(t.variants?` · Варијанта ${variant+1}`:'');$('question').textContent=item.text;$('visual').innerHTML=item.visual||'';$('feedback').textContent='';$('feedback').className='feedback';$('answers').innerHTML=item.options.map(o=>`<button class="answer" data-v="${esc(o)}">${o}</button>`).join('');$('progress').textContent=`${index+1} / ${list.length}`;$('prev').disabled=index===0;$('next').disabled=index===list.length-1;resizeParent()}
+function render(){answered=false;ensureTopic();const t=TOPICS[topic],list=questions();if(index>=list.length)index=0;const item=list[index];topics();renderVariants();$('eyebrow').textContent=t.label+(t.variants?` · Варијанта ${variant+1}`:'')+` · бројеви до ${numberLimit}`;$('question').textContent=item.text;$('visual').innerHTML=item.visual||'';$('feedback').textContent='';$('feedback').className='feedback';$('answers').innerHTML=item.options.map(o=>`<button class="answer" data-v="${esc(o)}">${o}</button>`).join('');$('progress').textContent=`${index+1} / ${list.length}`;$('prev').disabled=index===0;$('next').disabled=index===list.length-1;resizeParent()}
 function choose(btn){if(answered)return;const item=questions()[index];answered=true;done++;if(btn.dataset.v===item.answer){score++;btn.classList.add('right');$('feedback').textContent='Браво! Тачан одговор. ⭐';$('feedback').classList.add('ok')}else{btn.classList.add('wrong');[...$('answers').children].find(b=>b.dataset.v===item.answer)?.classList.add('right');$('feedback').textContent=`Тачан одговор је: ${item.answer}`;$('feedback').classList.add('bad')}[...$('answers').children].forEach(b=>b.disabled=true);$('score').textContent=score;$('done').textContent=done;resizeParent()}
 function resizeParent(){setTimeout(()=>parent.postMessage({type:'math-five-height',height:document.documentElement.scrollHeight},'*'),30)}
-$('topics').onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;topic=+b.dataset.i;index=0;variant=0;render()};$('variants').onclick=e=>{const b=e.target.closest('[data-vr]');if(!b)return;variant=+b.dataset.vr;index=0;render()};$('answers').onclick=e=>{const b=e.target.closest('.answer');if(b)choose(b)};$('prev').onclick=()=>{if(index>0){index--;render()}};$('next').onclick=()=>{if(index<questions().length-1){index++;render()}};addEventListener('resize',resizeParent);render();
+$('rangePicker').onclick=e=>{const b=e.target.closest('[data-limit]');if(!b)return;numberLimit=+b.dataset.limit;index=0;variant=0;score=0;done=0;$('score').textContent='0';$('done').textContent='0';document.querySelectorAll('.range-btn').forEach(x=>x.classList.toggle('active',x===b));render()};$('topics').onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;topic=+b.dataset.i;index=0;variant=0;render()};$('variants').onclick=e=>{const b=e.target.closest('[data-vr]');if(!b)return;variant=+b.dataset.vr;index=0;render()};$('answers').onclick=e=>{const b=e.target.closest('.answer');if(b)choose(b)};$('prev').onclick=()=>{if(index>0){index--;render()}};$('next').onclick=()=>{if(index<questions().length-1){index++;render()}};addEventListener('resize',resizeParent);render();
 </script>
 </body>
 </html>
