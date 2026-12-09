@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Српски · Слова, диктат и бајке</title>
-<meta name="description" content="Игре из српског: слова А М Т И Н К О С Е Р Ј У З Ш Г П Л Љ Д Б Њ В, речи и реченице за диктат и питања из бајки.">
+<meta name="description" content="Игре из српског са свих 30 слова ћириличне азбуке, речима, реченицама, диктатом, читањем и питањима из бајки.">
 <meta name="theme-color" content="#C99A62">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%B2%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -78,6 +78,13 @@
   }
   .page{background:#C99A62;background:var(--bg);min-height:100vh;min-height:100dvh;}
   main{max-width:720px;margin:0 auto;padding:14px 14px 40px;}
+  .back-link{
+    display:inline-flex;align-items:center;gap:7px;min-height:42px;padding:8px 13px;border:2px solid rgba(255,255,255,.78);
+    border-radius:12px;background:rgba(255,255,255,.68);color:#214d80;text-decoration:none;font-weight:800;
+    box-shadow:0 3px 0 rgba(27,72,112,.18);
+  }
+  .back-link:hover{background:#fff;}
+  .back-link:focus-visible{outline:3px solid #e74c5b;outline-offset:3px;}
   header{text-align:center;padding:8px 0 14px;}
   h1{margin:0;font-size:clamp(26px,7vw,36px);font-weight:800;color:var(--title);text-shadow:0 2px 4px rgba(0,0,0,.2);}
   header p{margin:4px 0 0;color:var(--title);opacity:.92;font-weight:700;font-size:16px;}
@@ -287,10 +294,12 @@
     .tile.wrong,.box.wrong,.btn.wrong{animation:none;}
   }
 </style>
+<link rel="stylesheet" href="assets/css/winter-theme.css?v=20261207-01">
 </head>
 <body>
 <div class="page">
 <main>
+  <a class="back-link" href="index.html" aria-label="Назад на преглед игара">◀ Назад на игре</a>
   <header>
     <h1>📖 Српски</h1>
     <p>Слова, диктат, читање и бајке</p>
@@ -340,11 +349,14 @@
                A:'\u0410', B:'\u0412', E:'\u0415', K:'\u041A', M:'\u041C', H:'\u041D', O:'\u041E', P:'\u0420', C:'\u0421', T:'\u0422', X:'\u0425' };
   function fix(s){ return s.replace(/[aeopcxykmtABEKMHOPCTX]/g, function(ch){ return LOOK[ch]; }); }
 
-  var LET = { A: 0x410, M: 0x41C, T: 0x422, I: 0x418, N: 0x41D, K: 0x41A, O: 0x41E, S: 0x421, E: 0x415, R: 0x420, J: 0x408, U: 0x423, Z: 0x417, SH: 0x428, G: 0x413, P: 0x41F, L: 0x41B, LJ: 0x409, D: 0x414, B: 0x411, NJ: 0x40A, V: 0x412 };
-  var LETTER_ORDER = ['A', 'M', 'T', 'I', 'N', 'K', 'O', 'S', 'E', 'R', 'J', 'U', 'Z', 'SH', 'G', 'P', 'L', 'LJ', 'D', 'B', 'NJ', 'V'];
+  var LET = { A: 0x410, M: 0x41C, T: 0x422, I: 0x418, N: 0x41D, K: 0x41A, O: 0x41E, S: 0x421, E: 0x415, R: 0x420, J: 0x408, U: 0x423, Z: 0x417, SH: 0x428, G: 0x413, P: 0x41F, L: 0x41B, LJ: 0x409, D: 0x414, B: 0x411, NJ: 0x40A, V: 0x412, ZH: 0x416, DJ: 0x402, TJ: 0x40B, F: 0x424, H: 0x425, C: 0x426, CH: 0x427, DZH: 0x40F };
+  var LETTER_ORDER = ['A', 'M', 'T', 'I', 'N', 'K', 'O', 'S', 'E', 'R', 'J', 'U', 'Z', 'SH', 'G', 'P', 'L', 'LJ', 'D', 'B', 'NJ', 'V', 'ZH', 'DJ', 'TJ', 'F', 'H', 'C', 'CH', 'DZH'];
   function up(k){ return String.fromCharCode(LET[k]); }
-  function lo(k){ return k === 'J' ? '\u0458' : (k === 'LJ' ? '\u0459' : (k === 'NJ' ? '\u045A' : String.fromCharCode(LET[k] + 32))); }
-  var OTHER = [0x416, 0x402, 0x40B, 0x424, 0x425, 0x426, 0x427, 0x40F];
+  function lo(k){
+    var special = { J: '\u0458', LJ: '\u0459', NJ: '\u045A', DJ: '\u0452', TJ: '\u045B', DZH: '\u045F' };
+    return special[k] || String.fromCharCode(LET[k] + 32);
+  }
+  var OTHER = [];
 
   var token = 0;
   var dictPools = {}, dictAssignments = {};
@@ -505,6 +517,16 @@
     { w: 'шапа', e: '🐾' }, { w: 'шешир', e: '🎩' }, { w: 'гуска', e: '🪿' }, { w: 'деда', e: '👴' },
     { w: 'њушка', e: '🐽' }, { w: 'њива', e: '🌾' }, { w: 'њоки', e: '🍝' },
     { w: 'ваза', e: '🏺' }, { w: 'вода', e: '💧' }, { w: 'веверица', e: '🐿️' }
+  );
+  WORDS.push(
+    { w: 'жаба', e: '🐸' }, { w: 'жирафа', e: '🦒' }, { w: 'жир', e: IC.zhir },
+    { w: 'ђак', e: '🧑‍🎓' }, { w: 'ђеврек', e: '🥨' }, { w: 'ђон', e: '👞' },
+    { w: 'ћурка', e: '🦃' }, { w: 'ћебе', e: '🛏️' }, { w: 'ћуп', e: '🏺' },
+    { w: 'фока', e: '🦭' }, { w: 'фазан', e: '🐦' }, { w: 'флаша', e: '🍼' },
+    { w: 'хлеб', e: '🍞' }, { w: 'хеликоптер', e: '🚁' }, { w: 'хоботница', e: '🐙' },
+    { w: 'цвет', e: '🌸' }, { w: 'ципела', e: '👟' }, { w: 'црв', e: IC.glista },
+    { w: 'чаша', e: '🥛' }, { w: 'чамац', e: '🛶' }, { w: 'чарапа', e: '🧦' },
+    { w: 'џем', e: '🍓' }, { w: 'џак', e: '🎒' }, { w: 'џип', e: '🚙' }
   );
   WORDS.forEach(function(x){ x.w = fix(x.w); });
   /* reci iz udzbenika imaju prednost u igrama */
@@ -800,7 +822,23 @@
     NJ: { U: ['M45 45 L45 255', 'M45 150 L150 150', 'M150 45 L150 255', 'M150 155 C260 145 265 255 150 255'],
           L: ['M70 110 L70 230', 'M70 170 L155 170', 'M155 110 L155 230', 'M155 170 C230 160 235 230 155 230'] },
     V: { U: ['M70 45 L70 255', 'M70 45 C225 35 235 150 70 150', 'M70 150 C245 140 245 255 70 255'],
-         L: ['M100 110 L100 230', 'M100 110 C210 103 215 172 100 172', 'M100 172 C225 165 225 230 100 230'] }
+         L: ['M100 110 L100 230', 'M100 110 C210 103 215 172 100 172', 'M100 172 C225 165 225 230 100 230'] },
+    ZH: { U: ['M150 45 L150 255', 'M45 45 L150 155', 'M150 155 L45 255', 'M255 45 L150 155', 'M150 155 L255 255'],
+          L: ['M150 110 L150 230', 'M70 110 L150 172', 'M150 172 L70 230', 'M230 110 L150 172', 'M150 172 L230 230'] },
+    DJ: { U: ['M55 70 L245 70', 'M105 45 L105 255', 'M105 150 L210 150', 'M210 115 L210 225', 'M210 225 C210 260 170 265 155 240'],
+          L: ['M75 125 L225 125', 'M115 105 L115 230', 'M115 170 L205 170', 'M205 145 L205 220', 'M205 220 C205 248 170 252 155 232'] },
+    TJ: { U: ['M150 45 L150 255', 'M55 150 L220 150', 'M220 110 L220 220', 'M220 220 C220 260 175 265 160 240'],
+          L: ['M110 110 L110 230', 'M110 170 L205 170', 'M205 145 L205 220', 'M205 220 C205 248 170 252 155 232'] },
+    F: { U: ['M150 45 L150 255', 'M150 75 C40 65 40 205 150 195', 'M150 75 C260 65 260 205 150 195'],
+         L: ['M150 95 L150 245', 'M150 120 C65 110 65 210 150 200', 'M150 120 C235 110 235 210 150 200'] },
+    H: { U: ['M60 45 L240 255', 'M240 45 L60 255'],
+         L: ['M90 110 L210 230', 'M210 110 L90 230'] },
+    C: { U: ['M60 45 L60 255', 'M60 255 L225 255', 'M225 45 L225 255', 'M225 255 L250 275'],
+         L: ['M90 110 L90 230', 'M90 230 L205 230', 'M205 110 L205 230', 'M205 230 L225 250'] },
+    CH: { U: ['M65 45 L65 155', 'M65 155 C120 180 180 170 225 145', 'M225 45 L225 255'],
+          L: ['M90 110 L90 175', 'M90 175 C125 198 175 190 205 170', 'M205 110 L205 230'] },
+    DZH: { U: ['M45 45 L45 255', 'M45 255 L150 255', 'M150 45 L150 255', 'M150 155 C260 145 265 255 150 255', 'M150 255 L150 280'],
+           L: ['M70 110 L70 230', 'M70 230 L155 230', 'M155 110 L155 230', 'M155 170 C230 160 235 230 155 230', 'M155 230 L155 255'] }
   };
   function runDrawLetter(){
     var k = curLetter();
@@ -2336,12 +2374,17 @@
     'нота', 'номер', 'нокат', 'кутија', 'касета', 'макета', 'тонер', 'тесто', 'сенка', 'мантија',
     'ананас', 'стена', 'ситан', 'танак', 'мекан', 'тесан', 'карта', 'торта', 'мера', 'маса',
     'тенис', 'тенор', 'текст', 'ремонт', 'такси', 'ракун', 'момак', 'сокак', 'месо', 'место',
-    'мирно', 'ситно', 'масно', 'тако', 'тамо', 'ера', 'моја', 'танкер', 'ситност', 'мини'
+    'мирно', 'ситно', 'масно', 'тако', 'тамо', 'ера', 'моја', 'танкер', 'ситност', 'мини',
+    'жаба', 'жир', 'жито', 'жуто', 'жирафа', 'ђак', 'ђон', 'ђеврек', 'ђурђевак',
+    'ћебе', 'ћуп', 'ћурка', 'ћилим', 'фока', 'фазан', 'флаша', 'фудбал',
+    'хлеб', 'храст', 'хоботница', 'хеликоптер', 'цвет', 'ципела', 'црв', 'црта',
+    'чаша', 'чамац', 'чарапа', 'чоколада', 'џем', 'џак', 'џип', 'џеп'
   ].map(fix);
 
   var DICTATION_NAMES = [
     'Ана', 'Ема', 'Нина', 'Мина', 'Мира', 'Сима', 'Стан', 'Ката', 'Тома', 'Коста',
-    'Марко', 'Мирко', 'Катарина', 'Симона', 'Станко', 'Ирина', 'Јана', 'Мија', 'Јеремија', 'Минка'
+    'Марко', 'Мирко', 'Катарина', 'Симона', 'Станко', 'Ирина', 'Јана', 'Мија', 'Јеремија', 'Минка',
+    'Жарко', 'Жељко', 'Ђорђе', 'Ђура', 'Ћира', 'Филип', 'Хана', 'Цвета', 'Чеда', 'Џенан'
   ].map(fix);
 
   var DICTATION_SENTENCES = [
@@ -2447,6 +2490,34 @@
     'Јутро је мирно, а море је тамно.'
   ].map(fix);
 
+  var DICTATION_EXTRA = {
+    easy: [
+      'Жаба скаче.', 'Жир је мали.', 'Ђак чита.', 'Ђура има ђеврек.',
+      'Ћира има ћуп.', 'Ћурка трчи.', 'Фока плива.', 'Филип има флашу.',
+      'Хана носи хлеб.', 'Храст је висок.', 'Цвет је жут.', 'Црв је мали.',
+      'Чаша је пуна.', 'Чеда има чамац.', 'Џем је сладак.', 'Џип је брз.'
+    ],
+    medium: [
+      'Жарко носи жути шал.', 'Жирафа има дугачак врат.', 'Ђак Ђорђе чита књигу.',
+      'Ђура је купио ђеврек.', 'Ћира се покрио ћебетом.', 'Ћурка шета по дворишту.',
+      'Филип игра фудбал.', 'Фока плива у хладном мору.', 'Хана сече свеж хлеб.',
+      'Хоботница живи у мору.', 'Цвета црта плави цвет.', 'Ципеле су испод стола.',
+      'Чеда пије воду из чаше.', 'Чарапе су у орману.', 'Џенан носи џак.', 'Џем је у тегли.'
+    ],
+    hard: [
+      'Жељко је нашао жир испод великог храста.', 'Ђорђе је понео ђеврек за ужину.',
+      'Ћира је преко старог ћилима ставио меко ћебе.', 'Филип је фотографисао фазана поред шуме.',
+      'Хеликоптер је летео високо изнад хладне реке.', 'Цвета је пажљиво нацртала црвен цвет.',
+      'Чеда је сипао чај у чисту чашу.', 'Џенан је ставио теглу џема у велики џеп.'
+    ]
+  };
+
+  var DICTATION_LEVELS = {
+    easy: DICTATION_SENTENCES.slice(0, 35).concat(DICTATION_EXTRA.easy),
+    medium: DICTATION_SENTENCES.slice(35, 70).concat(DICTATION_EXTRA.medium),
+    hard: DICTATION_SENTENCES.slice(70).concat(DICTATION_EXTRA.hard)
+  };
+
   function nextDictationItem(list, poolKey){
     if (dictAssignments[curRound]) return dictAssignments[curRound];
     var pool = dictPools[poolKey];
@@ -2493,9 +2564,8 @@
 
   function runDictationWords(){ runDictation(DICTATION_WORDS.concat(DICTATION_NAMES), 'реч', 'words'); }
   function runDictationSentences(){
-    var ranges = { easy: [0, 35], medium: [35, 70], hard: [70, 100] };
-    var range = ranges[state.dictLevel] || ranges.easy;
-    runDictation(DICTATION_SENTENCES.slice(range[0], range[1]), 'реченица', 'sentences:' + state.dictLevel);
+    var list = DICTATION_LEVELS[state.dictLevel] || DICTATION_LEVELS.easy;
+    runDictation(list, 'реченица', 'sentences:' + state.dictLevel);
   }
 
   function letterData(){

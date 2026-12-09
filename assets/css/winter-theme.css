@@ -1,0 +1,102 @@
+:root {
+  --winter-sky: #dcecf4;
+  --winter-ice: #f7fbfd;
+  --winter-blue: #2f5ea8;
+  --winter-blue-dark: #214778;
+  --winter-red: #c94f5b;
+  --winter-line: #bfd3df;
+  --bg: var(--winter-sky);
+  --paper: #fffdf8;
+  --card: #fffdf8;
+  --tile: #ffffff;
+  --line: var(--winter-line);
+  --game: var(--winter-blue);
+  --game-bg: #e5eff8;
+  --accent: var(--winter-blue);
+  --accent-bg: #e5eff8;
+  --title: var(--winter-blue-dark);
+}
+
+html,
+body {
+  background: var(--winter-sky) !important;
+}
+
+body {
+  position: relative;
+  isolation: isolate;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  z-index: -1;
+  inset: -200px -40px 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='200' viewBox='0 0 240 200'%3E%3Cg fill='%23fff' fill-opacity='.9' font-family='Georgia,serif'%3E%3Ctext x='18' y='42' font-size='27'%3E%E2%9D%84%3C/text%3E%3Ctext x='146' y='76' font-size='18'%3E%E2%9D%85%3C/text%3E%3Ctext x='76' y='132' font-size='22'%3E%E2%9D%86%3C/text%3E%3Ctext x='202' y='174' font-size='15'%3E%E2%9D%84%3C/text%3E%3Ccircle cx='210' cy='28' r='3'/%3E%3Ccircle cx='32' cy='166' r='2.5'/%3E%3C/g%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 240px 200px;
+  opacity: .82;
+  pointer-events: none;
+  animation: winter-snow 20s linear infinite;
+}
+
+.page {
+  background: transparent !important;
+}
+
+header h1,
+header p,
+.hidden-page > header h1,
+.hidden-page > header p {
+  color: var(--winter-blue-dark) !important;
+  text-shadow: none !important;
+}
+
+.card,
+.hidden-link-card,
+.question-card,
+.reader,
+.pattern-work {
+  border-color: var(--winter-line) !important;
+  box-shadow: 0 5px 0 rgba(33, 71, 120, .13) !important;
+}
+
+.hidden-link-card strong,
+.item-title,
+.reader h2,
+.pattern-work h2 {
+  color: var(--winter-blue) !important;
+}
+
+.score,
+.pill {
+  background: #e6f0f8 !important;
+  color: var(--winter-blue-dark) !important;
+}
+
+.games-link,
+.games-tab,
+.back {
+  border-color: #e5a9ae !important;
+  background: #fff3f4 !important;
+  color: #8a3340 !important;
+}
+
+@keyframes winter-snow {
+  from { background-position: 0 0; }
+  to { background-position: 40px 200px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body::before {
+    animation: none;
+    background-position: 20px 100px;
+  }
+}
+
+@media (max-width: 560px) {
+  body::before {
+    opacity: .8;
+  }
+}

@@ -542,6 +542,7 @@
     }
   }
 </style>
+<link rel="stylesheet" href="../css/winter-theme.css?v=20261207-01">
 </head>
 <body>
 
@@ -555,6 +556,7 @@
   <div class="mobile-tab-menu">
     <label for="mathMobileTab">Изабери игру</label>
     <select id="mathMobileTab" onchange="showGameSub(this.value)">
+      <option value="do5">🔟 Бројање до 10</option>
       <option value="linije">✏️ Линије</option>
       <option value="sastav">🏠 Састав броја</option>
       <option value="racun">🔢 Рачун</option>
@@ -562,29 +564,28 @@
       <option value="oblici">🔺 Облици</option>
       <option value="prostor">🧭 Простор</option>
       <option value="skupovi">🧩 Скупови</option>
-      <option value="do5">⭐ Бројеви до 5</option>
     </select>
     <a class="mobile-games-link" href="../../index.html">🎲 Игре</a>
   </div>
 
   <div class="gsub-tabs">
-    <button class="gsub-tab active is-lines" onclick="showGameSub('linije')">✏️ Линије</button>
+    <button class="gsub-tab active" onclick="showGameSub('do5')">🔟 Бројање до 10</button>
+    <button class="gsub-tab is-lines" onclick="showGameSub('linije')">✏️ Линије</button>
     <button class="gsub-tab" onclick="showGameSub('sastav')">🏠 Састав броја</button>
     <button class="gsub-tab" onclick="showGameSub('racun')">🔢 Рачун</button>
     <button class="gsub-tab" onclick="showVelicinaTopTab(event)">📐 Величина предмета</button>
     <button class="gsub-tab" onclick="showObliciTopTab(event)">🔺 Облици</button>
     <button class="gsub-tab" onclick="showGameSub('prostor')">🧭 Простор</button>
     <button class="gsub-tab" onclick="showGameSub('skupovi')">🧩 Скупови</button>
-    <button class="gsub-tab" onclick="showGameSub('do5')">⭐ Бројеви до 5</button>
     <a class="gsub-tab games-link" href="../../index.html">🎲 Игре</a>
   </div>
 
-  <div id="panel-linije" class="gsub-panel active">
+  <div id="panel-linije" class="gsub-panel">
     <div id="linijeInlineGame" class="linije-inline-game"></div>
   </div>
 
-  <div id="panel-do5" class="gsub-panel">
-    <iframe class="math-five-frame" src="matematika-do-5.html" title="Интерактивни задаци са бројевима до 5"></iframe>
+  <div id="panel-do5" class="gsub-panel active">
+    <iframe class="math-five-frame" src="matematika-do-5.html" title="Интерактивни задаци са бројевима до 10"></iframe>
   </div>
 
   <div id="panel-sastav" class="gsub-panel">
